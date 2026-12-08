@@ -87,30 +87,20 @@
     inset 0 2px 5px 0 rgba(11, 26, 21, 0.08), 0 1px 0 0 rgba(255, 255, 255, 0.9);
 }
 
-/* Floating fixed header: gap to the viewport edges and bar height (44px targets + padding). */
+/*
+ * Temporary (redesign R2): side gutters of the old hero and section cards. Remove in R5 with the
+ * rest of the temporary block.
+ */
 :root {
   --header-gap: 0.5rem;
-  --header-h: 3.5rem;
-  --header-offset: calc(var(--header-gap) + var(--header-h));
-  --header-position: fixed;
-  /* Room kept above anchor targets and focused elements: the bar, its gap and some air. */
-  --scroll-offset: calc(var(--header-offset) + 1rem);
+  --section-inset: 4rem;
+  --section-gutter: var(--header-gap);
 }
 
 @media (width >= 48rem) {
   :root {
     --header-gap: 0.75rem;
   }
-}
-
-/*
- * The hero and the section cards are narrower than the header bar, so the bar sticks out on both
- * sides: --section-inset less per side, both in width (max-w-section) and, from lg, in the side
- * gutter. Below lg they share the header's width.
- */
-:root {
-  --section-inset: 4rem;
-  --section-gutter: var(--header-gap);
 }
 
 @media (width >= 64rem) {
@@ -120,14 +110,35 @@
 }
 
 /*
- * Short viewports (landscape phones, 200 % zoom on a laptop): a fixed bar would cover about
- * 20 % of the height, so it stays at the top of the page and scrolls away. Absolute keeps the
- * same place and size, so main keeps its padding-top (--header-offset) to clear the bar; anchors
- * only need some air because nothing is fixed on top of them.
+ * Layout (design breakpoints: 1023 and 767 px). --gutter is the side margin of the header bar
+ * and of every section. The header (layout/Header) is a sticky floating bar --header-top below
+ * the top edge and --header-h tall; below 1024 px it is a full-width bar flush with the top.
+ * --scroll-offset keeps anchor targets and focused elements 1rem below it.
+ * Shadows of the bar below 1024 px and of the menu panel: the same values in both themes.
+ */
+:root {
+  --gutter: 1rem;
+  --header-top: 1.25rem;
+  --header-h: 4.25rem;
+  --scroll-offset: calc(var(--header-top) + var(--header-h) + 1rem);
+  --shadow-bar: 0 8px 24px rgba(0, 0, 0, 0.12);
+  --shadow-panel: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --header-top: 0rem;
+    --header-h: 4rem;
+  }
+}
+
+/*
+ * Short viewports (landscape phones, 200 % zoom on a laptop): a sticky bar would cover about
+ * 20 % of the height, so it scrolls away with the page (layout/Header) and anchors only need
+ * some air.
  */
 @media (max-height: 30rem) {
   :root {
-    --header-position: absolute;
     --scroll-offset: 1rem;
   }
 }
@@ -193,7 +204,7 @@
   html {
     background-color: var(--bg);
     color: var(--text);
-    /* Anchor jumps and focus scrolling land below the fixed header. */
+    /* Anchor jumps and focus scrolling land below the sticky header. */
     scroll-padding-top: var(--scroll-offset);
   }
 
@@ -284,6 +295,22 @@
 
   .glass {
     border: 1px solid var(--glass-border);
+  }
+
+  /* Square 44 px icon button with a subtle border (theme toggle, menu button). */
+  .iconbtn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
   }
 
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {

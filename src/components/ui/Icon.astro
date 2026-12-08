@@ -1,28 +1,29 @@
 ---
-// Inline SVG icons on a 24×24 grid with a 2px stroke.
-// From github on, the icons come from Tabler Icons v3.49.0 (MIT, notice in
-// public/THIRD-PARTY-NOTICES.txt), with their paths copied unchanged from
+// Inline SVG icons on a 24×24 grid, with the design's 1.75 stroke by default.
+// menu (three lines at y 7, 12 and 17, drawn with a 1.9 stroke) comes from the design. All the
+// others come from Tabler Icons v3.49.0 (MIT, notice in public/THIRD-PARTY-NOTICES.txt), with
+// their paths copied unchanged from
 // https://github.com/tabler/tabler-icons/blob/v3.49.0/icons/outline/<name>.svg, where <name> is:
+// sun: sun, moon: moon, download: download,
 // github: brand-github, linkedin: brand-linkedin, csharp: brand-c-sharp, server: server,
 // database: database, javascript: brand-javascript, code: code, html5: brand-html5,
 // css3: brand-css3, bootstrap: brand-bootstrap, react: brand-react, tailwind: brand-tailwind,
 // coffee: coffee, leaf: leaf, mongodb: brand-mongodb, key: key, test: test-pipe,
 // masks: masks-theater, send: send, docker: brand-docker, git: brand-git.
 const icons = {
+  menu: ['M4 7h16M4 12h16M4 17h16'],
   sun: [
-    'M8.5 12a3.5 3.5 0 1 0 7 0a3.5 3.5 0 1 0-7 0',
-    'M12 3v2.5',
-    'M12 18.5V21',
-    'M3 12h2.5',
-    'M18.5 12H21',
-    'M5.64 5.64l1.77 1.77',
-    'M16.59 16.59l1.77 1.77',
-    'M5.64 18.36l1.77-1.77',
-    'M16.59 7.41l1.77-1.77',
+    'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0',
+    'M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7',
   ],
-  moon: ['M12 3a9 9 0 1 0 9 9a7 7 0 0 1-9-9z'],
-  menu: ['M4 6h16', 'M4 12h16', 'M4 18h16'],
-  close: ['M6 6l12 12', 'M18 6L6 18'],
+  moon: [
+    'M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008',
+  ],
+  download: [
+    'M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2 -2v-2',
+    'M7 11l5 5l5 -5',
+    'M12 4l0 12',
+  ],
   github: [
     'M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5',
   ],
@@ -147,20 +148,23 @@ export type IconName = keyof typeof icons;
 
 interface Props {
   name: IconName;
+  // Rendered size in px (width and height attributes); a class can still override it.
+  size?: number;
+  strokeWidth?: number;
   class?: string;
 }
 
-const { name, class: className } = Astro.props;
+const { name, size = 24, strokeWidth = 1.75, class: className } = Astro.props;
 ---
 
 <svg
   xmlns="http://www.w3.org/2000/svg"
   viewBox="0 0 24 24"
-  width="24"
-  height="24"
+  width={size}
+  height={size}
   fill="none"
   stroke="currentColor"
-  stroke-width="2"
+  stroke-width={strokeWidth}
   stroke-linecap="round"
   stroke-linejoin="round"
   aria-hidden="true"

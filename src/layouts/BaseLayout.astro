@@ -61,7 +61,7 @@ const { lang } = Astro.props;
       <PageBackground />
       <div class="page-content">
         <Header lang={lang} />
-        <main id="main" class="pt-(--header-offset)">
+        <main id="main">
           <slot />
         </main>
         {/* The footer arrives in R10 (feat/redesign-footer). */}

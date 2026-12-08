@@ -1,9 +1,8 @@
 {
   "meta": {
-    "title": "Guillermo Palacios | Ingeniero de Software",
+    "title": "Guillermo Palacios · Ingeniero de Software",
     "description": "Portfolio de Guillermo Palacios García, Ingeniero de Software. Backend, full-stack y desarrollo asistido por IA.",
-    "ogImage": "TODO: imagen OG (tarea 15)",
-    "favicon": "TODO: favicon (tarea 15)"
+    "ogImage": "TODO: imagen OG (tarea 15)"
   },
   "ui": {
     "skipLink": "Saltar al contenido principal",
@@ -11,7 +10,7 @@
     "homeLink": "Guillermo Palacios, ir al inicio",
     "downloadCv": "Descargar CV",
     "nav": {
-      "label": "Navegación principal",
+      "label": "Principal",
       "items": [
         { "id": "experience", "label": "Experiencia" },
         { "id": "projects", "label": "Proyectos" },
@@ -22,13 +21,19 @@
       ]
     },
     "menu": {
-      "label": "Menú"
+      "label": "Abrir menú",
+      "panelLabel": "Menú"
     },
-    "language": "English",
-    "languageShort": "EN",
+    "languages": {
+      "label": "Idioma",
+      "items": {
+        "es": { "short": "ES", "name": "Español" },
+        "en": { "short": "EN", "name": "English" }
+      }
+    },
     "theme": {
-      "toLight": "Activar tema claro",
-      "toDark": "Activar tema oscuro"
+      "toLight": "Cambiar a tema claro",
+      "toDark": "Cambiar a tema oscuro"
     },
     "social": {
       "github": "GitHub",

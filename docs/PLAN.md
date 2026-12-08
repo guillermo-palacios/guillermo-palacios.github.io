@@ -58,7 +58,11 @@ src/
 - **`.glass` y la cinta (`layout/PageBackground`)** siguen §7.3: `@supports`, prefijo `-webkit-` y fallback para `prefers-reduced-transparency`/`prefers-contrast`.
   - La cinta es un SVG inline con `<use>` y coordenadas relativas: mismo dibujo que la referencia, comprobado píxel a píxel. Lleva un estilo global para no añadir `data-astro-cid` a cada elemento.
   - Descartado: las piezas `fondo-*.webp` del diseño, que la página final no usa.
-- **Anchos:** `--container-page` (80rem, `max-w-page`) para la cabecera y `--container-section` (`max-w-section`, 4rem menos por lado, `--section-inset`) para el hero y las tarjetas de sección, con margen lateral `--section-gutter` (desde `lg`, el de la cabecera más 4rem).
+- **Anchos:**
+  - `--container-page` (80rem, `max-w-page`) para la cabecera, con el margen lateral `--gutter` (16 px, como en el diseño).
+  - `--container-section` (`max-w-section`, 72rem = 1152 px) para el hero y las secciones.
+  - Hasta R5, el hero y las tarjetas viejas siguen con `--section-gutter` (`--header-gap` más 4rem desde `lg`).
+  - La cabecera es sticky (`--header-top`, `--header-h`) y `--scroll-offset` deja las anclas 1rem por debajo de ella.
 - **Tema:** `:root` es oscuro. Hasta la tarea 13 el script fuerza oscuro salvo elección manual, para no mostrar un tema claro a medio pulir. Desde la tarea 13 se sigue `prefers-color-scheme` y luego la elección guardada, como pide §9. La desviación temporal queda anotada en la spec (tarea 2).
 - **Anti-parpadeo:** `<script is:inline>` al principio del `<head>` (menos de 300 B). Lee `localStorage` dentro de `try/catch` y pone `data-theme` antes del primer pintado. Descartado: un script de módulo, que se ejecuta después de pintar y produce parpadeo.
 
@@ -178,6 +182,10 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
     - Claro, punto más oscuro (el peor para texto oscuro): `#53A992` / `#39A184`. `--text` 6,72 / 5,95; `--muted` 3,82 / 3,38; `--accent` 2,29 / 2,03.
   - Ver la nota de la tarea 14.
 - [ ] **R2. `feat/redesign-header`**: cabecera, navegación, menú móvil, selector de idioma segmentado, tema, CV, monograma y favicon.
+  *Nota:* entre 1024 y 1133 px (ES) o 1100 px (EN) la barra del diseño no cabe: a 1024 px faltan 111 px y el botón de CV se cortaba. Se oculta el nombre entre 1024 y 1180 px (aprobado). Medido de 320 a 1440 px en ES y EN: nada se sale de la barra.
+  *Nota:* sigue siendo un popover (Popover API) en lugar del panel en flujo del diseño. Mismo aspecto, pero cubre la página en vez de empujarla, y mantiene Esc, el cierre al pulsar fuera y la vuelta del foco nativos. El botón de menú va el último en el DOM, no reordenado con `order`, para que el orden de tabulación coincida con el visual.
+  *Nota:* los enlaces ES y EN miden 42 px dentro del borde del grupo; un pseudo-elemento lleva su área táctil a 44 px sin cambiar el aspecto.
+  *Nota:* `favicon.ico` y `apple-touch-icon.png` salen de `public/favicon.svg` con `scripts/make-favicons.mjs` (se ejecuta a mano).
 - [ ] **R3. `feat/redesign-hero`**: hero, retrato nuevo y carruseles deslizables (`marquee.ts`).
 - [ ] **R4. `feat/redesign-experience`**: acordeón de hitos (`accordion.ts`); se borra `tabs.ts`.
 - [ ] **R5. `feat/redesign-projects`**: MoodNest (coverflow) y Este portfolio; se borran `SectionCard`, `LinkPills`, `TechPill`, los `.jpg` viejos y los alias temporales.
@@ -219,4 +227,4 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
 `npm run lint && npm run check && npm run build && npm run preview`. Después: axe y Lighthouse (móvil y escritorio, los dos temas) sobre `/es/` y `/en/`, navegación solo con teclado, 320 px, zoom al 200 % y una pasada sin `backdrop-filter`.
 
 ## Pendientes (`TODO`, no bloquean hasta la tarea 17)
-favicon (R2) y OG · URLs · meta descriptions · frase opcional de la sección de IA (R7) · métricas · página 404 bilingüe (GitHub Pages sirve `404.html`).
+OG · URLs · meta descriptions · frase opcional de la sección de IA (R7) · métricas · página 404 bilingüe (GitHub Pages sirve `404.html`).

@@ -1,7 +1,11 @@
 ---
-// Plain link to the other locale's page: works without JS. Visible text is the short code
-// (ui.languageShort); the accessible name starts with it and adds the full name (WCAG 2.5.3).
-import { DEFAULT_LOCALE, LOCALES, type Locale } from '../../i18n/config';
+// Language switcher from the design: a segmented "ES | EN" group (ui.languages.label) with one
+// plain link per locale, so it works without JS. The current one carries aria-current="page" and
+// the accent colours. Each link shows its short code; its accessible name is "short, name"
+// (WCAG 2.5.3), spoken in its own language thanks to lang and hreflang.
+// The group is 44 px tall with a 1 px border, so each link box is 42 px; a pseudo-element
+// stretches the hit area over the border to the full 44 px (spec §8) without changing the look.
+import { LOCALES, type Locale } from '../../i18n/config';
 import { getContent, getLocalePath } from '../../i18n/utils';
 
 interface Props {
@@ -10,15 +14,62 @@ interface Props {
 
 const { lang } = Astro.props;
 const { ui } = getContent(lang);
-const target = LOCALES.find((locale) => locale !== lang) ?? DEFAULT_LOCALE;
+const { label, items } = ui.languages;
 ---
 
-<a
-  href={getLocalePath(target)}
-  hreflang={target}
-  lang={target}
-  aria-label={`${ui.languageShort}, ${ui.language}`}
-  class="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg px-3 font-medium text-text no-underline hover:text-accent lg:px-2"
->
-  {ui.languageShort}
-</a>
+<div role="group" aria-label={label} class="lang">
+  {LOCALES.map((locale) => (
+    <a
+      href={getLocalePath(locale)}
+      hreflang={locale}
+      lang={locale}
+      aria-label={`${items[locale].short}, ${items[locale].name}`}
+      aria-current={locale === lang ? 'page' : undefined}
+    >
+      {items[locale].short}
+    </a>
+  ))}
+</div>
+
+<style>
+  .lang {
+    display: inline-flex;
+    flex: none;
+    height: 2.75rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 0.75rem;
+  }
+
+  .lang a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    padding: 0 0.375rem;
+    color: var(--muted);
+    font: 600 0.875rem/1 var(--font-sans);
+    text-decoration: none;
+  }
+
+  /* The design clips the group with overflow: hidden; rounding the end links instead leaves
+     the hit area free to reach over the border. */
+  .lang a:first-child {
+    border-radius: calc(0.75rem - 1px) 0 0 calc(0.75rem - 1px);
+  }
+
+  .lang a:last-child {
+    border-radius: 0 calc(0.75rem - 1px) calc(0.75rem - 1px) 0;
+  }
+
+  .lang a::after {
+    content: '';
+    position: absolute;
+    inset: -1px 0;
+  }
+
+  .lang a[aria-current='page'] {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+  }
+</style>

@@ -1,9 +1,8 @@
 {
   "meta": {
-    "title": "Guillermo Palacios | Software Engineer",
+    "title": "Guillermo Palacios · Software Engineer",
     "description": "Portfolio of Guillermo Palacios García, Software Engineer. Backend, full-stack and AI-assisted development.",
-    "ogImage": "TODO: OG image (task 15)",
-    "favicon": "TODO: favicon (task 15)"
+    "ogImage": "TODO: OG image (task 15)"
   },
   "ui": {
     "skipLink": "Skip to main content",
@@ -11,7 +10,7 @@
     "homeLink": "Guillermo Palacios, go to top",
     "downloadCv": "Download CV",
     "nav": {
-      "label": "Main navigation",
+      "label": "Main",
       "items": [
         { "id": "experience", "label": "Experience" },
         { "id": "projects", "label": "Projects" },
@@ -22,10 +21,16 @@
       ]
     },
     "menu": {
-      "label": "Menu"
+      "label": "Open menu",
+      "panelLabel": "Menu"
     },
-    "language": "Español",
-    "languageShort": "ES",
+    "languages": {
+      "label": "Language",
+      "items": {
+        "es": { "short": "ES", "name": "Español" },
+        "en": { "short": "EN", "name": "English" }
+      }
+    },
     "theme": {
       "toLight": "Switch to light theme",
       "toDark": "Switch to dark theme"

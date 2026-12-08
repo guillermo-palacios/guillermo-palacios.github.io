@@ -19,10 +19,14 @@ const alternates = getAlternates();
 const otherOgLocales = LOCALES.filter((l) => l !== lang).map(
   (l) => OG_LOCALES[l],
 );
-// og:image and favicon are added in task 15, once the files exist.
+// og:image is added in task 15. Favicons: the GP monogram of the design (public/, raster files
+// from scripts/make-favicons.mjs); the SVG wins where supported, the ICO is the fallback.
 ---
 
 <title>{meta.title}</title>
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="description" content={meta.description} />
 {!SITE_INDEXABLE && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />

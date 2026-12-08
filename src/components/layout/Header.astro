@@ -1,10 +1,14 @@
 ---
-// Floating glass bar: fixed, or absolute on short viewports (--header-position in global.css).
-// Order from spec §5. Below lg the nav links and the CV button live in the MobileMenu panel.
-// From lg up, a three-column grid: logo on the left, the nav centred in the bar and the controls
-// on the right; gaps and paddings stay tight so it still fits at 1024 px.
+// Header from the final design (spec §5, §7.1): a sticky glass bar, 1.25rem below the top edge,
+// as wide as --container-page with the --gutter side margin. Monogram and name on the left, the
+// nav centred in the free space, and language, theme and CV on the right. From 1024 to 1180 px the
+// name hides, since the full bar does not fit there (decided in R2). Below 1024 px it is a
+// full-width bar flush with the top: the nav moves to the MobileMenu panel, whose button comes
+// last. Below 768 px only the monogram stays (the link keeps its full accessible name) and the CV
+// button moves to the panel too. On short viewports the bar scrolls away with the page.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
+import Monogram from '../ui/Monogram.astro';
 import CvLink from './CvLink.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import MobileMenu from './MobileMenu.astro';
@@ -19,19 +23,119 @@ const { lang } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
-<header class="glass [position:var(--header-position)] inset-x-(--header-gap) top-(--header-gap) z-40 mx-auto flex h-(--header-h) max-w-page items-center gap-1 rounded-2xl px-1 text-base sm:px-2 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-0.5">
-  <a
-    href="#top"
-    aria-label={ui.homeLink}
-    class="me-auto inline-flex min-h-11 items-center rounded-lg px-2 font-heading leading-tight font-semibold text-text no-underline hover:text-accent lg:justify-self-start"
-  >
-    {ui.brand}
-  </a>
-  <Nav lang={lang} class="hidden lg:block" />
-  <div class="flex items-center gap-1 lg:gap-0.5 lg:justify-self-end">
-    <LanguageSwitcher lang={lang} />
-    <ThemeToggle lang={lang} />
-    <CvLink lang={lang} class="hidden lg:inline-flex" />
-    <MobileMenu lang={lang} />
-  </div>
-</header>
+<div class="wrap">
+  <header class="glass bar">
+    <a href="#top" aria-label={ui.homeLink} class="brand">
+      <Monogram size={2.5} />
+      <span class="brand-name">{ui.brand}</span>
+    </a>
+    <div class="nav">
+      <Nav lang={lang} />
+    </div>
+    <div class="controls">
+      <LanguageSwitcher lang={lang} />
+      <ThemeToggle lang={lang} />
+      <div class="cv">
+        <CvLink lang={lang} variant="bar" />
+      </div>
+      <MobileMenu lang={lang} />
+    </div>
+  </header>
+</div>
+
+<style>
+  .wrap {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding-top: var(--header-top);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: var(--container-page);
+    height: var(--header-h);
+    margin: 0 auto;
+    padding: 0 0.75rem 0 1.25rem;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  /* 44 px target even below 768 px, where only the 40 px monogram shows. */
+  .brand {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .brand-name {
+    font: 600 1.0625rem/1 var(--font-heading);
+    white-space: nowrap;
+  }
+
+  .nav {
+    display: flex;
+    flex: 1;
+    justify-content: center;
+  }
+
+  .controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /*
+   * Not in the design: from 1024 to 1180 px the full bar does not fit (ES needs 1102 px of bar,
+   * 992 px at 1024), so the name hides as it does below 768 px (approved in R2).
+   */
+  @media (max-width: 1180px) {
+    .brand-name {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .brand-name {
+      display: inline;
+    }
+
+    .bar {
+      width: 100%;
+      max-width: none;
+      padding: 0 1rem;
+      border-width: 0 0 1px;
+      border-radius: 0;
+      box-shadow: var(--shadow-bar);
+    }
+
+    .nav {
+      display: none;
+    }
+
+    .controls {
+      margin-left: auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .brand-name,
+    .cv {
+      display: none;
+    }
+  }
+
+  @media (max-height: 30rem) {
+    .wrap {
+      position: relative;
+    }
+  }
+</style>

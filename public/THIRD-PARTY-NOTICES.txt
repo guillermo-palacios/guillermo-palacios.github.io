@@ -1,10 +1,10 @@
 Third-party notices
 
 Tabler Icons v3.49.0 - https://github.com/tabler/tabler-icons
-Icons used (icons/outline/): brand-github, brand-linkedin, brand-c-sharp, brand-javascript,
-brand-html5, brand-css3, brand-bootstrap, brand-react, brand-tailwind, brand-mongodb,
-brand-docker, brand-git, server, database, code, coffee, leaf, key, test-pipe, masks-theater
-and send
+Icons used (icons/outline/): sun, moon, download, brand-github, brand-linkedin, brand-c-sharp,
+brand-javascript, brand-html5, brand-css3, brand-bootstrap, brand-react, brand-tailwind,
+brand-mongodb, brand-docker, brand-git, server, database, code, coffee, leaf, key, test-pipe,
+masks-theater and send
 
 MIT License
 

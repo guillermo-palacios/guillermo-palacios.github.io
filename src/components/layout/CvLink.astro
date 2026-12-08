@@ -1,27 +1,61 @@
 ---
-// "Download CV" (ui.downloadCv) as a primary button: a plain download link, no JS.
-// The caller sets the display (and the breakpoint where it shows) through `class`.
+// CV download (CV_PATHS, one PDF per language) as a primary button with the download icon: a
+// plain link, no JS. Two variants from the design:
+// - bar: in the header, "Descargar CV" (ui.downloadCv); hidden below 768 px by the Header.
+// - panel: at the end of the MobileMenu panel below 768 px, "Descargar CV (PDF)"
+//   (hero.cta.cv), styled like the panel links but filled.
 import { CV_PATHS } from '../../config';
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
+import Icon from '../ui/Icon.astro';
 
 interface Props {
   lang: Locale;
-  class?: string;
+  variant: 'bar' | 'panel';
 }
 
-const { lang, class: className } = Astro.props;
-const { ui } = getContent(lang);
+const { lang, variant } = Astro.props;
+const { hero, ui } = getContent(lang);
 ---
 
 <a
   href={CV_PATHS[lang]}
   download
   type="application/pdf"
-  class:list={[
-    'min-h-11 shrink-0 items-center justify-center rounded-lg bg-btn-bg px-3 font-medium whitespace-nowrap text-btn-text no-underline',
-    className,
-  ]}
+  class:list={['cv', variant]}
 >
-  {ui.downloadCv}
+  <Icon name="download" size={20} />
+  {variant === 'bar' ? ui.downloadCv : hero.cta.cv}
 </a>
+
+<style>
+  .cv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .cv:hover {
+    filter: brightness(1.07);
+  }
+
+  .bar {
+    display: inline-flex;
+    min-height: 2.75rem;
+    padding: 0 1.125rem;
+    border-radius: 0.875rem;
+    font: 600 0.9375rem/1 var(--font-sans);
+  }
+
+  .panel {
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: 0.75rem;
+    font: 600 1rem/1 var(--font-heading);
+  }
+</style>

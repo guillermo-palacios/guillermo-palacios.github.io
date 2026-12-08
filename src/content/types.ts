@@ -1,6 +1,7 @@
 // Shape of src/content/es.json and en.json. Both are checked with `satisfies SiteContent` in
 // src/i18n/utils.ts, so a missing key or a wrong type makes `astro check` fail.
 // Strings starting with "TODO" mark pending content; ui/Todo highlights them (task 10).
+import type { Locale } from '../i18n/config';
 
 export interface NavItem {
   id: string;
@@ -48,11 +49,11 @@ export interface SiteContent {
     title: string;
     description: string;
     ogImage: string;
-    favicon: string;
   };
   ui: {
     skipLink: string;
-    // Visible logo text; homeLink (its accessible name) must start with it (WCAG 2.5.3).
+    // Visible logo text, hidden below 768 px; homeLink (the link's accessible name) must start
+    // with it (WCAG 2.5.3).
     brand: string;
     homeLink: string;
     downloadCv: string;
@@ -63,11 +64,15 @@ export interface SiteContent {
     menu: {
       // Fixed name of the menu button; the open/closed state comes from the native aria-expanded.
       label: string;
+      // Name of the menu panel's navigation landmark.
+      panelLabel: string;
     };
-    // Full name of the other language; the switcher shows languageShort ("EN" / "ES") and its
-    // accessible name is "languageShort, language".
-    language: string;
-    languageShort: string;
+    // Language switcher: a group (label) with one link per locale. Each link shows `short` and
+    // its accessible name is "short, name" (WCAG 2.5.3), spoken in its own language.
+    languages: {
+      label: string;
+      items: Record<Locale, { short: string; name: string }>;
+    };
     theme: {
       toLight: string;
       toDark: string;

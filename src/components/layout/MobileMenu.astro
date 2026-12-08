@@ -1,9 +1,10 @@
 ---
-// Popover API: Esc, closing on an outside click, aria-expanded and focus return are native.
-// Fixed label (ui.menu.label) plus the native expanded state, as in the APG disclosure pattern;
-// only the icon switches, through CSS while the popover is open.
-// The panel sits in the top layer, right-aligned under the header bar. It also holds the CV
-// button, which only fits in the bar from lg up.
+// Menu below 1024 px (design: .mpanel). Popover API: Esc, closing on an outside click,
+// aria-expanded and focus return are native, and it works without JS. The button has a fixed
+// name (ui.menu.label) plus the native expanded state, and comes last in the bar, as in the
+// design. The panel is a full-width glass sheet right under the bar, in the top layer, so it
+// covers the page instead of pushing it down. Below 768 px it also holds the CV button, which no
+// longer fits in the bar.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
@@ -18,25 +19,67 @@ const { lang } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
-<div class="group lg:hidden">
-  <button
-    type="button"
-    popovertarget="mobile-menu"
-    class="inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-text hover:text-accent"
-  >
-    <span class="sr-only">{ui.menu.label}</span>
-    <Icon name="menu" class="group-has-[:popover-open]:hidden" />
-    <Icon name="close" class="hidden group-has-[:popover-open]:block" />
-  </button>
-  <div
-    id="mobile-menu"
-    popover
-    class="glass top-[calc(var(--header-offset)+0.5rem)] right-(--header-gap) left-(--header-gap) ms-auto max-h-[calc(100dvh-var(--header-offset)-1rem)] w-auto max-w-80 overflow-y-auto rounded-2xl p-2 text-text lg:hidden"
-  >
-    <Nav lang={lang} orientation="vertical" />
-    <CvLink lang={lang} class="mt-2 flex w-full" />
-  </div>
+<button
+  type="button"
+  popovertarget="mobile-menu"
+  aria-label={ui.menu.label}
+  class="iconbtn menu-button"
+>
+  <Icon name="menu" size={22} strokeWidth={1.9} />
+</button>
+<div id="mobile-menu" popover class="glass panel">
+  <Nav lang={lang} variant="panel">
+    <div class="panel-cv">
+      <CvLink lang={lang} variant="panel" />
+    </div>
+  </Nav>
 </div>
+
+<style>
+  .menu-button {
+    display: none;
+  }
+
+  /* The popover's UA styles centre it with a border and padding; these replace them. */
+  .panel {
+    position: fixed;
+    inset: var(--header-h) 0 auto;
+    width: 100%;
+    max-width: none;
+    max-height: calc(100dvh - var(--header-h));
+    margin: 0;
+    padding: 0.625rem 1rem 0.875rem;
+    overflow-y: auto;
+    border-width: 0 0 1px;
+    border-radius: 0;
+    box-shadow: var(--shadow-panel);
+    color: var(--text);
+  }
+
+  .panel-cv {
+    display: none;
+  }
+
+  @media (max-width: 1023px) {
+    .menu-button {
+      display: inline-flex;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .panel {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    /* The grid gap (4 px) plus the design's 6 px margin above the button. */
+    .panel-cv {
+      display: block;
+      margin-top: 0.625rem;
+    }
+  }
+</style>
 
 <script>
   // Close the menu after jumping to a section, and when focus leaves it for the page.

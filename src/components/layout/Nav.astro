@@ -1,34 +1,79 @@
 ---
-// Section anchors from ui.nav.items, shared by the desktop header and MobileMenu.
+// Section anchors from ui.nav.items, in two variants from the design:
+// - bar: the header's horizontal links, labelled ui.nav.label.
+// - panel: the MobileMenu grid (3 columns from 768 to 1023 px, 1 below), labelled
+//   ui.menu.panelLabel; the slot adds the panel's CV button after the list.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 
 interface Props {
   lang: Locale;
-  orientation?: 'horizontal' | 'vertical';
-  class?: string;
+  variant?: 'bar' | 'panel';
 }
 
-const { lang, orientation = 'horizontal', class: className } = Astro.props;
+const { lang, variant = 'bar' } = Astro.props;
 const { ui } = getContent(lang);
-const vertical = orientation === 'vertical';
+const panel = variant === 'panel';
 ---
 
-<nav aria-label={ui.nav.label} class={className}>
-  <ul class:list={['flex', vertical ? 'flex-col' : 'items-center']}>
+<nav aria-label={panel ? ui.menu.panelLabel : ui.nav.label}>
+  <ul class:list={[panel ? 'panel-list' : 'bar-list']}>
     {ui.nav.items.map(({ id, label }) => (
       <li>
-        <a
-          href={`#${id}`}
-          class:list={[
-            'inline-flex min-h-11 min-w-11 items-center rounded-lg font-medium text-text no-underline hover:text-accent',
-            // Tighter in the bar, so it still fits at 1024 px with WCAG 1.4.12 text spacing.
-            vertical ? 'w-full px-3' : 'justify-center px-2',
-          ]}
-        >
+        <a href={`#${id}`} class:list={[panel ? 'panel-link' : 'bar-link']}>
           {label}
         </a>
       </li>
     ))}
   </ul>
+  <slot />
 </nav>
+
+<style>
+  .bar-list {
+    display: flex;
+    gap: 2px;
+  }
+
+  .bar-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.75rem;
+    border-radius: 0.625rem;
+    color: var(--text);
+    font: 500 0.9375rem/1 var(--font-sans);
+    text-decoration: none;
+  }
+
+  .bar-link:hover {
+    color: var(--accent);
+  }
+
+  .panel-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .panel-link {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0 1rem;
+    border-radius: 0.75rem;
+    color: var(--text);
+    font: 600 1rem/1 var(--font-heading);
+    text-decoration: none;
+  }
+
+  .panel-link:hover {
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+
+  @media (max-width: 767px) {
+    .panel-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

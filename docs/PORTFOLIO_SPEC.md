@@ -46,7 +46,9 @@ Sitio web personal que funcione como **prueba de solvencia en ingeniería de sof
 
 ## 5. Estructura de la página (orden)
 
-1. **Cabecera fija** (salvo en ventanas de poca altura, `max-height: 30rem`, donde se queda al principio de la página y se desplaza con ella para no tapar contenido con zoom o en horizontal)**:** nombre/logo, navegación por anclas, selector de idioma, toggle de tema, botón "Descargar CV".
+1. **Cabecera sticky** (salvo en ventanas de poca altura, `max-height: 30rem`, donde se queda al principio de la página y se desplaza con ella para no tapar contenido con zoom o en horizontal)**:** monograma GP y nombre, navegación por anclas, selector de idioma «ES | EN», toggle de tema y botón «Descargar CV».
+   - Por debajo de 1024 px, las anclas pasan al panel del botón de menú. Por debajo de 768 px, también el botón de CV, y del logo solo queda el monograma.
+   - Entre 1024 y 1180 px se oculta el nombre, porque la barra completa no cabe. No está en el diseño; se decidió en R2.
 2. **Hero**
 3. **Experiencia**
 4. **Proyectos**
@@ -139,8 +141,14 @@ Glassmorphism: tarjetas de cristal sobre una cinta translúcida jade que recorre
 - **Tema claro:** base teñida de menta (no blanco puro) con cintas verdes con color real, para que el cristal se perciba.
 - **Navegación, tarjetas, chips y botones secundarios:** glass. Texto largo siempre sobre capa semiopaca.
 - **Hero:** un único panel glass con el texto y el retrato. El retrato va anclado al borde inferior del panel, que lo recorta con su radio; detrás lleva un degradado radial jade suave (`--portrait-glow`, por tema), sin `backdrop-filter` adicional. Dentro del panel no hay glass anidado: los botones secundarios llevan borde de acento y los enlaces a GitHub y LinkedIn son píldoras neutras con borde sutil (`--glass-border`).
-- **Ancho:** la cabecera usa el contenedor máximo de 80rem (`--container-page`, clase `max-w-page`), con margen lateral `--header-gap`.
-- El hero y las tarjetas de sección son más estrechos (`--container-section`, clase `max-w-section`: 4rem menos por cada lado, `--section-inset`) y van centrados, de modo que la barra sobresale a los lados; desde `lg` su margen lateral es `--section-gutter` (el de la cabecera más 4rem).
+- **Cortes del diseño:** 1180, 1023 y 767 px (`max-width`).
+- **Cabecera:** barra glass flotante, sticky, a 20 px del borde superior. Mide 68 px de alto y hasta 80rem (1280 px, `--container-page`) de ancho, con 16 px de margen lateral (`--gutter`).
+  - Por debajo de 1024 px pasa a una barra de 64 px a todo el ancho, pegada arriba y sin radio. El panel del menú es una lámina glass a todo el ancho bajo la barra: 3 columnas hasta 768 px y 1 columna, con el botón de CV, por debajo.
+  - El selector de idioma es un grupo segmentado «ES | EN»: el actual lleva `aria-current` y el color de acento.
+- **Monograma y favicon** (`logo-favicon.html`): círculo con las iniciales GP en Sora Bold convertidas a trazados.
+  - En la cabecera mide 40 px, con el círculo en `--accent` y las letras en `--btn-fg`, así que sigue al tema.
+  - Favicon: `favicon.svg`, `favicon.ico` (32 px) y `apple-touch-icon.png` (180 px, sobre `--bg` oscuro porque iOS rellena la transparencia de negro). Usa los colores fijos `#34D399` y `#04120C` en los dos temas del navegador.
+- El hero y las tarjetas de sección son más estrechos (`--container-section`, clase `max-w-section`: 4rem menos por cada lado, `--section-inset`) y van centrados, de modo que la barra sobresale a los lados. Desde `lg`, su margen lateral es `--section-gutter` (`--header-gap` más 4rem). Es provisional hasta que se rehagan (R3–R5).
 - **Fondo de página:** la cinta SVG de §7.3, sin imágenes ni mesh CSS.
 - **Sin animaciones** en la fase 1. Si se añaden después, respetar `prefers-reduced-motion`.
 - **Tecnologías:** píldoras con icono de Tabler Icons y nombre visible, con el mismo estilo que las de GitHub y LinkedIn, sin colores de marca y no interactivas (sin hover ni foco por ahora).
