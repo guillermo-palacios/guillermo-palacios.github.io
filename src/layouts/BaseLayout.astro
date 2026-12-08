@@ -2,6 +2,7 @@
 import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 import Header from '../components/layout/Header.astro';
+import PageBackground from '../components/layout/PageBackground.astro';
 import SeoHead from '../components/layout/SeoHead.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
 import type { Locale } from '../i18n/config';
@@ -51,11 +52,33 @@ const { lang } = Astro.props;
   </head>
   <body>
     <SkipLink lang={lang} />
-    <Header lang={lang} />
-    <main id="main" class="pt-(--header-offset)">
-      <slot />
-    </main>
-    {/* Footer (contact section) arrives in task 12. */}
-    <slot name="footer" />
+    {/*
+     * Page box from the design: the ribbon covers it from top to bottom, under the content.
+     * overflow: clip keeps decorations from widening the page and, unlike hidden, does not create
+     * a scroll container, so a sticky header still works.
+     */}
+    <div id="top" class="page">
+      <PageBackground />
+      <div class="page-content">
+        <Header lang={lang} />
+        <main id="main" class="pt-(--header-offset)">
+          <slot />
+        </main>
+        {/* The footer arrives in R10 (feat/redesign-footer). */}
+        <slot name="footer" />
+      </div>
+    </div>
   </body>
 </html>
+
+<style>
+  .page {
+    position: relative;
+    overflow: clip;
+  }
+
+  .page-content {
+    position: relative;
+    z-index: 1;
+  }
+</style>

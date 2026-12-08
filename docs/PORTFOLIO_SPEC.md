@@ -133,46 +133,59 @@ Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).
 ## 7. Especificación de diseño
 
 ### 7.1 Estilo
-Glassmorphism sobre fondo gradient mesh, tarjetas de cristal sobre un fondo de cintas translúcidas jade. Sobrio y técnico, no lúdico. Referencia principal: la de tonos verdes sobre fondo negro.
+Glassmorphism: tarjetas de cristal sobre una cinta translúcida jade que recorre toda la página. Sobrio y técnico, no lúdico. La referencia es el diseño final (`ContenidoMedia/diseno-portfolio/`, no versionado: página completa en los dos temas, monograma y favicon), que manda en diseño, textos y comportamiento.
 
-- **Tema oscuro (por defecto):** negro con mesh verde jade y brillos.
+- **Tema oscuro (por defecto):** negro con la cinta jade y brillos.
 - **Tema claro:** base teñida de menta (no blanco puro) con cintas verdes con color real, para que el cristal se perciba.
 - **Navegación, tarjetas, chips y botones secundarios:** glass. Texto largo siempre sobre capa semiopaca.
 - **Hero:** un único panel glass con el texto y el retrato. El retrato va anclado al borde inferior del panel, que lo recorta con su radio; detrás lleva un degradado radial jade suave (`--portrait-glow`, por tema), sin `backdrop-filter` adicional. Dentro del panel no hay glass anidado: los botones secundarios llevan borde de acento y los enlaces a GitHub y LinkedIn son píldoras neutras con borde sutil (`--glass-border`).
 - **Ancho:** la cabecera usa el contenedor máximo de 80rem (`--container-page`, clase `max-w-page`), con margen lateral `--header-gap`.
 - El hero y las tarjetas de sección son más estrechos (`--container-section`, clase `max-w-section`: 4rem menos por cada lado, `--section-inset`) y van centrados, de modo que la barra sobresale a los lados; desde `lg` su margen lateral es `--section-gutter` (el de la cabecera más 4rem).
-- **Fondo de página:** imagen por piezas, pendiente (en una rama aparte). Hasta entonces, el mesh CSS de §7.3.
+- **Fondo de página:** la cinta SVG de §7.3, sin imágenes ni mesh CSS.
 - **Sin animaciones** en la fase 1. Si se añaden después, respetar `prefers-reduced-motion`.
-- **Fondo de página (propuesta, pendiente de validar en los mockups):**
-  - Base: imagen generada (oscura, 1088×3904, cintas translúcidas jade sobre negro). Habrá una versión clara con base menta y cintas verdes con color real.
-  - Por piezas decorativas, no una pieza por sección: 3 o 4 recortes (cintas) pegados al borde izquierdo o derecho de cada sección, alternando lados con CSS y reutilizados en espejo, con los bordes superior e inferior fundidos con el color base. Una sección nueva hereda su decoración sin tocar imágenes.
-  - Carga como `<img loading="lazy" alt="" aria-hidden="true">`, no como `background-image` (que no se carga en diferido). Una imagen por tema; comprobar en Network que solo se descarga la del tema activo.
-  - Contraste: el script de imágenes limita el brillo de las zonas claras y se mide una vez el peor píxel de cada pieza bajo el glass.
-  - Sin `background-attachment: fixed` ni parallax. Mientras no esté hecho, se usa el mesh CSS de §7.3 como respaldo.
 - **Tecnologías:** píldoras con icono de Tabler Icons y nombre visible, con el mismo estilo que las de GitHub y LinkedIn, sin colores de marca y no interactivas (sin hover ni foco por ahora).
 
 ### 7.2 Paleta (tokens CSS)
 Los ratios son aproximados: **verificar con WebAIM Contrast Checker, axe o Lighthouse** antes de darlos por válidos.
 
+Valores del diseño final: `.t-dark` es `:root` y `.t-light`, con la sobrescritura que solo trae `pagina-claro.html`, es `:root[data-theme="light"]`.
+
 | Token | Oscuro | Claro |
 |---|---|---|
-| `--bg` | `#060A09` | `#F6FAF8` |
-| `--text` | `#EAF2EF` | `#0B1A15` |
-| `--text-muted` | `#A9BDB6` | `#3D524A` |
-| `--accent` (texto, enlaces, iconos) | `#34D399` | `#047857` |
-| Botón primario | fondo `#34D399`, texto `#04120C` | fondo `#047857`, texto `#FFFFFF` |
-| Foco | anillo 2 px `#34D399`, offset 2 px | anillo 2 px `#047857`, offset 2 px |
-| `--glass-bg` | `rgba(10,16,14,0.55)` | `rgba(255,255,255,0.62)` |
-| `--glass-border` | `rgba(255,255,255,0.12)` | `rgba(4,120,87,0.20)` |
-| `--surface-solid` (fallback) | `#0E1513` | `#FFFFFF` |
+| `--bg` | `#060A09` | `#DDE8E3` |
+| `--text` | `#EAF2EF` | `#08130F` |
+| `--muted` | `#A9BDB6` | `#2E4239` |
+| `--accent` (texto, enlaces, iconos) | `#34D399` | `#046C4E` |
+| Botón primario (`--btn-bg`, `--btn-fg`) | fondo `#34D399`, texto `#04120C` | fondo `#046C4E`, texto `#FFFFFF` |
+| Foco | anillo 2 px `--accent`, offset 2 px | igual |
+| `--glass-bg` | `rgba(10,16,14,0.55)` | `rgba(250,253,251,0.60)` |
+| `--glass-border` | `rgba(255,255,255,0.12)` | `rgba(4,90,64,0.22)` |
+| `--solid` (fallback del glass) | `#0E1513` | `#F7FBF9` |
+| `--glow` (brillo tras el retrato) | `rgba(52,211,153,0.38)` | `rgba(4,108,78,0.34)` |
+| `--shadow` | `0 24px 60px rgba(0,0,0,0.45)` | `0 24px 60px rgba(4,40,28,0.20)` |
+| `--todo`, `--todo-bg` (marcas `TODO`) | `#FBBF24`, `rgba(251,191,36,0.12)` | `#92400E`, `rgba(180,83,9,0.10)` |
+| `--rb1` … `--rb7` (cinta) | `#34D399 #0F766E #10B981 #065F46 #2DD4BF #047857 #34D399` | `#0D9488 #34D399 #059669 #2DD4BF #047857 #10B981 #14B8A6` |
+| `--ribbon-opacity` | `1` | `0.9` |
 
-Los jades brillantes del mesh son decorativos y nunca llevan texto encima. El tema se define con `:root` y `:root[data-theme="light"]`.
+La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se mide en su peor punto (§8). El tema se define con `:root` y `:root[data-theme="light"]`.
 
-### 7.3 Mesh y glass
-- Mesh solo con CSS: capas `radial-gradient` en un pseudo-elemento `body::before` con `position: fixed; z-index: -1`. Estático, sin imágenes pesadas ni canvas.
-- `.glass`: fondo `--surface-solid` por defecto; dentro de `@supports (backdrop-filter: blur(1px))` pasa a `--glass-bg` con `backdrop-filter: blur(14px) saturate(1.2)` (con prefijo `-webkit-`).
+### 7.3 Cinta y glass
+- **Cinta** (`layout/PageBackground`): SVG inline detrás de toda la página, sin imágenes ni mesh CSS.
+  - Siete trazos con degradados verticales de `--rb1`…`--rb7`. Cada trazo se dibuja dos veces, ancho con desenfoque 22 y fino con desenfoque 4. Cada uno se define una vez y se reutiliza con `<use>`, con los datos en coordenadas relativas. Es el mismo dibujo que la referencia, comprobado píxel a píxel, a un tercio de su tamaño (13 KB, 2 KB con gzip).
+  - Encima lleva un velo central de `--bg` al 30 %.
+  - Cubre la página con `preserveAspectRatio="xMidYMin slice"` y `--ribbon-opacity`.
+  - Es decorativa: `aria-hidden="true"` y `focusable="false"`.
+  - Sin `background-attachment: fixed` ni parallax.
+- **Texto directamente sobre la cinta** (h2, rótulos `~/ruta`, entradillas): en cada rama que lo añada se mide bajo el texto real, en los dos temas, a 390 y 1280 px. El umbral es 4,5:1 para texto normal y 3:1 para texto grande (≥ 24 px, o ≥ 18,66 px en negrita).
+  - Si falla, se corrige en este orden: 1) desplazar la cinta para que sus brillos no caigan detrás del texto; 2) un velo local detrás del bloque de texto (degradado radial del color de `--bg`, sin `backdrop-filter`); 3) bajar la opacidad de la cinta en esa zona.
+  - No se cambian los tokens de color del texto ni del acento.
+  - Cualquier corrección que cambie el aspecto respecto a la referencia se enseña con una captura de antes y otra de después.
+- `.glass`: fondo `--solid` por defecto; dentro de `@supports (backdrop-filter: blur(1px))` pasa a `--glass-bg` con `backdrop-filter: blur(14px) saturate(1.2)` (con prefijo `-webkit-`). No lleva sombra propia: cada elemento usa `--shadow` o no, según el diseño.
 - Fallback sólido bajo `@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)`.
-- Reglas: blur máximo 16 px, sin glass anidado, no más de 6 elementos con `backdrop-filter` visibles a la vez, alfa de `--glass-bg` no inferior a 0,55.
+- **Reglas:**
+  - Blur máximo 16 px y sin glass anidado.
+  - No más de 8 elementos con `backdrop-filter` visibles a la vez: Stack muestra 6 tarjetas más la cabecera. Vale para el MVP; el rendimiento en móvil se mide en la tarea 14.
+  - Alfa de `--glass-bg` no inferior a 0,55.
 
 ### 7.4 Tipografía
 | Uso | Fuente | Pesos |
@@ -186,7 +199,7 @@ Los jades brillantes del mesh son decorativos y nunca llevan texto encima. El te
 
 ## 8. Accesibilidad (objetivo WCAG 2.2 AA)
 
-- Contraste 4,5:1 en texto normal; 3:1 en texto grande (≥ 24 px, o ≥ 18,66 px en negrita) y en bordes o iconos que sean el único indicador de un control. Se mide en ambos temas y en los peores puntos del mesh.
+- Contraste 4,5:1 en texto normal; 3:1 en texto grande (≥ 24 px, o ≥ 18,66 px en negrita) y en bordes o iconos que sean el único indicador de un control. Se mide en ambos temas y, para el texto que va directamente sobre la cinta, en sus peores puntos.
 - Foco visible siempre; nunca `outline: none` sin sustituto.
 - Navegación completa con teclado, `skip link` y menú móvil operable con teclado.
 - Áreas táctiles de al menos 44×44 px.
@@ -217,7 +230,7 @@ Objetivos de trabajo, no cifras garantizadas:
 ## 11. Criterios de aceptación (por sección)
 
 1. Lighthouse y axe sin errores en tema oscuro y claro.
-2. Contraste verificado en los peores puntos del mesh.
+2. Contraste verificado en los peores puntos de la cinta.
 3. Navegación completa solo con teclado.
 4. Revisión en móvil real o emulación de gama baja, con y sin `backdrop-filter`.
 5. Textos idénticos a este documento; cualquier dato no listado aquí se marca `TODO` y se pregunta.
@@ -228,4 +241,3 @@ Objetivos de trabajo, no cifras garantizadas:
 - Métricas Lighthouse del propio portfolio (tras medir).
 - Compra y configuración del dominio.
 - Traducción al inglés del contenido (la redacta Claude, la revisa Guillermo).
-- Fondo de página por piezas (oscuro y claro)

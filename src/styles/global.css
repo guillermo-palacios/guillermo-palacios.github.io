@@ -2,38 +2,75 @@
 @import 'tailwindcss' source('..');
 @import './fonts.css';
 
-/* Design tokens (spec §7.2). Dark is the default theme; data-theme="light" switches to light. */
+/*
+ * Design tokens (spec §7.2), from the final design (ContenidoMedia/diseno-portfolio): .t-dark is
+ * :root and .t-light, with the override that only pagina-claro.html carries, is
+ * data-theme="light". Dark is the default theme.
+ */
 :root {
   color-scheme: dark;
 
   --bg: #060a09;
   --text: #eaf2ef;
-  --text-muted: #a9bdb6;
+  --muted: #a9bdb6;
   --accent: #34d399;
   --btn-bg: #34d399;
-  --btn-text: #04120c;
-  --focus: #34d399;
+  --btn-fg: #04120c;
   --glass-bg: rgba(10, 16, 14, 0.55);
   --glass-border: rgba(255, 255, 255, 0.12);
-  --surface-solid: #0e1513;
+  --solid: #0e1513;
+  --glow: rgba(52, 211, 153, 0.38);
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  --todo: #fbbf24;
+  --todo-bg: rgba(251, 191, 36, 0.12);
 
-  /* Glass edge: 1px top highlight and a soft outer shadow. */
+  /* Ribbon behind the page (layout/PageBackground): gradient colours and overall opacity. */
+  --rb1: #34d399;
+  --rb2: #0f766e;
+  --rb3: #10b981;
+  --rb4: #065f46;
+  --rb5: #2dd4bf;
+  --rb6: #047857;
+  --rb7: #34d399;
+  --ribbon-opacity: 1;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+
+  --bg: #dde8e3;
+  --text: #08130f;
+  --muted: #2e4239;
+  --accent: #046c4e;
+  --btn-bg: #046c4e;
+  --btn-fg: #ffffff;
+  --glass-bg: rgba(250, 253, 251, 0.6);
+  --glass-border: rgba(4, 90, 64, 0.22);
+  --solid: #f7fbf9;
+  --glow: rgba(4, 108, 78, 0.34);
+  --shadow: 0 24px 60px rgba(4, 40, 28, 0.2);
+  --todo: #92400e;
+  --todo-bg: rgba(180, 83, 9, 0.1);
+
+  --rb1: #0d9488;
+  --rb2: #34d399;
+  --rb3: #059669;
+  --rb4: #2dd4bf;
+  --rb5: #047857;
+  --rb6: #10b981;
+  --rb7: #14b8a6;
+  --ribbon-opacity: 0.9;
+}
+
+/*
+ * Temporary (redesign R1): the old tokens that the header, hero, experience and projects still
+ * use until each one is rewritten to the new design. Remove this block, the matching @theme
+ * colours and .section-card* in R5 (feat/redesign-projects).
+ */
+:root {
   --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
   --glass-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.5);
-
-  /* Mesh glows (spec §7.3): the two palette jades, #34d399 and #047857, purely decorative. */
-  --mesh-1: rgba(52, 211, 153, 0.2);
-  --mesh-2: rgba(4, 120, 87, 0.45);
-  --mesh-3: rgba(52, 211, 153, 0.1);
-
-  /* Soft jade glow behind the hero portrait, inside the glass panel (no extra backdrop-filter). */
   --portrait-glow: rgba(52, 211, 153, 0.22);
-
-  /*
-   * Sunken box inside a glass card (technologies): no backdrop-filter, since glass is never
-   * nested. A translucent fill a little darker than the card, an inner shadow at the top and a
-   * faint highlight under the bottom edge.
-   */
   --well-bg: rgba(0, 0, 0, 0.24);
   --well-border: rgba(255, 255, 255, 0.07);
   --well-shadow:
@@ -41,32 +78,9 @@
 }
 
 :root[data-theme='light'] {
-  color-scheme: light;
-
-  --bg: #f6faf8;
-  --text: #0b1a15;
-  --text-muted: #3d524a;
-  --accent: #047857;
-  --btn-bg: #047857;
-  --btn-text: #ffffff;
-  --focus: #047857;
-  --glass-bg: rgba(255, 255, 255, 0.62);
-  --glass-border: rgba(4, 120, 87, 0.2);
-  --surface-solid: #ffffff;
-
   --glass-highlight: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
   --glass-shadow: 0 8px 24px -4px rgba(11, 26, 21, 0.1);
-
-  /*
-   * Same jades with lower alpha: a fainter mesh on the light background. The --mesh-2 alpha
-   * (0.07) is capped by --accent contrast on the mesh peak: 4.73:1, close to the 4.5:1 minimum.
-   */
-  --mesh-1: rgba(52, 211, 153, 0.14);
-  --mesh-2: rgba(4, 120, 87, 0.07);
-  --mesh-3: rgba(52, 211, 153, 0.08);
-
   --portrait-glow: rgba(52, 211, 153, 0.14);
-
   --well-bg: rgba(11, 26, 21, 0.035);
   --well-border: rgba(4, 120, 87, 0.14);
   --well-shadow:
@@ -123,14 +137,19 @@
   --color-*: initial;
   --color-bg: var(--bg);
   --color-text: var(--text);
-  --color-muted: var(--text-muted);
+  --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-btn-bg: var(--btn-bg);
-  --color-btn-text: var(--btn-text);
-  --color-focus: var(--focus);
+  --color-btn-fg: var(--btn-fg);
   --color-glass: var(--glass-bg);
   --color-glass-border: var(--glass-border);
-  --color-surface-solid: var(--surface-solid);
+  --color-solid: var(--solid);
+  --color-todo: var(--todo);
+  --color-todo-bg: var(--todo-bg);
+
+  /* Temporary (redesign R1): old names still in use until R5. */
+  --color-btn-text: var(--btn-fg);
+  --color-surface-solid: var(--solid);
   --color-well: var(--well-bg);
   --color-well-border: var(--well-border);
 }
@@ -184,23 +203,15 @@
     line-height: var(--text-base--line-height);
   }
 
+  /*
+   * Temporary (redesign R1): the 1.125rem body text from lg, the heading sizes and the global
+   * reading measure of the old sections. The design keeps 1rem and sets sizes and measure per
+   * class (.body keeps 44.16em); remove these rules and the h1-h4 scale in @theme in R5.
+   */
   @media (width >= 64rem) {
     body {
       font-size: var(--text-lg);
     }
-  }
-
-  /* Static CSS-only mesh (spec §7.3), painted between the html background and the content. */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image:
-      radial-gradient(55% 45% at 12% 8%, var(--mesh-1), transparent 70%),
-      radial-gradient(50% 55% at 92% 38%, var(--mesh-2), transparent 70%),
-      radial-gradient(65% 45% at 35% 100%, var(--mesh-3), transparent 70%);
   }
 
   h1,
@@ -255,24 +266,24 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 }
 
 @layer components {
   /*
-   * Glass surface (spec §7.3): solid by default, translucent only where backdrop-filter works.
-   * .section-card-glass is the same surface, with its own outline (below).
+   * Glass surface (spec §7.3), as in the design: solid by default, translucent only where
+   * backdrop-filter works. No shadow of its own: each glass element sets var(--shadow) or not.
+   * .section-card-glass (temporary, until R5) is the same surface with its own outline (below).
    */
   .glass,
   .section-card-glass {
-    background-color: var(--surface-solid);
+    background-color: var(--solid);
   }
 
   .glass {
     border: 1px solid var(--glass-border);
-    box-shadow: var(--glass-highlight), var(--glass-shadow);
   }
 
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
@@ -287,13 +298,14 @@
   @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
     .glass,
     .section-card-glass {
-      background-color: var(--surface-solid);
+      background-color: var(--solid);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
     }
   }
 
   /*
+   * Temporary (redesign R1): removed with ui/SectionCard in R5.
    * Section card (SectionCard): the h2 sits in a tab joined to the top-left corner of the card.
    * Tab and card share ONE glass surface, so the blur is continuous and the joint has no seam
    * (two glass elements each blur only their own box, which leaves a step where the mesh changes

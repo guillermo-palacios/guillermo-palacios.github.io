@@ -12,6 +12,7 @@ Decisiones acordadas que no estaban en la spec:
 - **Extras aceptados:** `@astrojs/sitemap`, favicon + imagen OG (diseño `TODO`), `eslint-plugin-jsx-a11y`.
 - **Rechazado:** detectar el idioma del navegador en `/`.
 - **`noindex`** hasta el pre-lanzamiento (tarea 17).
+- **Rediseño (diciembre de 2026):** el diseño final (`ContenidoMedia/diseno-portfolio/`, sin versionar) sustituye a la estética anterior y manda en diseño, textos y comportamiento. Se implementa en las ramas R1–R12 (§8), que sustituyen a las tareas 11 y 12. El inglés de los textos nuevos lo redacta Claude y lo aprueba Guillermo en cada rama; las frases que cambian afirmaciones sobre él se revisan aparte, una a una.
 
 ## 1. Estructura de carpetas
 ```
@@ -24,7 +25,7 @@ public/
   robots.txt
 src/
   config.ts                         # SITE_INDEXABLE = false, URLs base
-  assets/portrait/  assets/moodnest/  assets/decor/ (vacío)
+  assets/portrait/  assets/moodnest/
   components/
     layout/   Header, Nav, MobileMenu, LanguageSwitcher, ThemeToggle, SkipLink, SeoHead
     sections/ Hero, Experience, Projects, Stack, AiWorkflow, Education, Contact
@@ -50,8 +51,13 @@ src/
 
 ## 3. Tokens, Tailwind y tema
 - **Tailwind v4** con `@tailwindcss/vite`. Descartado: v3 con `@astrojs/tailwind`, que está deprecada.
-- **`global.css`:** en `:root`, los tokens oscuros de §7.2 (`--bg`, `--text`, `--text-muted`, `--accent`, `--btn-bg`, `--btn-text`, `--focus`, `--glass-bg`, `--glass-border`, `--surface-solid`) y `color-scheme: dark`. En `:root[data-theme="light"]`, los claros. `@theme inline` mapea `--color-*` y `--font-*` a esas variables, lo que da utilidades como `bg-bg`, `text-muted` o `text-accent`. Descartado: la variante `dark:`, que duplica clases y saca los colores de los tokens.
-- **`.glass` y el mesh (`body::before`)** siguen §7.3: `@supports`, prefijo `-webkit-` y fallback para `prefers-reduced-transparency`/`prefers-contrast`.
+- **`global.css`:**
+  - En `:root`, los tokens oscuros de §7.2 (`--bg`, `--text`, `--muted`, `--accent`, `--btn-bg`, `--btn-fg`, `--glass-bg`, `--glass-border`, `--solid`, `--glow`, `--shadow`, `--todo`, `--todo-bg`, `--rb1`…`--rb7`, `--ribbon-opacity`) y `color-scheme: dark`. En `:root[data-theme="light"]`, los claros.
+  - `@theme inline` mapea `--color-*` y `--font-*` a esas variables, lo que da utilidades como `bg-bg`, `text-muted` o `text-accent`. Descartado: la variante `dark:`, que duplica clases y saca los colores de los tokens.
+  - Hasta R5, un bloque marcado como temporal mantiene los tokens y utilidades viejos (`--well-*`, `--glass-highlight`, `--glass-shadow`, `--portrait-glow`, `btn-text`, `surface-solid`, `.section-card*`) y la tipografía base anterior para las secciones aún sin rehacer.
+- **`.glass` y la cinta (`layout/PageBackground`)** siguen §7.3: `@supports`, prefijo `-webkit-` y fallback para `prefers-reduced-transparency`/`prefers-contrast`.
+  - La cinta es un SVG inline con `<use>` y coordenadas relativas: mismo dibujo que la referencia, comprobado píxel a píxel. Lleva un estilo global para no añadir `data-astro-cid` a cada elemento.
+  - Descartado: las piezas `fondo-*.webp` del diseño, que la página final no usa.
 - **Anchos:** `--container-page` (80rem, `max-w-page`) para la cabecera y `--container-section` (`max-w-section`, 4rem menos por lado, `--section-inset`) para el hero y las tarjetas de sección, con margen lateral `--section-gutter` (desde `lg`, el de la cabecera más 4rem).
 - **Tema:** `:root` es oscuro. Hasta la tarea 13 el script fuerza oscuro salvo elección manual, para no mostrar un tema claro a medio pulir. Desde la tarea 13 se sigue `prefers-color-scheme` y luego la elección guardada, como pide §9. La desviación temporal queda anotada en la spec (tarea 2).
 - **Anti-parpadeo:** `<script is:inline>` al principio del `<head>` (menos de 300 B). Lee `localStorage` dentro de `try/catch` y pone `data-theme` antes del primer pintado. Descartado: un script de módulo, que se ejecuta después de pintar y produce parpadeo.
@@ -150,27 +156,54 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Nota:* `ui/Todo` muestra los enlaces con `TODO` como texto resaltado, sin `href`.
   *Nota:* los `alt` de las cinco capturas (`src/assets/moodnest/moodnest-1..5.jpg`) se escriben aquí (en los JSON).
   *Nota (`fix/projects`):* enlace a la documentación del TFG descartado (quizá en el futuro, una Release limpia en `tfg-moodnest`). Enlace «sitio en vivo» del portfolio eliminado por redundante.
-- [ ] **11. `feat/stack-ai`**.
-  *Acepta:* dos niveles sin barras; sin hipérboles.
-  *Nota:* las etiquetas de campo del JSON (`stack.columns`) vienen de nombres de campo de la spec y no están aprobadas como texto visible; se decide una a una cuáles se muestran y con qué texto.
-  *Nota:* frase opcional de §6.5 (qué revisas siempre personalmente antes de aceptar cambios): pedírtela y, si la hay, añadirla como `ai.personalReview`, opcional en `types.ts`; si no, no se renderiza.
-- [ ] **12. `feat/education-contact`**.
-  *Acepta:* las certificaciones no se renderizan con `[]` y sí con un elemento de prueba; el footer tiene los tres enlaces.
-  *Nota:* las etiquetas de campo del JSON (`education.languages.label`, `education.continuousLearning.label`, `education.certificationsLabel` y `contact.labels`) vienen de nombres de campo de la spec y no están aprobadas como texto visible; se decide una a una cuáles se muestran y con qué texto.
-  *Pendiente tras esta tarea:* repartir el mesh por toda la página (aplazado en la tarea 8), ya con todas las secciones montadas, y remedir el contraste en los dos temas, incluidos los peores puntos del mesh.
-  *Nota:* el reparto del mesh y el fondo de página con imagen por piezas (rama aparte, ver Pendientes) se deciden juntos.
+- **11 y 12.** Sustituidas por el rediseño (R1–R12, abajo). Lo que seguía vigente de sus notas pasa a R8 (certificaciones) y R10 (enlaces del footer).
+
+**Rediseño (R1–R12).** Por rama:
+1. Se lee de la referencia solo la sección que toca.
+2. Se enseñan los cambios de `es.json` con el borrador de `en.json` y, aparte, una a una, las frases que cambian afirmaciones sobre Guillermo.
+3. Se implementa y se verifica en modo MVP.
+4. Si la rama pone texto directamente sobre la cinta (h2, rótulos `~/ruta`, entradillas), se mide su contraste bajo el texto real, en los dos temas, a 390 y 1280 px, según la regla de la spec §7.3.
+   - El umbral es 4,5:1 para texto normal y 3:1 para texto grande.
+   - Si falla, se corrige en este orden: desplazar la cinta, poner un velo local de `--bg` sin `backdrop-filter` y bajar la opacidad de la cinta en esa zona.
+   - No se tocan los tokens de texto ni de acento.
+   - Cualquier corrección que cambie el aspecto se enseña con captura de antes y después.
+5. Se actualiza el §6 de la spec y se confirma el commit.
+
+- [ ] **R1. `feat/redesign-tokens`**: tokens del diseño (§7.2) y `@theme`, `.glass`, cinta SVG (`layout/PageBackground`) en lugar del mesh, esqueleto de `BaseLayout` (`#top` con `overflow: clip`) y alias temporales.
+  *Medido:*
+  - La cinta pinta igual que la referencia (0 píxeles distintos a 1440×6400, en los dos temas).
+  - Tamaño: 33 010 B (6 118 B con gzip) en la referencia; 13 253 B (2 099 B) en el HTML. HTML de `/es/`: 51 451 B (10 381 B).
+  - Contraste del texto sobre el peor punto de la cinta, sin glass:
+    - Oscuro, punto más claro: `#21987C` a 1440 px y `#25A885` a 390 px. `--text` 3,15 / 2,63; `--muted` 1,82 / 1,52; `--accent` 1,87 / 1,56.
+    - Claro, punto más oscuro (el peor para texto oscuro): `#53A992` / `#39A184`. `--text` 6,72 / 5,95; `--muted` 3,82 / 3,38; `--accent` 2,29 / 2,03.
+  - Ver la nota de la tarea 14.
+- [ ] **R2. `feat/redesign-header`**: cabecera, navegación, menú móvil, selector de idioma segmentado, tema, CV, monograma y favicon.
+- [ ] **R3. `feat/redesign-hero`**: hero, retrato nuevo y carruseles deslizables (`marquee.ts`).
+- [ ] **R4. `feat/redesign-experience`**: acordeón de hitos (`accordion.ts`); se borra `tabs.ts`.
+- [ ] **R5. `feat/redesign-projects`**: MoodNest (coverflow) y Este portfolio; se borran `SectionCard`, `LinkPills`, `TechPill`, los `.jpg` viejos y los alias temporales.
+- [ ] **R6. `feat/redesign-stack`**: muro de palabras y 6 tarjetas.
+- [ ] **R7. `feat/redesign-ai`**: fichas y declaración.
+- [ ] **R8. `feat/redesign-education`**: formación, idiomas y formación continua.
+  *Acepta:* las certificaciones no se renderizan con `[]` y sí con un elemento de prueba.
+- [ ] **R9. `feat/redesign-contact`**: contacto. Si se queda «ubicación: cualquiera, sin restricciones», se actualiza la spec §4 en esta rama.
+- [ ] **R10. `feat/redesign-footer`**: footer con los tres enlaces de contacto, idioma (enlaces de 44 px) y botón «Pausar animaciones».
+  - El botón detiene todo lo que se mueve solo: carruseles, palabras rotativas, punto pulsante y barra indeterminada.
+  - Cada carrusel se pausa también al recibir el foco de teclado.
+- [ ] **R11. `feat/redesign-a11y-statement`**: declaración de accesibilidad redactada como objetivo, con limitaciones conocidas, fecha y el email para avisar de problemas. No afirma conformidad.
+- [ ] **R12. `docs/redesign-wrapup`**: JS total medido (spec §9 y CLAUDE.md) y estructura (§1, §4 y §5 de este plan).
 - [ ] **13. `feat/light-theme`**: pulir el tema claro y activar `prefers-color-scheme`; quitar la nota de §9.
-  *Acepta:* contraste ≥ 4,5:1 en los peores puntos del mesh; axe limpio en claro.
-  *Nota:* el alfa de `--mesh-2` en el tema claro (0,07) está limitado por el contraste de `--accent` sobre el pico del mesh (4,73:1).
+  *Acepta:* contraste ≥ 4,5:1 en los peores puntos de la cinta bajo el texto; axe limpio en claro.
+  *Nota:* los tokens claros ya vienen del diseño final (R1).
 - [ ] **14. `chore/a11y-audit`**, en los dos temas.
   *Acepta:* Lighthouse ≥ 95 ×4 en móvil y escritorio; axe limpio; zoom al 200 % y 320 px correctos; navegación solo con teclado.
   *Nota:* repetir en toda la web la comprobación de WCAG 1.4.12 (line-height 1,5; letter-spacing 0,12em; word-spacing 0,16em; 2em tras los párrafos), que en la tarea 7 solo se hizo en la cabecera.
-  *Nota:* probar la pestaña del título de sección (`ui/SectionCard`: `clip-path` + `backdrop-filter` + unidades de contenedor) en Firefox y Safari; en la tarea 9 solo se probó en Chromium (Edge).
-  *Nota:* revisar el impacto de `container-type` en el LCP: en local añade unos 60 ms al primer pintado (Chromium maqueta antes de que lleguen las fuentes y otra vez al llegar); con red y CPU limitadas no se apreció diferencia. Medirlo con Lighthouse sobre el sitio desplegado.
   *Nota:* comprobar la compatibilidad con Safari 16 y la cuota real de ese navegador. La Popover API llega en Safari 17: sin ella, el panel del menú móvil no se oculta. Con esos datos se decide si hace falta un fallback (la tarea 6 no añadió ninguno).
-- [ ] **15. `feat/seo-assets`**: favicon y OG (según tu diseño) + revisión de la traducción EN.
+  *Nota (rediseño):* revisar 2.2.2 completo: el botón de pausa detiene todo lo que se mueve solo y cada carrusel se pausa con el foco de teclado. Revisar también los carruseles y el coverflow con teclado y lector de pantalla.
+  *Nota (rediseño):* medir el rendimiento en móvil con hasta 8 elementos con `backdrop-filter` a la vez (Stack). Si cae, las tarjetas de Stack llevan fondo sólido en móvil.
+  *Nota (rediseño):* repasar en toda la página, en los dos temas, el contraste del texto que va directamente sobre la cinta. Cada rama ya lo mide y lo corrige con la regla de la spec §7.3, porque en R1 el peor punto de toda la cinta no llega a 4,5:1 (ver R1).
+  *Nota (rediseño):* la declaración de accesibilidad (R11) solo añade la conformidad con WCAG 2.2 AA después de esta auditoría.
+- [ ] **15. `feat/seo-assets`**: OG (según tu diseño) + revisión de la traducción EN. El favicon llega con el rediseño (R2).
   *Acepta:* OG válido en el depurador de LinkedIn; EN revisado por ti.
-  *Nota:* incluye una página 404 bilingüe, porque GitHub Pages sirve `404.html`.
 - [ ] **16. `docs/metrics`**: Lighthouse real del sitio desplegado → JSON del proyecto 2.
   *Acepta:* cifras de una medición real, con el informe guardado.
 - [ ] **17. `chore/pre-launch`**:
@@ -186,4 +219,4 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
 `npm run lint && npm run check && npm run build && npm run preview`. Después: axe y Lighthouse (móvil y escritorio, los dos temas) sobre `/es/` y `/en/`, navegación solo con teclado, 320 px, zoom al 200 % y una pasada sin `backdrop-filter`.
 
 ## Pendientes (`TODO`, no bloquean hasta la tarea 17)
-favicon/OG · fondo de página con imagen por piezas (en una rama aparte) · URLs · meta descriptions · frase opcional de la sección de IA · métricas.
+favicon (R2) y OG · URLs · meta descriptions · frase opcional de la sección de IA (R7) · métricas · página 404 bilingüe (GitHub Pages sirve `404.html`).
