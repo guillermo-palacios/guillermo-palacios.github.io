@@ -133,17 +133,23 @@ Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).
 ## 7. Especificación de diseño
 
 ### 7.1 Estilo
-Glassmorphism sobre fondo gradient mesh, inspirado en referencias de esferas y anillos 3D con tarjetas de cristal. Sobrio y técnico, no lúdico. Referencia principal: la de tonos verdes sobre fondo negro.
+Glassmorphism sobre fondo gradient mesh, tarjetas de cristal sobre un fondo de cintas translúcidas jade. Sobrio y técnico, no lúdico. Referencia principal: la de tonos verdes sobre fondo negro.
 
 - **Tema oscuro (por defecto):** negro con mesh verde jade y brillos.
-- **Tema claro:** fondo principal blanco con el mismo mesh jade, más tenue.
+- **Tema claro:** base teñida de menta (no blanco puro) con cintas verdes con color real, para que el cristal se perciba.
 - **Navegación, tarjetas, chips y botones secundarios:** glass. Texto largo siempre sobre capa semiopaca.
 - **Hero:** un único panel glass con el texto y el retrato. El retrato va anclado al borde inferior del panel, que lo recorta con su radio; detrás lleva un degradado radial jade suave (`--portrait-glow`, por tema), sin `backdrop-filter` adicional. Dentro del panel no hay glass anidado: los botones secundarios llevan borde de acento y los enlaces a GitHub y LinkedIn son píldoras neutras con borde sutil (`--glass-border`).
 - **Ancho:** la cabecera usa el contenedor máximo de 80rem (`--container-page`, clase `max-w-page`), con margen lateral `--header-gap`.
 - El hero y las tarjetas de sección son más estrechos (`--container-section`, clase `max-w-section`: 4rem menos por cada lado, `--section-inset`) y van centrados, de modo que la barra sobresale a los lados; desde `lg` su margen lateral es `--section-gutter` (el de la cabecera más 4rem).
 - **Fondo de página:** imagen por piezas, pendiente (en una rama aparte). Hasta entonces, el mesh CSS de §7.3.
 - **Sin animaciones** en la fase 1. Si se añaden después, respetar `prefers-reduced-motion`.
-- Se implementa y pule primero el tema oscuro; el claro usa los mismos tokens y se verifica por separado.
+- **Fondo de página (propuesta, pendiente de validar en los mockups):**
+  - Base: imagen generada (oscura, 1088×3904, cintas translúcidas jade sobre negro). Habrá una versión clara con base menta y cintas verdes con color real.
+  - Por piezas decorativas, no una pieza por sección: 3 o 4 recortes (cintas) pegados al borde izquierdo o derecho de cada sección, alternando lados con CSS y reutilizados en espejo, con los bordes superior e inferior fundidos con el color base. Una sección nueva hereda su decoración sin tocar imágenes.
+  - Carga como `<img loading="lazy" alt="" aria-hidden="true">`, no como `background-image` (que no se carga en diferido). Una imagen por tema; comprobar en Network que solo se descarga la del tema activo.
+  - Contraste: el script de imágenes limita el brillo de las zonas claras y se mide una vez el peor píxel de cada pieza bajo el glass.
+  - Sin `background-attachment: fixed` ni parallax. Mientras no esté hecho, se usa el mesh CSS de §7.3 como respaldo.
+- **Tecnologías:** píldoras con icono de Tabler Icons y nombre visible, con el mismo estilo que las de GitHub y LinkedIn, sin colores de marca y no interactivas (sin hover ni foco por ahora).
 
 ### 7.2 Paleta (tokens CSS)
 Los ratios son aproximados: **verificar con WebAIM Contrast Checker, axe o Lighthouse** antes de darlos por válidos.
@@ -222,4 +228,4 @@ Objetivos de trabajo, no cifras garantizadas:
 - Métricas Lighthouse del propio portfolio (tras medir).
 - Compra y configuración del dominio.
 - Traducción al inglés del contenido (la redacta Claude, la revisa Guillermo).
-- Tema claro: implementar tras pulir el oscuro.
+- Fondo de página por piezas (oscuro y claro)
