@@ -181,7 +181,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
     - Oscuro, punto más claro: `#21987C` a 1440 px y `#25A885` a 390 px. `--text` 3,15 / 2,63; `--muted` 1,82 / 1,52; `--accent` 1,87 / 1,56.
     - Claro, punto más oscuro (el peor para texto oscuro): `#53A992` / `#39A184`. `--text` 6,72 / 5,95; `--muted` 3,82 / 3,38; `--accent` 2,29 / 2,03.
   - Ver la nota de la tarea 14.
-- [ ] **R2. `feat/redesign-header`**: cabecera, navegación, menú móvil, selector de idioma segmentado, tema, CV, monograma y favicon.
+- [x] **R2. `feat/redesign-header`**: cabecera, navegación, menú móvil, selector de idioma segmentado, tema, CV, monograma y favicon.
   *Nota:* entre 1024 y 1133 px (ES) o 1100 px (EN) la barra del diseño no cabe: a 1024 px faltan 111 px y el botón de CV se cortaba. Se oculta el nombre entre 1024 y 1180 px (aprobado). Medido de 320 a 1440 px en ES y EN: nada se sale de la barra.
   *Nota:* sigue siendo un popover (Popover API) en lugar del panel en flujo del diseño. Mismo aspecto, pero cubre la página en vez de empujarla, y mantiene Esc, el cierre al pulsar fuera y la vuelta del foco nativos. El botón de menú va el último en el DOM, no reordenado con `order`, para que el orden de tabulación coincida con el visual.
   *Nota:* los enlaces ES y EN miden 42 px dentro del borde del grupo; un pseudo-elemento lleva su área táctil a 44 px sin cambiar el aspecto.
