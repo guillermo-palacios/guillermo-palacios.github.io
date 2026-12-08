@@ -169,7 +169,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
    - Cualquier corrección que cambie el aspecto se enseña con captura de antes y después.
 5. Se actualiza el §6 de la spec y se confirma el commit.
 
-- [ ] **R1. `feat/redesign-tokens`**: tokens del diseño (§7.2) y `@theme`, `.glass`, cinta SVG (`layout/PageBackground`) en lugar del mesh, esqueleto de `BaseLayout` (`#top` con `overflow: clip`) y alias temporales.
+- [x] **R1. `feat/redesign-tokens`**: tokens del diseño (§7.2) y `@theme`, `.glass`, cinta SVG (`layout/PageBackground`) en lugar del mesh, esqueleto de `BaseLayout` (`#top` con `overflow: clip`) y alias temporales.
   *Medido:*
   - La cinta pinta igual que la referencia (0 píxeles distintos a 1440×6400, en los dos temas).
   - Tamaño: 33 010 B (6 118 B con gzip) en la referencia; 13 253 B (2 099 B) en el HTML. HTML de `/es/`: 51 451 B (10 381 B).
