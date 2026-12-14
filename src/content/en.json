@@ -45,18 +45,51 @@
     "role": "Software Engineer",
     "location": "Córdoba, Spain",
     "email": "palaciosgarciaguillermo7@gmail.com",
+    "mailSubject": "Opportunity for Guillermo",
     "github": "https://github.com/guillermo-palacios",
     "linkedin": "https://www.linkedin.com/in/guillermo-palacios-garcia"
   },
   "hero": {
     "name": "Guillermo Palacios",
-    "role": "Software Engineer",
-    "subtitle": "Computer Engineer (Software Engineering). Backend, full-stack and AI-assisted development.",
-    "portraitAlt": "Portrait of Guillermo Palacios García smiling, wearing a black suit",
+    "roleLine": "{word} Software Engineer",
+    "roleWords": ["Backend", "Full-stack", "AI-assisted"],
+    "roleSr": "Backend, full-stack and AI-assisted Software Engineer",
+    "subtitle": "I'm a Computer Engineer specializing in software design and development, with hands-on experience as a full-stack developer. I take part in every stage of the product lifecycle, working in technical teams and bringing AI tools into my development process.",
+    "portraitAlt": "Portrait of Guillermo Palacios smiling, wearing a dark suit, white shirt and green tie, with his arms crossed",
     "cta": {
-      "cv": "Download CV (PDF)",
-      "contact": "Contact"
-    }
+      "cv": "Download CV (PDF)"
+    },
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "C#",
+      "ASP.NET MVC",
+      "TypeScript",
+      "MongoDB",
+      "SQL Server",
+      "Docker",
+      "Git",
+      "Tailwind CSS",
+      "Python",
+      "JavaScript",
+      ".NET Framework",
+      "Astro",
+      "Entity Framework",
+      "JUnit",
+      "HTML5",
+      "GitHub",
+      "ASP.NET Identity",
+      "C++",
+      "Mockito",
+      "CSS3",
+      "JWT",
+      "SQL",
+      "Postman",
+      "Bootstrap 5",
+      "C"
+    ],
+    "technologiesLabel": "Technologies"
   },
   "experience": {
     "title": "Experience",

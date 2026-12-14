@@ -1,15 +1,20 @@
 ---
-// Hero (spec §6.1): a single glass panel, as wide as the section cards and narrower than the
-// header bar (max-w-section and the --section-gutter gutter). Text first; from md the portrait
-// takes a right-hand column. The portrait
-// sits on the panel's bottom edge and the panel clips it (overflow-hidden and its radius); behind
-// it, a soft jade glow in plain CSS, so there is no nested glass.
+// Hero from the final design (spec §6.1): no panel, the text straight on the page with the
+// portrait anchored bottom right over a soft jade glow, then a glass card with the technology
+// carousel. h1 = name only; the role line has a rotating word (aria-hidden, with the whole line
+// for screen readers). The big email opens a message with a subject. CV button, then LinkedIn and
+// GitHub as icon buttons (aria-label and title).
+// Below 1024 px the text keeps to 60 % beside a smaller portrait; below 768 px everything stacks,
+// text first and the portrait under it. The text comes first in the DOM at every width.
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/portrait/portrait.webp';
 import { CV_PATHS } from '../../config';
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
+import MailLink from '../ui/MailLink.astro';
+import Marquee from '../ui/Marquee.astro';
+import RotatingText from '../ui/RotatingText.astro';
 
 interface Props {
   lang: Locale;
@@ -18,71 +23,297 @@ interface Props {
 const { lang } = Astro.props;
 const { hero, profile, ui } = getContent(lang);
 
+const [before = '', after = ''] = hero.roleLine.split('{word}');
+if (!hero.roleLine.includes('{word}')) {
+  throw new Error(`hero.roleLine (${lang}) needs a {word} placeholder`);
+}
+
 const socialLinks = [
-  { href: profile.github, label: ui.social.github, icon: 'github' },
   { href: profile.linkedin, label: ui.social.linkedin, icon: 'linkedin' },
+  { href: profile.github, label: ui.social.github, icon: 'github' },
 ] as const;
 ---
 
-<section class="px-(--section-gutter) pt-4 pb-8 md:pt-6">
-  <div class="glass mx-auto grid max-w-section overflow-hidden rounded-3xl md:grid-cols-[minmax(0,1fr)_auto]">
-    <div class="self-center p-5 sm:p-8 lg:p-10">
-      {/* The space between the spans keeps the accessible name from running both lines together. */}
-      <h1>
-        <span class="block">{hero.name}</span>{' '}
-        <span class="mt-2 block text-h2 text-accent">{hero.role}</span>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="box">
+    <div class="glow" aria-hidden="true"></div>
+    <div class="txt">
+      <h1 id="hero-title" class="name">
+        {hero.name}
       </h1>
-      <p class="mt-6 text-balance">{hero.subtitle}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
+      <p class="role">
+        <span class="sr-only">{hero.roleSr}</span>
+        <span aria-hidden="true">
+          {before}
+          <RotatingText words={hero.roleWords} fit={after !== ''} />
+          {after}
+        </span>
+      </p>
+      <p class="sub lead">{hero.subtitle}</p>
+      <div class="mail">
+        <MailLink lang={lang} class="hero-mail" />
+      </div>
+      <div class="btns">
         <a
+          class="brp fill"
           href={CV_PATHS[lang]}
           download
           type="application/pdf"
-          class="inline-flex min-h-11 items-center justify-center rounded-lg bg-btn-bg px-5 font-medium text-btn-text no-underline"
         >
-          {hero.cta.cv}
+          <span class="a">
+            <Icon name="download" size={22} />
+          </span>
+          <span class="b">{hero.cta.cv}</span>
+          <span class="c">
+            <Icon name="arrowUpRight" size={20} />
+          </span>
         </a>
-        <a
-          href={`mailto:${profile.email}`}
-          class="inline-flex min-h-11 items-center justify-center rounded-lg border-2 border-accent px-5 font-medium text-text no-underline hover:text-accent"
-        >
-          {hero.cta.contact}
-        </a>
-      </div>
-      {/* Neutral pills: the visible text is the whole accessible name; the icon is aria-hidden. */}
-      <ul class="mt-3 flex flex-wrap gap-3">
         {socialLinks.map(({ href, label, icon }) => (
-          <li>
-            <a
-              href={href}
-              class="inline-flex min-h-11 items-center gap-2 rounded-lg border border-glass-border px-4 font-medium text-text no-underline hover:border-accent hover:text-accent"
-            >
-              <Icon name={icon} class="size-5" />
-              {label}
-            </a>
-          </li>
+          <a
+            class="brp ghost icon"
+            href={href}
+            aria-label={label}
+            title={label}
+          >
+            <span class="a">
+              <Icon name={icon} size={22} />
+            </span>
+          </a>
         ))}
-      </ul>
+      </div>
     </div>
-    {/*
-     * items-end keeps the image on the bottom edge, with no padding below it. The master's last
-     * rows are a soft, half-transparent edge: -mb-0.5 pushes them 2px under the panel edge, where
-     * overflow-hidden cuts them, so no 1px seam shows at fractional zoom levels.
-     */}
-    <div class="flex items-end justify-center bg-[radial-gradient(ellipse_at_50%_65%,var(--portrait-glow),transparent_70%)] md:pt-8">
-      <Picture
-        src={portrait}
-        alt={hero.portraitAlt}
-        formats={['avif', 'webp']}
-        fallbackFormat="webp"
-        widths={[400, 800, 1200]}
-        sizes="(min-width: 80rem) 28rem, (min-width: 64rem) 24rem, (min-width: 48rem) 20rem, 18rem"
-        width={448}
-        height={448}
-        fetchpriority="high"
-        loading="eager"
-        class="-mb-0.5 block h-auto w-72 max-w-full md:w-80 lg:w-96 xl:w-112"
-      />
-    </div>
+    <Picture
+      src={portrait}
+      alt={hero.portraitAlt}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[230, 333, 460, 640]}
+      sizes="(max-width: 767px) 230px, (max-width: 1023px) 260px, 333px"
+      width={333}
+      height={500}
+      fetchpriority="high"
+      loading="eager"
+      class="portrait"
+    />
+  </div>
+  <div class="glass tech">
+    <Marquee
+      items={hero.technologies}
+      label={hero.technologiesLabel}
+      duration={120}
+      size="lg"
+    />
   </div>
 </section>
+
+<style>
+  .hero {
+    position: relative;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 72rem;
+    margin: 1.75rem auto 0;
+  }
+
+  .box {
+    position: relative;
+    min-height: 33.9375rem;
+  }
+
+  .glow {
+    position: absolute;
+    right: -2.5rem;
+    bottom: -3.75rem;
+    width: 32.5rem;
+    height: 37.5rem;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    pointer-events: none;
+  }
+
+  .box :global(.portrait) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 20.8125rem;
+    height: 31.25rem;
+  }
+
+  .txt {
+    position: relative;
+    z-index: 2;
+    padding: 1.875rem 0 1.5rem;
+  }
+
+  .name {
+    margin: 0;
+    font: 700 5.8125rem/1 var(--font-heading);
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+  }
+
+  .role {
+    height: 2.625rem;
+    margin: 2.25rem 0 0;
+    max-width: none;
+    color: var(--text);
+    font: 600 2.5625rem/1.2 var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .role :global(b) {
+    font-weight: 700;
+  }
+
+  .sub {
+    max-width: 44rem;
+    margin-top: 2.25rem;
+    color: var(--muted);
+  }
+
+  .mail {
+    margin-top: 2.25rem;
+  }
+
+  .mail :global(.hero-mail) {
+    font-size: 1.375rem;
+    text-underline-offset: 6px;
+  }
+
+  .btns {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 4.0625rem;
+    margin-top: 2.25rem;
+  }
+
+  .tech {
+    padding: 0.875rem 0;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+  }
+
+  @media (max-width: 1180px) {
+    .name {
+      font-size: 5rem;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .box {
+      min-height: 32.5rem;
+    }
+
+    .txt {
+      padding-bottom: 2.5rem;
+    }
+
+    .name {
+      font-size: 3.5rem;
+    }
+
+    .role,
+    .btns {
+      height: auto;
+    }
+
+    .role,
+    .sub,
+    .mail,
+    .btns {
+      max-width: 60%;
+    }
+
+    .role {
+      font-size: 2rem;
+    }
+
+    .box :global(.portrait) {
+      width: 16.25rem;
+      height: auto;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero {
+      margin-top: 0.375rem;
+    }
+
+    .box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .txt {
+      width: 100%;
+      padding: 0.875rem 0 0.5rem;
+    }
+
+    .box :global(.portrait) {
+      position: relative;
+      display: block;
+      width: 14.375rem;
+      margin: 1rem auto 0;
+    }
+
+    .glow {
+      right: auto;
+      bottom: -5rem;
+      left: 50%;
+      width: 23.75rem;
+      height: 23.75rem;
+      transform: translateX(-50%);
+    }
+
+    .name {
+      font-size: 2.75rem;
+      line-height: 1.05;
+      white-space: normal;
+    }
+
+    .role,
+    .sub,
+    .mail,
+    .btns {
+      max-width: none;
+    }
+
+    .role {
+      margin-top: 1.25rem;
+      font-size: 1.5rem;
+    }
+
+    .sub {
+      margin-top: 1.125rem;
+    }
+
+    .mail {
+      margin-top: 1.625rem;
+    }
+
+    .mail :global(.hero-mail) {
+      gap: 0.5rem;
+      font-size: 0.875rem;
+      white-space: nowrap;
+      word-break: normal;
+    }
+
+    .mail :global(.hero-mail svg) {
+      width: 1.125rem;
+      height: 1.125rem;
+    }
+
+    .btns {
+      flex-wrap: wrap;
+      justify-content: space-between;
+      row-gap: 0.875rem;
+      margin-top: 2.125rem;
+    }
+
+    .btns .fill {
+      flex: 1 1 100%;
+      justify-content: space-between;
+    }
+  }
+</style>

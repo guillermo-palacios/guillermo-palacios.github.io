@@ -88,19 +88,28 @@ export interface SiteContent {
     role: string;
     location: string;
     email: string;
+    // Subject of every mailto link (ui/MailLink).
+    mailSubject: string;
     github: string;
     linkedin: string;
   };
   hero: {
-    // The two lines of the single h1, with no visible separator (spec §6.1).
+    // The h1 (name only, spec §6.1).
     name: string;
-    role: string;
+    // Role line under the h1: {word} marks where the rotating word goes (roleWords, exactly 3).
+    // roleSr is the whole line for screen readers, since the rotating words are aria-hidden.
+    roleLine: string;
+    roleWords: string[];
+    roleSr: string;
     subtitle: string;
     portraitAlt: string;
     cta: {
+      // Also the CV button of the mobile menu panel and of Contact.
       cv: string;
-      contact: string;
     };
+    // Chips of the hero carousel, in the design's order, and the carousel's accessible name.
+    technologies: string[];
+    technologiesLabel: string;
   };
   experience: {
     title: string;

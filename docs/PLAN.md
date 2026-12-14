@@ -186,7 +186,11 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Nota:* sigue siendo un popover (Popover API) en lugar del panel en flujo del diseño. Mismo aspecto, pero cubre la página en vez de empujarla, y mantiene Esc, el cierre al pulsar fuera y la vuelta del foco nativos. El botón de menú va el último en el DOM, no reordenado con `order`, para que el orden de tabulación coincida con el visual.
   *Nota:* los enlaces ES y EN miden 42 px dentro del borde del grupo; un pseudo-elemento lleva su área táctil a 44 px sin cambiar el aspecto.
   *Nota:* `favicon.ico` y `apple-touch-icon.png` salen de `public/favicon.svg` con `scripts/make-favicons.mjs` (se ejecuta a mano).
-- [ ] **R3. `feat/redesign-hero`**: hero, retrato nuevo y carruseles deslizables (`marquee.ts`).
+- [x] **R3. `feat/redesign-hero`**: hero, retrato nuevo y carruseles deslizables (`marquee.ts`).
+  *Nota:* textos aprobados en `docs/textos-rediseno.md` (con las correcciones de Guillermo: enlace del footer «Ver detalles» / «See details»; el terminal de Este portfolio mantiene «WCAG 2.2 AA.» como el diseño). R2 ya estaba hecha.
+  *Nota:* piezas compartidas nuevas: `ui/Chip` (iconos del diseño), `ui/Marquee` + `scripts/marquee.ts`, `ui/RotatingText` y `ui/MailLink`; estilos en `global.css` (`.chip`, `.mq`, `.rot`, `.brp`, `.mailr`, `.lead`). Sin JS, con `prefers-reduced-motion` o con `data-motion="paused"`, todo queda quieto.
+  *Nota:* en EN la palabra rotativa va delante («{word} Software Engineer»): la ventana se ajusta al ancho de cada palabra (`.rot-fit`, script inline que mide en `em` tras cargar las fuentes).
+  *Incidencia:* la cinta escala con la altura total de la página (`xMidYMin slice`), así que el contraste medido cambia al añadir secciones. En R3, a 390 px en oscuro, la entradilla del hero cae sobre un trazo brillante (mín. 3,22:1, p5 5,23). La medición que decide va al final de R10, con la página completa; si falla, se para y se enseña antes y después.
 - [ ] **R4. `feat/redesign-experience`**: acordeón de hitos (`accordion.ts`); se borra `tabs.ts`.
 - [ ] **R5. `feat/redesign-projects`**: MoodNest (coverflow) y Este portfolio; se borran `SectionCard`, `LinkPills`, `TechPill`, los `.jpg` viejos y los alias temporales.
 - [ ] **R6. `feat/redesign-stack`**: muro de palabras y 6 tarjetas.

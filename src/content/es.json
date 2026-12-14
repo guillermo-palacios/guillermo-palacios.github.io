@@ -45,18 +45,51 @@
     "role": "Ingeniero de Software",
     "location": "Córdoba, España",
     "email": "palaciosgarciaguillermo7@gmail.com",
+    "mailSubject": "Oportunidad para Guillermo",
     "github": "https://github.com/guillermo-palacios",
     "linkedin": "https://www.linkedin.com/in/guillermo-palacios-garcia"
   },
   "hero": {
     "name": "Guillermo Palacios",
-    "role": "Ingeniero de Software",
-    "subtitle": "Ingeniero Informático (Ingeniería del Software). Backend, full-stack y desarrollo asistido por IA.",
-    "portraitAlt": "Retrato de Guillermo Palacios García sonriendo, con traje negro",
+    "roleLine": "Ingeniero de Software {word}",
+    "roleWords": ["backend", "full-stack", "con IA"],
+    "roleSr": "Ingeniero de Software backend, full-stack y con IA",
+    "subtitle": "Soy Ingeniero Informático especializado en el diseño y desarrollo de software, con experiencia práctica como perfil Full-Stack. Participo en las distintas fases del ciclo de vida del producto, colaborando en equipos técnicos e integrando herramientas de IA en mis procesos de desarrollo.",
+    "portraitAlt": "Retrato de Guillermo Palacios sonriendo, con traje oscuro, camisa blanca y corbata verde, con los brazos cruzados",
     "cta": {
-      "cv": "Descargar CV (PDF)",
-      "contact": "Contactar"
-    }
+      "cv": "Descargar CV (PDF)"
+    },
+    "technologies": [
+      "Java",
+      "Spring Boot",
+      "React",
+      "C#",
+      "ASP.NET MVC",
+      "TypeScript",
+      "MongoDB",
+      "SQL Server",
+      "Docker",
+      "Git",
+      "Tailwind CSS",
+      "Python",
+      "JavaScript",
+      ".NET Framework",
+      "Astro",
+      "Entity Framework",
+      "JUnit",
+      "HTML5",
+      "GitHub",
+      "ASP.NET Identity",
+      "C++",
+      "Mockito",
+      "CSS3",
+      "JWT",
+      "SQL",
+      "Postman",
+      "Bootstrap 5",
+      "C"
+    ],
+    "technologiesLabel": "Tecnologías"
   },
   "experience": {
     "title": "Experiencia",

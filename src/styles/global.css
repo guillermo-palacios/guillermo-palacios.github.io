@@ -482,6 +482,409 @@
   }
 
   /*
+   * Redesign building blocks shared by several sections, as the design names them.
+   * Moving parts (carousels, rotating words, the pulsing dot, the indeterminate bar) stop:
+   * - with prefers-reduced-motion;
+   * - without JS (no data-theme on <html>), since there is no pause button then (WCAG 2.2.2);
+   * - with data-motion="paused" on <html> (the footer's pause button).
+   */
+
+  /* Technology chip (ui/Chip): a pill in monospace with a Tabler icon in the text colour. */
+  .chip,
+  .chip-sm {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--glass-border);
+    border-radius: 999px;
+    font: 500 0.875rem/1 var(--font-mono);
+    white-space: nowrap;
+  }
+
+  .chip {
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0 0.875rem;
+    color: var(--text);
+  }
+
+  .chip-lg {
+    min-height: 2.75rem;
+    padding: 0 1rem;
+  }
+
+  .chip-sm {
+    gap: 0.375rem;
+    min-height: 2rem;
+    padding: 0 0.625rem;
+    color: var(--muted);
+  }
+
+  /*
+   * Sliding carousel (ui/Marquee): .mt holds the item group .mg twice (the copy is aria-hidden)
+   * and slides by one group. CSS runs it until scripts/marquee.ts takes over (.mq-js), which
+   * adds dragging, inertia and the pauses on hover, focus and touch.
+   */
+  @keyframes mqx {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .mq {
+    position: relative;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 7%,
+      #000 93%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 7%,
+      #000 93%,
+      transparent
+    );
+  }
+
+  .mt {
+    display: flex;
+    width: max-content;
+    animation: mqx var(--mq-dur, 40s) linear infinite;
+  }
+
+  .mq[data-rev] .mt {
+    animation-direction: reverse;
+  }
+
+  .mg {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0 0.75rem 0 0;
+    list-style: none;
+  }
+
+  .mq:hover .mt,
+  .mqf:focus-within .mt,
+  :root[data-motion='paused'] .mt {
+    animation-play-state: paused;
+  }
+
+  .mq.mq-js {
+    cursor: grab;
+    touch-action: pan-y;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+
+  .mq.mq-js .mt {
+    animation: none;
+    will-change: transform;
+  }
+
+  .mq.mq-drag {
+    cursor: grabbing;
+  }
+
+  /* Rotating words (ui/RotatingText): a one-line window over a column of words. */
+  @keyframes rot3 {
+    0%,
+    28% {
+      transform: translateY(0);
+    }
+    33%,
+    61% {
+      transform: translateY(-25%);
+    }
+    66%,
+    94% {
+      transform: translateY(-50%);
+    }
+    100% {
+      transform: translateY(-75%);
+    }
+  }
+
+  @keyframes rot7 {
+    0%,
+    11.71% {
+      transform: translateY(0);
+    }
+    14.29%,
+    26% {
+      transform: translateY(-12.5%);
+    }
+    28.57%,
+    40.29% {
+      transform: translateY(-25%);
+    }
+    42.86%,
+    54.57% {
+      transform: translateY(-37.5%);
+    }
+    57.14%,
+    68.86% {
+      transform: translateY(-50%);
+    }
+    71.43%,
+    83.14% {
+      transform: translateY(-62.5%);
+    }
+    85.71%,
+    97.43% {
+      transform: translateY(-75%);
+    }
+    100% {
+      transform: translateY(-87.5%);
+    }
+  }
+
+  .rot {
+    display: inline-block;
+    height: 1.15em;
+    overflow: hidden;
+    vertical-align: bottom;
+  }
+
+  .rot > span {
+    display: flex;
+    flex-direction: column;
+    animation: rot3 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+
+  .rot-7 > span {
+    animation-name: rot7;
+    animation-duration: 17s;
+  }
+
+  .rot > span > b {
+    display: block;
+    height: 1.15em;
+    line-height: 1.15em;
+    color: var(--accent);
+    white-space: nowrap;
+  }
+
+  /*
+   * .rot-fit: the window follows the width of the current word (set in em by RotatingText's
+   * script), for a word that comes before more text, as in the English hero role.
+   */
+  @keyframes rot3-fit {
+    0%,
+    28% {
+      width: var(--w0);
+    }
+    33%,
+    61% {
+      width: var(--w1);
+    }
+    66%,
+    94% {
+      width: var(--w2);
+    }
+    100% {
+      width: var(--w0);
+    }
+  }
+
+  .rot-fit {
+    animation: rot3-fit 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+
+  .rot-fit > span {
+    align-items: flex-start;
+  }
+
+  .rot-fit > span > b {
+    width: max-content;
+  }
+
+  :root[data-motion='paused'] :is(.rot, .rot > span, .ldot, .indet i) {
+    animation-play-state: paused;
+  }
+
+  /* Static fallback: carousels in plain rows, rotating words on their first word. */
+  :root:not([data-theme]) {
+    & .mt {
+      width: auto;
+      flex-wrap: wrap;
+      animation: none;
+    }
+
+    & .mg {
+      flex-wrap: wrap;
+    }
+
+    & .mq {
+      padding: 0 0.75rem;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    & :is(.dup, .mq-x, .rot > span > b:not(:first-child)) {
+      display: none;
+    }
+
+    & :is(.rot, .rot > span, .ldot, .indet i) {
+      animation: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mt {
+      width: auto;
+      flex-wrap: wrap;
+      animation: none;
+    }
+
+    .mg {
+      flex-wrap: wrap;
+    }
+
+    .mq {
+      padding: 0 0.75rem;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    :is(.dup, .mq-x, .rot > span > b:not(:first-child)) {
+      display: none;
+    }
+
+    :is(.rot, .rot > span, .ldot, .indet i) {
+      animation: none;
+    }
+  }
+
+  /*
+   * Split button (.brp): icon cell, label and arrow. .fill is the primary one; .ghost has an
+   * accent border.
+   */
+  .brp {
+    display: inline-flex;
+    align-items: stretch;
+    min-height: 3.5rem;
+    overflow: hidden;
+    border-radius: 0.875rem;
+    font: 600 1rem/1 var(--font-sans);
+    text-decoration: none;
+    transition:
+      filter 0.2s,
+      border-color 0.2s;
+  }
+
+  .brp > span {
+    display: flex;
+    align-items: center;
+  }
+
+  .brp .a {
+    padding: 0 1rem;
+  }
+
+  .brp .b {
+    flex: 1;
+    padding: 0 1.125rem;
+    white-space: nowrap;
+  }
+
+  .brp .c {
+    padding: 0 1.125rem 0 0;
+  }
+
+  .brp.fill {
+    background: var(--btn-bg);
+    color: var(--btn-fg);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--accent) 28%, transparent);
+  }
+
+  .brp.fill .a {
+    background: rgba(0, 0, 0, 0.18);
+  }
+
+  .brp.fill:hover {
+    filter: brightness(1.07);
+  }
+
+  .brp.ghost {
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    color: var(--text);
+  }
+
+  .brp.ghost .a {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+  }
+
+  .brp.ghost .c {
+    color: var(--accent);
+  }
+
+  .brp.ghost:hover {
+    border-color: var(--accent);
+  }
+
+  /* Icon-only ghost button (LinkedIn, GitHub): a 56 px square, icon in the accent colour. */
+  .brp.icon {
+    min-width: 3.5rem;
+  }
+
+  .brp.icon .a {
+    padding: 0 1.0625rem;
+    background: none;
+  }
+
+  /* Big email link (ui/MailLink): Sora in the accent colour, underlined, with an arrow. */
+  .mailr {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--accent);
+    font: 700 2.5rem/1.2 var(--font-heading);
+    letter-spacing: -0.02em;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+    word-break: break-all;
+  }
+
+  .mailr svg {
+    flex: none;
+    transition: transform 0.2s;
+  }
+
+  .mailr:hover svg {
+    transform: translate(4px, -4px);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: 1.1875rem;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  @media (max-width: 767px) {
+    .mailr {
+      font-size: 1.125rem;
+    }
+
+    .mailr svg {
+      width: 1.25rem;
+      height: 1.25rem;
+    }
+
+    .lead {
+      font-size: 1.0625rem;
+    }
+  }
+
+  /*
    * Highlight tabs (Experience). Without JS the panels are stacked, divided by a rule. With JS
    * (data-theme is set by the anti-flicker script before the first paint, so this never shifts)
    * they share one grid cell and only the active one is visible: the height never changes when

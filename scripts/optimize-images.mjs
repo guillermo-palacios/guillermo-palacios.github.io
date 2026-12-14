@@ -17,13 +17,11 @@ const toPath = (relative) => fileURLToPath(new URL(relative, root));
 
 const jobs = [
   {
-    from: 'RetratoProfesional.png',
+    // Redesign (R3): the design's portrait, already a 640 px WebP with alpha and no metadata, so
+    // it is copied as is (no second lossy generation) and only checked.
+    from: 'diseno-portfolio/assets/retrato.webp',
     to: 'portrait/portrait.webp',
-    // Lossy WebP keeps the alpha channel (lossless alpha by default).
-    encode: (image) =>
-      image
-        .resize({ width: 1200, withoutEnlargement: true })
-        .webp({ quality: 90, effort: 6 }),
+    copy: true,
     alpha: true,
   },
   ...[1, 2, 3, 4, 5].map((n) => ({
@@ -84,7 +82,9 @@ for (const job of jobs) {
   await mkdir(dirname(toPath(output)), { recursive: true });
   await writeFile(
     toPath(output),
-    await job.encode(sharp(toPath(input))).toBuffer(),
+    job.copy
+      ? await readFile(toPath(input))
+      : await job.encode(sharp(toPath(input))).toBuffer(),
   );
 
   const buffer = await readFile(toPath(output));

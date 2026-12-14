@@ -1,0 +1,77 @@
+---
+// Sliding chip carousel from the design (.mq/.mt/.mg in global.css, scripts/marquee.ts).
+// The wrapper (.mqf) is a named group; the script makes it focusable, and focus inside it pauses
+// every row, as hovering does. The first row is the list; the copy that closes the loop and any
+// extra row (the same chips in another order, as Experience shows them) are aria-hidden.
+// Static rows without JS and with reduced motion (global.css).
+import Chip from './Chip.astro';
+
+interface Row {
+  // Chips to move from the start of the list to its end.
+  offset: number;
+  duration: number;
+  reverse?: boolean;
+}
+
+interface Props {
+  items: string[];
+  label: string;
+  // Seconds to slide by one full group.
+  duration: number;
+  reverse?: boolean;
+  extraRows?: Row[];
+  size?: 'sm' | 'md' | 'lg';
+  iconSize?: number;
+  class?: string;
+}
+
+const {
+  items,
+  label,
+  duration,
+  reverse = false,
+  extraRows = [],
+  size = 'md',
+  iconSize = 18,
+  class: className,
+} = Astro.props;
+
+const rows = [
+  { items, duration, reverse, hidden: false },
+  ...extraRows.map((row) => ({
+    items: [...items.slice(row.offset), ...items.slice(0, row.offset)],
+    duration: row.duration,
+    reverse: row.reverse ?? false,
+    hidden: true,
+  })),
+];
+---
+
+<div class:list={['mqf', className]} role="group" aria-label={label}>
+  {rows.map((row) => (
+    <div
+      class:list={['mq', { 'mq-x': row.hidden }]}
+      data-dur={row.duration}
+      data-rev={row.reverse ? '' : undefined}
+      style={`--mq-dur: ${row.duration}s`}
+      aria-hidden={row.hidden ? 'true' : undefined}
+    >
+      <div class="mt">
+        {[false, true].map((copy) => (
+          <ul
+            class:list={['mg', { dup: copy }]}
+            aria-hidden={copy && !row.hidden ? 'true' : undefined}
+          >
+            {row.items.map((item) => (
+              <li>
+                <Chip name={item} size={size} iconSize={iconSize} />
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<script src="../../scripts/marquee.ts"></script>

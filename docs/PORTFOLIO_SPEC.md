@@ -62,10 +62,13 @@ No hay sección "Sobre mí" independiente: hero y formación la cubren.
 ## 6. Contenido (versión final en español)
 
 ### 6.1 Hero
-- **Titular:** un único `h1` en dos líneas, sin separador visible: «Guillermo Palacios» (nombre) e «Ingeniero de Software» (rol, en `--accent` y algo más pequeño).
-- **Subtítulo:** Ingeniero Informático (Ingeniería del Software). Backend, full-stack y desarrollo asistido por IA.
-- **Foto:** PNG recortado optimizado a WebP/AVIF con transparencia, `fetchpriority="high"`, `alt` descriptivo.
-- **CTAs:** `Descargar CV (PDF)` · `Contactar` (mailto) · píldoras con icono y texto a GitHub y LinkedIn.
+- **Titular:** el `h1` lleva solo el nombre, «Guillermo Palacios».
+- **Rol:** «Ingeniero de Software **backend / full-stack / con IA**», con la palabra rotativa en `--accent` (EN: «**Backend / Full-stack / AI-assisted** Software Engineer»). Las palabras rotativas llevan `aria-hidden` y el lector lee la frase completa: «Ingeniero de Software backend, full-stack y con IA».
+- **Entradilla:** Soy Ingeniero Informático especializado en el diseño y desarrollo de software, con experiencia práctica como perfil Full-Stack. Participo en las distintas fases del ciclo de vida del producto, colaborando en equipos técnicos e integrando herramientas de IA en mis procesos de desarrollo.
+- **Foto:** el retrato del diseño (WebP con transparencia → AVIF/WebP), `fetchpriority="high"`, `alt`: «Retrato de Guillermo Palacios sonriendo, con traje oscuro, camisa blanca y corbata verde, con los brazos cruzados».
+- **Email:** enlace grande con asunto «Oportunidad para Guillermo».
+- **Botones:** `Descargar CV (PDF)` y botones de icono a LinkedIn y GitHub (`aria-label` y `title`).
+- **Carrusel de tecnologías:** Java, Spring Boot, React, C#, ASP.NET MVC, TypeScript, MongoDB, SQL Server, Docker, Git, Tailwind CSS, Python, JavaScript, .NET Framework, Astro, Entity Framework, JUnit, HTML5, GitHub, ASP.NET Identity, C++, Mockito, CSS3, JWT, SQL, Postman, Bootstrap 5, C. Nombre accesible: «Tecnologías».
 
 ### 6.2 Experiencia
 - **Puesto:** Desarrollador Web Full-Stack (contrato de prácticas)

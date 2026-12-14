@@ -1,0 +1,60 @@
+---
+// Technology chip from the design (.chip, .chip-lg, .chip-sm in global.css): the name in
+// monospace with its icon, as the design pairs them. Not a link and not focusable. Keys are the
+// exact texts from the JSON; a name missing here renders without icon and warns at build time.
+import Icon, { type IconName } from './Icon.astro';
+
+const TECH_ICONS: Readonly<Record<string, IconName>> = {
+  Java: 'coffee',
+  'Spring Boot': 'leaf',
+  React: 'react',
+  'C#': 'csharp',
+  'ASP.NET MVC': 'layoutDashboard',
+  TypeScript: 'typescript',
+  MongoDB: 'mongodb',
+  'SQL Server': 'database',
+  Docker: 'docker',
+  Git: 'git',
+  'Tailwind CSS': 'tailwind',
+  Python: 'python',
+  JavaScript: 'javascript',
+  '.NET Framework': 'server',
+  Astro: 'astro',
+  'Entity Framework': 'databaseCog',
+  JUnit: 'test',
+  HTML5: 'html5',
+  GitHub: 'github',
+  'ASP.NET Identity': 'userShield',
+  'C++': 'cpp',
+  Mockito: 'flask',
+  CSS3: 'css3',
+  JWT: 'shieldLock',
+  SQL: 'table',
+  Postman: 'send',
+  'Bootstrap 5': 'bootstrap',
+  C: 'code',
+};
+
+interface Props {
+  name: string;
+  size?: 'sm' | 'md' | 'lg';
+  // Icon size in px.
+  iconSize?: number;
+}
+
+const { name, size = 'md', iconSize = 18 } = Astro.props;
+const icon = TECH_ICONS[name];
+if (!icon) {
+  console.warn(`[Chip] "${name}" has no icon in Chip.astro`);
+}
+---
+
+<span
+  class:list={[
+    size === 'sm' ? 'chip-sm' : 'chip',
+    { 'chip-lg': size === 'lg' },
+  ]}
+>
+  {icon && <Icon name={icon} size={iconSize} />}
+  {name}
+</span>

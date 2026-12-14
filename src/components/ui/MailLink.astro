@@ -1,0 +1,22 @@
+---
+// Big email link from the design (.mailr in global.css): the address with an arrow, opening a
+// message with the subject from profile.mailSubject. Each place sets its own size via class.
+import type { Locale } from '../../i18n/config';
+import { getContent } from '../../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props {
+  lang: Locale;
+  iconSize?: number;
+  class?: string;
+}
+
+const { lang, iconSize = 22, class: className } = Astro.props;
+const { profile } = getContent(lang);
+const href = `mailto:${profile.email}?subject=${encodeURIComponent(profile.mailSubject)}`;
+---
+
+<a class:list={['mailr', className]} href={href}>
+  {profile.email}
+  <Icon name="arrowUpRight" size={iconSize} />
+</a>
