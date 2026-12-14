@@ -203,8 +203,10 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
 - [x] **R7. `feat/redesign-ai`**: fichas y declaración.
   *Nota:* la sección conserva el id `ai` de la navegación (el diseño usa `ia`; el rótulo visible sigue siendo `~/ia`). Las fichas se reparten por el ancho (`left` en porcentaje en vez de los 284 px fijos del diseño), así que entre 1024 y 1180 px no se salen del contenedor; a 1152 px quedan igual. El rótulo «Fase · X» lleva `aria-hidden` (lo dice el h3); «Asignado a / Revisa» es una `<dl>` y la cita, `figure` + `blockquote` + `figcaption`.
   *Incidencia:* la entradilla, sobre la cinta, falla a 1280 en oscuro (mín. 4,04, p5 5,24); pasa en los demás casos. Va a la medición final de R10.
-- [ ] **R8. `feat/redesign-education`**: formación, idiomas y formación continua.
+- [x] **R8. `feat/redesign-education`**: formación, idiomas y formación continua.
   *Acepta:* las certificaciones no se renderizan con `[]` y sí con un elemento de prueba.
+  *Medido:* con `[]` no aparece el bloque; con un elemento de prueba (sin versionar) aparece una caja «Certificaciones» bajo Formación continua, con el enlace. El diseño no tiene esa caja: se hizo con sus mismas piezas (`.box3`, `.bxh`, `.lr`).
+  *Nota:* los rótulos de caja («Formación académica», «Idiomas», «Formación continua») son h3 y el grado, el h4 de su caja. La escala MCER se calcula a partir de los exámenes (`level`, `done`). La barra indeterminada queda quieta, llena y atenuada sin JS y con `prefers-reduced-motion`, como en el diseño. `.ilink` pasa a `global.css`. Contraste del h2 sobre la cinta: pasa.
 - [ ] **R9. `feat/redesign-contact`**: contacto. Si se queda «ubicación: cualquiera, sin restricciones», se actualiza la spec §4 en esta rama.
 - [ ] **R10. `feat/redesign-footer`**: footer con los tres enlaces de contacto, idioma (enlaces de 44 px) y botón «Pausar animaciones».
   - El botón detiene todo lo que se mueve solo: carruseles, palabras rotativas, punto pulsante y barra indeterminada.

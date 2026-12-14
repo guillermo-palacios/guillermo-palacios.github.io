@@ -129,10 +129,10 @@ Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).
 - **Cita firmada** («— Guillermo Palacios García»): «Mi papel no se limita a dirigir el trabajo de la IA, sino también a evaluar críticamente sus resultados.» Debajo: «Compruebo que cada solución cumpla los requisitos, sea coherente con la arquitectura del proyecto, resulte segura y esté correctamente probada.» y «También reviso el código, las dependencias, los casos límite y cualquier información generada, asegurándome de comprender y poder justificar cada decisión antes de darla por válida.»
 
 ### 6.6 Formación e idiomas
-- **Grado en Ingeniería Informática (Mención en Ingeniería del Software)**, Universidad de Córdoba (UCO). TFG (MoodNest): 9,5.
-- **Idiomas:** español nativo · inglés B1 acreditado.
-- **Formación continua:** aprendizaje autodidacta orientado a IA y Machine Learning.
-- **Certificaciones:** bloque preparado en el diseño y en el JSON, **vacío por ahora** (`certifications: []`). El componente no debe renderizar la sección si el array está vacío.
+- **Formación académica:** Grado en Ingeniería Informática · Mención en Ingeniería del Software · Universidad de Córdoba (UCO) · Sept. 2022 – jun. 2026 · «Finalizado». Trabajo Fin de Grado: MoodNest, 9,5.
+- **Idiomas:** Español · Nativo. Inglés: B1 Preliminary (Cambridge English) · «Certificado»; B2 First (Cambridge English) · «En preparación». Debajo, la escala MCER (A1–C2) como imagen con nombre: «Inglés: B1 certificado; preparando B2; escala MCER de A1 a C2».
+- **Formación continua** («En curso»): Aprendizaje autodidacta orientado a IA y Machine Learning.
+- **Certificaciones:** bloque preparado en el componente y en el JSON, **vacío por ahora** (`certifications: []`). No se renderiza si el array está vacío; con elementos, aparece como una caja más bajo Formación continua.
 
 ### 6.7 Contacto y disponibilidad
 - Estado: disponible para incorporación como Desarrollador / Ingeniero de Software Junior o proyectos.

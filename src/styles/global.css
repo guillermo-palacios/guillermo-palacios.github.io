@@ -677,6 +677,19 @@
     text-transform: uppercase;
   }
 
+  /* Inline link inside running text (AI phases, certifications). */
+  .ilink {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .ilink:hover {
+    text-decoration-thickness: 2px;
+  }
+
   .mono {
     color: var(--muted);
     font: 500 0.8125rem/1 var(--font-mono);

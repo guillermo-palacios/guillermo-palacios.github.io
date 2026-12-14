@@ -323,18 +323,49 @@
   },
   "education": {
     "title": "Education and languages",
+    "path": "education",
     "degree": {
-      "title": "Bachelor's Degree in Computer Engineering (Specialization in Software Engineering)",
+      "heading": "Academic background",
+      "title": "Bachelor's Degree in Computer Engineering",
+      "specialization": "Specialization in Software Engineering",
       "institution": "University of Córdoba (UCO)",
-      "note": "Bachelor's thesis (MoodNest): 9.5."
+      "period": "Sep 2022 – Jun 2026",
+      "status": "Completed",
+      "grade": "9.5",
+      "thesisLabel": "Bachelor's thesis",
+      "thesisName": "MoodNest"
     },
     "languages": {
       "label": "Languages",
-      "items": ["native Spanish", "certified B1 English"]
+      "items": [
+        { "name": "Spanish", "level": "Native" },
+        {
+          "name": "English",
+          "certs": [
+            {
+              "name": "B1 Preliminary",
+              "issuer": "Cambridge English",
+              "status": "Certified",
+              "level": "B1",
+              "done": true
+            },
+            {
+              "name": "B2 First",
+              "issuer": "Cambridge English",
+              "status": "In preparation",
+              "level": "B2",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "scale": ["A1", "A2", "B1", "B2", "C1", "C2"],
+      "scaleLabel": "English: B1 certified; preparing for B2; CEFR scale from A1 to C2"
     },
     "continuousLearning": {
       "label": "Continuous learning",
-      "text": "self-directed learning focused on AI and Machine Learning."
+      "status": "Ongoing",
+      "text": "Self-directed learning focused on AI and Machine Learning."
     },
     "certificationsLabel": "Certifications",
     "certifications": []

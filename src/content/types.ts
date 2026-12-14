@@ -43,6 +43,22 @@ export interface AiPhase {
   link?: string;
 }
 
+export interface LanguageCert {
+  name: string;
+  issuer: string;
+  status: string;
+  // CEFR level of the exam and whether it is passed (it fills the scale) or in preparation.
+  level: string;
+  done: boolean;
+}
+
+export interface LanguageItem {
+  name: string;
+  // Shown on the right when the language has no certificates (native).
+  level?: string;
+  certs?: LanguageCert[];
+}
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -206,19 +222,32 @@ export interface SiteContent {
   };
   education: {
     title: string;
+    path: string;
     degree: {
+      // Small label on top of the card, then the degree, its specialization and the university.
+      heading: string;
       title: string;
+      specialization: string;
       institution: string;
-      note: string;
+      period: string;
+      status: string;
+      grade: string;
+      thesisLabel: string;
+      thesisName: string;
     };
     languages: {
       label: string;
-      items: string[];
+      items: LanguageItem[];
+      // CEFR bar under the language with certificates (role="img", scaleLabel is its name).
+      scale: string[];
+      scaleLabel: string;
     };
     continuousLearning: {
       label: string;
+      status: string;
       text: string;
     };
+    // Not rendered while empty (spec rule).
     certificationsLabel: string;
     certifications: Certification[];
   };

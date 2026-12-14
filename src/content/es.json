@@ -325,18 +325,49 @@
   },
   "education": {
     "title": "Formación e idiomas",
+    "path": "formacion",
     "degree": {
-      "title": "Grado en Ingeniería Informática (Mención en Ingeniería del Software)",
+      "heading": "Formación académica",
+      "title": "Grado en Ingeniería Informática",
+      "specialization": "Mención en Ingeniería del Software",
       "institution": "Universidad de Córdoba (UCO)",
-      "note": "TFG (MoodNest): 9,5."
+      "period": "Sept. 2022 – jun. 2026",
+      "status": "Finalizado",
+      "grade": "9,5",
+      "thesisLabel": "Trabajo Fin de Grado",
+      "thesisName": "MoodNest"
     },
     "languages": {
       "label": "Idiomas",
-      "items": ["español nativo", "inglés B1 acreditado"]
+      "items": [
+        { "name": "Español", "level": "Nativo" },
+        {
+          "name": "Inglés",
+          "certs": [
+            {
+              "name": "B1 Preliminary",
+              "issuer": "Cambridge English",
+              "status": "Certificado",
+              "level": "B1",
+              "done": true
+            },
+            {
+              "name": "B2 First",
+              "issuer": "Cambridge English",
+              "status": "En preparación",
+              "level": "B2",
+              "done": false
+            }
+          ]
+        }
+      ],
+      "scale": ["A1", "A2", "B1", "B2", "C1", "C2"],
+      "scaleLabel": "Inglés: B1 certificado; preparando B2; escala MCER de A1 a C2"
     },
     "continuousLearning": {
       "label": "Formación continua",
-      "text": "aprendizaje autodidacta orientado a IA y Machine Learning."
+      "status": "En curso",
+      "text": "Aprendizaje autodidacta orientado a IA y Machine Learning."
     },
     "certificationsLabel": "Certificaciones",
     "certifications": []
