@@ -1,7 +1,8 @@
 ---
-// One-page site: hero, experience, projects and stack so far; the other sections arrive with the
-// redesign (PLAN §8, R7–R9).
+// One-page site: hero, experience, projects, stack and AI so far; the other sections arrive with
+// the redesign (PLAN §8, R8–R9).
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import Ai from '../../components/sections/Ai.astro';
 import Experience from '../../components/sections/Experience.astro';
 import Hero from '../../components/sections/Hero.astro';
 import Projects from '../../components/sections/Projects.astro';
@@ -25,4 +26,5 @@ const { lang } = Astro.props;
   <Experience lang={lang} />
   <Projects lang={lang} />
   <Stack lang={lang} />
+  <Ai lang={lang} />
 </BaseLayout>

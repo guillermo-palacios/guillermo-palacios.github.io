@@ -277,12 +277,49 @@
   },
   "ai": {
     "title": "How I work with AI",
-    "items": [
-      "Development planning and breaking the work down into tasks.",
-      "Assisted implementation with Claude Code.",
-      "Test generation, code review and refactoring.",
-      "Coordination of several subagents working in parallel."
-    ]
+    "path": "ai",
+    "lead": "I work with AI as I would with a team: I give it context, set goals and assign clear tasks, validating every result through an engineering methodology.",
+    "phaseLabel": "Phase",
+    "phases": [
+      {
+        "name": "Plan",
+        "items": [
+          "Defining the scope and breaking development down into small, verifiable tasks."
+        ]
+      },
+      {
+        "name": "Design",
+        "items": [
+          "Generating several design directions in parallel; I compare them, iterate section by section and decide on the result."
+        ],
+        "link": "This portfolio was designed this way."
+      },
+      {
+        "name": "Build",
+        "items": [
+          "Assisted implementation with Claude Code.",
+          "Coordination of several subagents working in parallel."
+        ]
+      },
+      {
+        "name": "Verify",
+        "items": ["Test generation, code review and refactoring."]
+      }
+    ],
+    "ticket": {
+      "assignedTo": "Assigned to",
+      "assignee": "AI",
+      "reviewer": "Reviewed by",
+      "reviewerName": "Guillermo"
+    },
+    "quote": {
+      "text": "My role isn't limited to directing the AI's work; it also means critically evaluating its results.",
+      "body": [
+        "I check that every solution meets the requirements, fits the project's architecture, is secure and is properly tested.",
+        "I also review the code, the dependencies, the edge cases and any generated information, making sure I understand and can justify every decision before accepting it."
+      ],
+      "signature": "— Guillermo Palacios García"
+    }
   },
   "education": {
     "title": "Education and languages",

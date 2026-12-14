@@ -200,7 +200,9 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Medido:* sin scroll horizontal a 390 y 1280 (las capturas laterales se salen del escenario, pero las recorta su `overflow: hidden`, como en el diseño). Texto de Este portfolio sobre la cinta: todo pasa (mín. 4,53 la entradilla a 390 en oscuro). JS total en `/es/`: 4851 B sin comprimir.
 - [x] **R6. `feat/redesign-stack`**: muro de palabras y 6 tarjetas.
   *Nota:* el resaltado al pasar el ratón por una tarjeta (borde y sus palabras del muro en acento) es solo CSS (`:has`), sin JS. El muro se mueve solo con CSS (no se arrastra, a diferencia del diseño, porque es decorativo y no es un grupo enfocable); se para con el botón de pausa, sin JS y con `prefers-reduced-motion`, y entonces sus filas no se parten. Contraste del h2 sobre la cinta: pasa (mín. 5,59).
-- [ ] **R7. `feat/redesign-ai`**: fichas y declaración.
+- [x] **R7. `feat/redesign-ai`**: fichas y declaración.
+  *Nota:* la sección conserva el id `ai` de la navegación (el diseño usa `ia`; el rótulo visible sigue siendo `~/ia`). Las fichas se reparten por el ancho (`left` en porcentaje en vez de los 284 px fijos del diseño), así que entre 1024 y 1180 px no se salen del contenedor; a 1152 px quedan igual. El rótulo «Fase · X» lleva `aria-hidden` (lo dice el h3); «Asignado a / Revisa» es una `<dl>` y la cita, `figure` + `blockquote` + `figcaption`.
+  *Incidencia:* la entradilla, sobre la cinta, falla a 1280 en oscuro (mín. 4,04, p5 5,24); pasa en los demás casos. Va a la medición final de R10.
 - [ ] **R8. `feat/redesign-education`**: formación, idiomas y formación continua.
   *Acepta:* las certificaciones no se renderizan con `[]` y sí con un elemento de prueba.
 - [ ] **R9. `feat/redesign-contact`**: contacto. Si se queda «ubicación: cualquiera, sin restricciones», se actualiza la spec §4 en esta rama.

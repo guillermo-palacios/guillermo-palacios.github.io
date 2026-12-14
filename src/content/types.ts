@@ -37,6 +37,12 @@ export interface StackGroup {
   items: string[];
 }
 
+export interface AiPhase {
+  name: string;
+  items: string[];
+  link?: string;
+}
+
 export interface Certification {
   name: string;
   issuer: string;
@@ -179,9 +185,24 @@ export interface SiteContent {
   };
   ai: {
     title: string;
-    items: string[];
-    // Optional sentence on what he always reviews before accepting changes (spec §6.5).
-    personalReview?: string;
+    path: string;
+    lead: string;
+    // The tickets: "{phaseLabel} · {name}" on top, then the name, the items and the footer.
+    // link, in one phase only, closes its item with a link to This portfolio.
+    phaseLabel: string;
+    phases: AiPhase[];
+    ticket: {
+      assignedTo: string;
+      assignee: string;
+      reviewer: string;
+      reviewerName: string;
+    };
+    // Signed quote: the big sentence, two paragraphs and the signature.
+    quote: {
+      text: string;
+      body: string[];
+      signature: string;
+    };
   };
   education: {
     title: string;

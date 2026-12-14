@@ -1,0 +1,330 @@
+---
+// How I work with AI (spec §6.5), from the final design: the lead, four phase tickets fanned out
+// (each lifts and straightens on hover) and the signed quote in a glass card. Each ticket: a
+// small "Phase · name" label (aria-hidden, the h3 says it), an icon, the h3, the items and, under
+// a dashed cut, who it is assigned to and who reviews it. The fan becomes a grid below 1024 px:
+// two columns, then one below 768.
+import type { Locale } from '../../i18n/config';
+import { getContent } from '../../i18n/utils';
+import Icon from '../ui/Icon.astro';
+import Monogram from '../ui/Monogram.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const SECTION_ID = 'ai';
+// Icons and tilt of the tickets, in phase order, as in the design.
+const ICONS = ['listCheck', 'layout', 'code', 'shieldCheck'] as const;
+const TILT = [-4, -1.3, 1.3, 4];
+// The phase with a link points at This portfolio (sections/Projects).
+const LINK_TARGET = '#portfolio';
+
+const { lang } = Astro.props;
+const { ai, ui } = getContent(lang);
+
+// The nav links to #ai: fail the build if the id ever drifts from ui.nav.items.
+if (!ui.nav.items.some(({ id }) => id === SECTION_ID)) {
+  throw new Error(`ui.nav.items has no "${SECTION_ID}" entry`);
+}
+if (ai.phases.length !== ICONS.length) {
+  throw new Error(`ai.phases (${lang}) needs ${ICONS.length} entries`);
+}
+
+const titleId = `${SECTION_ID}-title`;
+---
+
+<section id={SECTION_ID} class="sec" aria-labelledby={titleId}>
+  <SectionHead lang={lang} path={ai.path} title={ai.title} titleId={titleId} />
+  <p class="lead intro">{ai.lead}</p>
+
+  <div class="tfan">
+    {ai.phases.map(({ name, items, link }, i) => (
+      <article
+        class="tkt glass"
+        style={`--i: ${i}; --tilt: ${TILT[i] ?? 0}deg; z-index: ${i + 1}`}
+      >
+        <div class="tkt-body">
+          <div class="tkt-top">
+            <span class="mono" aria-hidden="true">
+              {ai.phaseLabel} · {name}
+            </span>
+            <span class="tkt-icon">
+              <Icon name={ICONS[i] ?? 'code'} size={22} />
+            </span>
+          </div>
+          <h3>{name}</h3>
+          <ul class="bl">
+            {items.map((item, j) => (
+              <li>
+                {item}
+                {link && j === items.length - 1 && (
+                  <Fragment>
+                    {' '}
+                    <a href={LINK_TARGET} class="ilink">
+                      {link}
+                    </a>
+                  </Fragment>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="cut" />
+        <dl class="tmeta">
+          <dt>{ai.ticket.assignedTo}</dt>
+          <dd>
+            <Icon name="robot" size={16} />
+            {ai.ticket.assignee}
+          </dd>
+          <dt>{ai.ticket.reviewer}</dt>
+          <dd>
+            <Monogram size={1.375} />
+            {ai.ticket.reviewerName}
+          </dd>
+        </dl>
+      </article>
+    ))}
+  </div>
+
+  <figure class="decl glass">
+    <span class="decl-mark" aria-hidden="true">
+      ”
+    </span>
+    <blockquote>
+      <p class="decl-q">{ai.quote.text}</p>
+      <div class="decl-body">
+        {ai.quote.body.map((text) => (
+          <p class="body">{text}</p>
+        ))}
+      </div>
+    </blockquote>
+    <figcaption class="mono decl-sign">{ai.quote.signature}</figcaption>
+  </figure>
+</section>
+
+<style>
+  .intro {
+    max-width: 46rem;
+    margin-top: 2.5rem;
+  }
+
+  /* The fan: four 300 px tickets spread over the width (284 px apart at 1152 px). */
+  .tfan {
+    position: relative;
+    height: 25.3125rem;
+    margin-top: 3rem;
+  }
+
+  .tkt {
+    position: absolute;
+    top: 1.875rem;
+    left: calc((100% - 18.75rem) * var(--i) / 3);
+    display: flex;
+    flex-direction: column;
+    width: 18.75rem;
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow);
+    transform: rotate(var(--tilt));
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .tkt:hover {
+    z-index: 10 !important;
+    transform: translateY(-18px) rotate(0deg);
+  }
+
+  .tkt-body {
+    flex: 1;
+    padding: 1.375rem 1.375rem 1.25rem;
+  }
+
+  .tkt-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .tkt-icon {
+    display: inline-flex;
+    color: var(--accent);
+  }
+
+  h3 {
+    margin: 0.875rem 0 0;
+    color: var(--text);
+    font: 700 1.5rem/1.1 var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .bl {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bl li {
+    position: relative;
+    padding-left: 1.125rem;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+
+  .bl li::before {
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    content: '';
+  }
+
+  .ilink {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .ilink:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .cut {
+    margin: 0 1.125rem;
+    border-top: 2px dashed var(--glass-border);
+  }
+
+  .tmeta {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 0;
+    padding: 1rem 1.375rem 1.25rem;
+    color: var(--muted);
+    font: 500 0.8125rem/1.2 var(--font-mono);
+  }
+
+  .tmeta dd {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--text);
+    font: 600 0.875rem/1.2 var(--font-sans);
+  }
+
+  /* The signed quote */
+  .decl {
+    position: relative;
+    overflow: hidden;
+    margin: 4.5rem 0 0;
+    padding: 3.25rem 3.5rem;
+    border-radius: 2rem;
+    box-shadow: var(--shadow);
+  }
+
+  .decl-mark {
+    position: absolute;
+    top: -2.5rem;
+    right: 1.75rem;
+    color: color-mix(in srgb, var(--accent) 16%, transparent);
+    font: 700 16rem/1 var(--font-heading);
+  }
+
+  blockquote {
+    position: relative;
+    margin: 0;
+  }
+
+  .decl-q {
+    max-width: 24em;
+    margin: 0;
+    color: var(--text);
+    font: 700 2.25rem/1.25 var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .decl-body {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin-top: 2rem;
+  }
+
+  .decl-body .body {
+    color: var(--muted);
+  }
+
+  .decl-sign {
+    position: relative;
+    margin-top: 2rem;
+    color: var(--accent);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tkt {
+      transition: none;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .tfan {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+      height: auto;
+    }
+
+    .tkt {
+      position: relative;
+      top: auto;
+      left: auto;
+      width: auto;
+      transform: none;
+    }
+
+    .decl {
+      padding: 2.5rem 2.25rem;
+    }
+
+    .decl-q {
+      font-size: 1.875rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .tfan {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .decl {
+      margin-top: 3rem;
+      padding: 1.875rem 1.375rem;
+    }
+
+    .decl-q {
+      font-size: 1.5rem;
+    }
+
+    .decl-mark {
+      top: -1.25rem;
+      right: 0.5rem;
+      font-size: 9rem;
+    }
+
+    .decl-body {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1rem;
+    }
+  }
+</style>

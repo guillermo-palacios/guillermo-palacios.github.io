@@ -120,11 +120,13 @@ Eliminados a propósito: Oracle, MariaDB, AJAX/JSON como tecnologías, jQuery, A
 
 ### 6.5 Cómo trabajo con IA
 Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).
-- Planificación del desarrollo y separación del trabajo en tareas.
-- Implementación asistida con Claude Code.
-- Generación de tests, revisión de código y refactorizaciones.
-- Coordinación de varios subagentes trabajando en paralelo.
-- `TODO (opcional):` una frase sobre qué revisa siempre él personalmente antes de aceptar cambios.
+- **Entradilla:** Trabajo con IA como con un equipo: le proporciono contexto, defino objetivos y asigno tareas claras, validando cada resultado mediante una metodología de ingeniería.
+- **Cuatro fichas de fase** (en abanico; en rejilla por debajo de 1024 px), cada una con «Asignado a: IA · Revisa: Guillermo»:
+  - **Planificar:** Definición del alcance y división del desarrollo en tareas pequeñas y verificables.
+  - **Diseñar:** Generación de varias direcciones de diseño en paralelo, las comparo, itero sección a sección y decido el resultado. Enlace «Este portfolio está diseñado así.» a Este portfolio.
+  - **Construir:** Implementación asistida con Claude Code. · Coordinación de varios subagentes trabajando en paralelo.
+  - **Verificar:** Generación de tests, revisión de código y refactorizaciones.
+- **Cita firmada** («— Guillermo Palacios García»): «Mi papel no se limita a dirigir el trabajo de la IA, sino también a evaluar críticamente sus resultados.» Debajo: «Compruebo que cada solución cumpla los requisitos, sea coherente con la arquitectura del proyecto, resulte segura y esté correctamente probada.» y «También reviso el código, las dependencias, los casos límite y cualquier información generada, asegurándome de comprender y poder justificar cada decisión antes de darla por válida.»
 
 ### 6.6 Formación e idiomas
 - **Grado en Ingeniería Informática (Mención en Ingeniería del Software)**, Universidad de Córdoba (UCO). TFG (MoodNest): 9,5.
