@@ -6,8 +6,9 @@
 // full-width bar flush with the top: the nav moves to the MobileMenu panel, whose button comes
 // last. Below 768 px only the monogram stays (the link keeps its full accessible name) and the CV
 // button moves to the panel too. On short viewports the bar scrolls away with the page.
+// The brand link goes to #top on the home page and to the home page of the language elsewhere.
 import type { Locale, PageId } from '../../i18n/config';
-import { getContent } from '../../i18n/utils';
+import { getContent, getPagePath } from '../../i18n/utils';
 import Monogram from '../ui/Monogram.astro';
 import CvLink from './CvLink.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
@@ -22,11 +23,16 @@ interface Props {
 
 const { lang, page } = Astro.props;
 const { ui } = getContent(lang);
+const isHome = page === 'home';
 ---
 
 <div class="wrap">
   <header class="glass bar">
-    <a href="#top" aria-label={ui.homeLink} class="brand">
+    <a
+      href={isHome ? '#top' : getPagePath(lang)}
+      aria-label={isHome ? ui.homeLink : ui.homePageLink}
+      class="brand"
+    >
       <Monogram size={2.5} />
       <span class="brand-name">{ui.brand}</span>
     </a>

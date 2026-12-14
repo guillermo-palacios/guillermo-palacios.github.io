@@ -1,12 +1,13 @@
 // MoodNest coverflow (sections/Projects). The markup works without JS: the screenshots sit in
 // the fan with one in front (data-pos -2 ... 2). This turns each screenshot into a button that
 // brings it to the front, wires the round arrows and the dots, and keeps the names, aria-current,
-// aria-pressed and the caption (a polite live region) in step. The fan moves only through CSS
-// transitions, which prefers-reduced-motion turns off.
+// aria-pressed and the caption (a polite live region: the counter and the name) in step. The fan
+// moves only through CSS transitions, which prefers-reduced-motion turns off.
 for (const root of document.querySelectorAll<HTMLElement>('[data-coverflow]')) {
   const slides = [...root.querySelectorAll<HTMLElement>('.cfi')];
   const dots = [...root.querySelectorAll<HTMLElement>('[data-go]')];
-  const out = root.querySelector('[data-caption-out]');
+  const outN = root.querySelector('[data-caption-n]');
+  const outName = root.querySelector('[data-caption-name]');
   const { current = '', show = '', counter = '' } = root.dataset;
   const total = slides.length;
   const fill = (text: string, i: number) =>
@@ -27,8 +28,11 @@ for (const root of document.querySelectorAll<HTMLElement>('[data-coverflow]')) {
     dots.forEach((dot, j) =>
       dot.setAttribute('aria-pressed', String(j === front)),
     );
-    const text = fill(counter, front);
-    if (out && out.textContent?.trim() !== text) out.textContent = text;
+    const n = fill(counter, front);
+    const name = slides[front]?.dataset.caption ?? '';
+    if (outN && outN.textContent?.trim() !== n) outN.textContent = n;
+    if (outName && outName.textContent?.trim() !== name)
+      outName.textContent = name;
   };
 
   slides.forEach((slide, j) => {

@@ -9,7 +9,8 @@
 // Coverflow without JS: Calendario stays in front, the arrows and the dots are hidden, and the
 // five images keep their alt texts. With JS each screenshot is a button that brings it to the
 // front (its name says which one, its alt text is its description), the arrows go round, the
-// dots pick one, and the caption under it is a polite live region.
+// dots pick one, and the caption under it is a polite live region ("3 / 5 · Calendario", on two
+// lines without the separator below 768 px).
 import { Picture } from 'astro:assets';
 import shot1 from '../../assets/moodnest/moodnest-1-inicio.webp';
 import shot2 from '../../assets/moodnest/moodnest-2-dashboard.webp';
@@ -57,10 +58,7 @@ for (const [key, list] of [
 }
 
 const caption = (i: number) => gallery.captions[i] ?? '';
-const counter = (i: number) =>
-  gallery.counter
-    .replace('{n}', String(i + 1))
-    .replace('{caption}', caption(i));
+const counter = (i: number) => gallery.counter.replace('{n}', String(i + 1));
 // Position of each screenshot around the one in front: -2 ... 2 (the same formula as the script).
 const position = (i: number) =>
   ((i - START + SCREENSHOTS.length + 2) % SCREENSHOTS.length) - 2;
@@ -151,8 +149,14 @@ const shotId = (i: number) => `moodnest-shot-${i + 1}`;
           >
             <Icon name="chevronLeft" size={22} />
           </button>
-          <p class="cf-cap mono" aria-live="polite" data-caption-out>
-            {counter(START)}
+          <p class="cf-cap mono" aria-live="polite" aria-atomic="true">
+            <span class="cf-n" data-caption-n>
+              {counter(START)}
+            </span>
+            <span class="cf-sep"> {gallery.separator} </span>
+            <span class="cf-name" data-caption-name>
+              {caption(START)}
+            </span>
           </p>
           <button
             class="cfb"
@@ -377,6 +381,15 @@ const shotId = (i: number) => `moodnest-shot-${i + 1}`;
         0 0 0.6px color-mix(in srgb, var(--text) 40%, transparent)
       )
       drop-shadow(0 18px 30px rgba(0, 0, 0, 0.32));
+  }
+
+  /* Light theme: no halo above the screenshots, only a short, soft shadow in the accent green
+     at the base (the offset matches the blur, so nothing shows above the top edge). */
+  :global(:root[data-theme='light']) .cfi :global(.shot) {
+    filter: drop-shadow(
+        0 0 0.6px color-mix(in srgb, var(--text) 40%, transparent)
+      )
+      drop-shadow(0 6px 6px color-mix(in srgb, var(--accent) 25%, transparent));
   }
 
   .cf-nav {
@@ -630,6 +643,20 @@ const shotId = (i: number) => `moodnest-shot-${i + 1}`;
     .cf-cap {
       flex: 1;
       min-width: 0;
+    }
+
+    /* Number and name on two centred lines, without the separator. */
+    .cf-sep {
+      display: none;
+    }
+
+    .cf-n,
+    .cf-name {
+      display: block;
+    }
+
+    .cf-name {
+      margin-top: 0.375rem;
     }
 
     .pillars {

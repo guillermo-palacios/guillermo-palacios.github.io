@@ -96,7 +96,7 @@ Fuera de la página única solo está la declaración de accesibilidad (§6.8), 
   - **Decisiones de arquitectura:** Arquitectura desacoplada por capas, separando presentación, lógica de negocio y persistencia mediante una API REST. Organización modular con React y Spring Boot, persistencia NoSQL con MongoDB y autenticación Stateless mediante JWT.
   - **Testing:** JUnit · Mockito · Postman. Validación de requisitos no funcionales: rendimiento, seguridad, usabilidad.
 - **Stack** (carrusel, nombre accesible «Tecnologías de MoodNest»): React · Tailwind CSS · Java · Spring Boot · MongoDB · JWT · JUnit · Mockito · Postman · Docker · Git · GitHub.
-- **Material visual:** las 5 capturas del diseño (`src/assets/moodnest/`) en un coverflow que se abre en Calendario: Inicio · Dashboard · Calendario · Evolución · Análisis. **No hay demo desplegada**: usar capturas.
+- **Material visual:** las 5 capturas del diseño (`src/assets/moodnest/`) en un coverflow que se abre en Calendario: Inicio · Dashboard · Calendario · Estadísticas · Análisis (EN: Home · Dashboard · Calendar · Statistics · Analysis). **No hay demo desplegada**: usar capturas.
 - **Enlaces:** botón «Ver repositorio» (`https://github.com/guillermo-palacios/tfg-moodnest`). No mostrar botón de demo.
 
 **Proyecto 2 — Este portfolio (etiqueta «Proyecto personal»)**
@@ -240,15 +240,15 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 Objetivos de trabajo, no cifras garantizadas:
 - Lighthouse ≥ 95 en Performance, Accessibility, Best Practices y SEO, en móvil y escritorio.
 - LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
-- **JS** (medido al cerrar el rediseño, R12, diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
+- **JS** (medido al cerrar el rediseño, R12, y de nuevo en la ronda de ajustes 1, que amplía la galería; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
 
   | Página | Sin comprimir | Con gzip, script a script |
   |---|---|---|
-  | `/es/` | 5207 B | 2812 B |
-  | `/en/` | 5504 B | 3032 B |
+  | `/es/` | 5322 B | 2837 B |
+  | `/en/` | 5619 B | 3057 B |
   | Declaración de accesibilidad | 1100 B | 740 B |
 
-  Reparto: carruseles 2567 B, galería de MoodNest 1052 B, acordeón de hitos 488 B, menú móvil 321 B, anti-parpadeo 283 B, botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (297 B).
+  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, menú móvil 321 B, anti-parpadeo 283 B, botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (297 B).
   - Supera el objetivo inicial de 2 KB: el exceso viene de los carruseles, la galería y el botón de pausa del rediseño.
   - Cualquier script nuevo se mide y se anota aquí.
 - Imágenes AVIF/WebP con `width`/`height` y `srcset`; hero con `fetchpriority="high"`; capturas con `loading="lazy"`.

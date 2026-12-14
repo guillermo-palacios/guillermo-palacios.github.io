@@ -5,7 +5,8 @@
 // for screen readers). The big email opens a message with a subject. CV button, then LinkedIn and
 // GitHub as icon buttons (aria-label and title).
 // Below 1024 px the text keeps to 60 % beside a smaller portrait; below 768 px everything stacks,
-// text first and the portrait under it. The text comes first in the DOM at every width.
+// text first and the portrait under it, and the CV button gets a row of its own. The text comes
+// first in the DOM at every width.
 import { Picture } from 'astro:assets';
 import portrait from '../../assets/portrait/portrait.webp';
 import { CV_PATHS } from '../../config';
@@ -304,9 +305,9 @@ const socialLinks = [
       height: 1.125rem;
     }
 
+    /* The CV button takes the first row; LinkedIn and GitHub stay together on the left. */
     .btns {
       flex-wrap: wrap;
-      justify-content: space-between;
       row-gap: 0.875rem;
       margin-top: 2.125rem;
     }

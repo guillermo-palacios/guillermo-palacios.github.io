@@ -365,13 +365,11 @@ const titleId = `${SECTION_ID}-title`;
     font-size: 0.875rem;
   }
 
+  /* The labels share the bar's columns and gap, so each one centres under its step. */
   .cefr,
   .cefr-labels {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
-  }
-
-  .cefr {
     gap: 3px;
   }
 
@@ -406,6 +404,7 @@ const titleId = `${SECTION_ID}-title`;
     margin-top: 0.625rem;
     color: var(--muted);
     font: 600 0.8125rem/1 var(--font-mono);
+    text-align: center;
   }
 
   .cefr-labels .lit {

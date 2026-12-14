@@ -2,8 +2,9 @@
 // "Pause animations" (WCAG 2.2.2), in the footer: it sets data-motion="paused" on <html>, which
 // stops everything that moves on its own (carousels, rotating words, the pulsing dot and the
 // indeterminate bar; global.css and scripts/marquee.ts), and stores the choice for the
-// anti-flicker script in BaseLayout. Two labels that follow the state, no aria-pressed, as the
-// theme toggle. Hidden without JS, when nothing moves anyway.
+// anti-flicker script in BaseLayout. A 44 px icon button like the header's theme toggle: two
+// labels that follow the state (no aria-pressed) and the pause or play icon, switched through
+// CSS on data-motion. Hidden without JS, when nothing moves anyway.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
@@ -19,49 +20,18 @@ const { ui } = getContent(lang);
 <button
   type="button"
   data-motion-toggle
-  class="motion hidden in-data-theme:inline-flex"
+  class="iconbtn hidden in-data-theme:inline-flex"
 >
-  <span class="label inline-flex in-data-[motion=paused]:hidden">
-    <Icon name="playerPause" size={18} />
-    {ui.motion.pause}
-  </span>
-  <span class="label hidden in-data-[motion=paused]:inline-flex">
-    <Icon name="playerPlay" size={18} />
+  <span class="sr-only in-data-[motion=paused]:hidden">{ui.motion.pause}</span>
+  <span class="sr-only hidden in-data-[motion=paused]:inline">
     {ui.motion.resume}
   </span>
+  <Icon name="playerPause" size={20} class="in-data-[motion=paused]:hidden" />
+  <Icon
+    name="playerPlay"
+    size={20}
+    class="hidden in-data-[motion=paused]:block"
+  />
 </button>
 
 <script src="../../scripts/motion-toggle.ts"></script>
-
-<style>
-  /* A pill on one line; in a narrow column the label wraps and the radius keeps it rounded. */
-  .motion {
-    align-items: center;
-    max-width: 100%;
-    min-height: 2.75rem;
-    margin-top: 0.75rem;
-    padding: 0.5rem 1rem;
-    border: 1px solid var(--glass-border);
-    border-radius: 1.375rem;
-    background: transparent;
-    color: var(--text);
-    font: 600 0.8125rem/1.25 var(--font-mono);
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .motion:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  /* Display comes from the utilities on each label, so the state can switch it. */
-  .label {
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .label :global(svg) {
-    flex: none;
-  }
-</style>

@@ -77,9 +77,11 @@ export interface SiteContent {
     // Prefix of the ~/path labels over each section title, the same in every language.
     pathPrefix: string;
     // Visible logo text, hidden below 768 px; homeLink (the link's accessible name) must start
-    // with it (WCAG 2.5.3).
+    // with it (WCAG 2.5.3). homePageLink is its name on the other pages, where it leads to the
+    // home page instead of #top.
     brand: string;
     homeLink: string;
+    homePageLink: string;
     downloadCv: string;
     nav: {
       label: string;
@@ -170,6 +172,8 @@ export interface SiteContent {
       stack: string[];
       stackLabel: string;
       // Coverflow (scripts/coverflow.ts). {caption} and {n} are filled in when rendering.
+      // The caption under it is "counter separator caption" on one line, and counter and caption
+      // on two lines without the separator below 768 px.
       gallery: {
         label: string;
         roleDescription: string;
@@ -180,6 +184,7 @@ export interface SiteContent {
         next: string;
         pick: string;
         counter: string;
+        separator: string;
       };
       // Alt texts of src/assets/moodnest/moodnest-1..5-*.webp, in that order.
       screenshotAlts: string[];
@@ -299,7 +304,9 @@ export interface SiteContent {
       description: string;
     };
     title: string;
+    // Link above the title and button after the card, both to the home page of the language.
     backLink: string;
+    homeLink: string;
     intro: string;
     status: {
       heading: string;

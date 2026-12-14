@@ -82,14 +82,14 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 | Header | Barra glass sticky: monograma y nombre, Nav, idioma, tema, CV y MobileMenu | — |
 | Nav | Anclas de sección, en la barra y en el panel; fuera de la portada llevan su ruta (`/es/#id`) | — |
 | MobileMenu | Popover API (`popovertarget`): botón con etiqueta fija y `aria-expanded` nativo; Esc y cierre al pulsar fuera nativos; un script lo cierra al pulsar un ancla y cuando el foco sale a la página | 321 B |
-| LanguageSwitcher | Un enlace por idioma a la misma página en el otro idioma («ES \| EN»); variantes barra y píldora (footer) | — |
+| LanguageSwitcher | Un enlace por idioma a la misma página en el otro idioma («ES \| EN»); el mismo grupo segmentado en la cabecera y en el footer | — |
 | ThemeToggle | `<button>` sol/luna con dos etiquetas que cambian con el estado, sin `aria-pressed`; guarda la elección | 215 B |
 | CvLink | Botón «Descargar CV», en la barra y en el panel | — |
 | Footer | Identidad y créditos, navegación, contacto, preferencias (idioma y pausa), copyright y enlace a la declaración | — |
-| MotionToggle | «Pausar animaciones»: pone y guarda `data-motion="paused"` | 281 B |
+| MotionToggle | Botón de icono «Pausar animaciones», como el del tema: pone y guarda `data-motion="paused"` | 281 B |
 | Hero | h1, rol rotativo, retrato `<Picture fetchpriority=high>`, email grande, botones y carrusel | — |
 | Experience | Acordeón de hitos (`accordion.ts`) | 488 B |
-| Projects | MoodNest con galería coverflow (`coverflow.ts`) y Este portfolio con su terminal | 1052 B |
+| Projects | MoodNest con galería coverflow (`coverflow.ts`) y Este portfolio con su terminal | 1167 B |
 | Stack | Seis tarjetas y muro de palabras, solo CSS | — |
 | Ai | Fichas de fase en abanico y cita firmada | — |
 | Education | Grado, idiomas con escala MCER, formación continua y certificaciones (si `length > 0`) | — |
@@ -102,7 +102,7 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 - **MobileMenu con Popover API.** Descartado: un script propio con `aria-expanded`, que reimplementa Esc y el foco. Descartado: `<details>`, que no se cierra con Esc ni al pulsar fuera.
 - **Sin React.** Descartado `@astrojs/react` para el toggle: unos 45 KB de runtime sin necesidad.
 - **Icon:** mapa TypeScript de paths SVG (copiados de Tabler Icons v3.49.0, MIT, sin instalar el paquete).
-- **JS total** (R12, todo inline): 5207 B en `/es/`, 5504 B en `/en/` y 1100 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
+- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería): 5322 B en `/es/`, 5619 B en `/en/` y 1100 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
 
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.
@@ -252,6 +252,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - Estado «Finalizado» / «Completed» de Formación: 4,20–4,43 en todos los anchos; «Certificado» / «Certified»: 4,14–4,38 a 390 y 768. El fondo es uniforme: falla el color del estado, no la cinta.
   - Enlace del idioma actual en la cabecera («ES» en `/es/`, «EN» en `/en/`): 3,92–4,15 a 1024 y 1280; «EN», 4,45 a 768. En la declaración (R11), 3,90–4,21 de 390 a 1280.
   - Enlace «Este portfolio está diseñado…» / «This portfolio was designed…» de una ficha de IA, a 1024: 4,26 (p5 4,92); puede deberse al solape de las fichas.
+  - Enlace del idioma actual en las preferencias del footer (con el estilo de la cabecera desde `fix/ajustes-1`, medido a 390 y 1280): en la declaración, a 390, 4,20 («ES» en `/es/accesibilidad/`) y 3,88 («EN» en `/en/accessibility/`). A 1280 y en la portada pasa (4,75–4,76). En oscuro pasa (mínimo 4,51).
   - No cuentan: los números 02 y 03 del acordeón (contorno decorativo, `aria-hidden`), el texto de los hitos cerrados, las fichas de IA solapadas y el chip bajo la máscara del borde del carrusel.
 - [ ] **14. `chore/a11y-audit`**, en los dos temas.
   *Acepta:* Lighthouse ≥ 95 ×4 en móvil y escritorio; axe limpio; zoom al 200 % y 320 px correctos; navegación solo con teclado.

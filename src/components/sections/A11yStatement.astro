@@ -3,6 +3,7 @@
 // and the h1 sit on the ribbon like a section head, and the text goes on a glass card, so long
 // text never sits straight on the ribbon. Written as a goal, with no conformance claim until the
 // audit of task 14. The report link carries no subject: profile.mailSubject is for job offers.
+// After the card, a ghost split button (global .brp) on a local veil leads back to the home page.
 import type { Locale } from '../../i18n/config';
 import { getContent, getPagePath } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
@@ -51,6 +52,14 @@ const titleId = 'a11y-title';
     <p class="body date">
       {a11y.date.label} <time datetime={a11y.date.iso}>{a11y.date.text}</time>
     </p>
+  </div>
+  <div class="home veil">
+    <a class="brp ghost" href={getPagePath(lang)}>
+      <span class="a">
+        <Icon name="arrowLeft" size={22} />
+      </span>
+      <span class="b">{a11y.homeLink}</span>
+    </a>
   </div>
 </article>
 
@@ -133,6 +142,13 @@ const titleId = 'a11y-title';
     padding-top: 1.25rem;
     border-top: 1px solid var(--glass-border);
     color: var(--muted);
+  }
+
+  /* The ghost button has no fill and sits on the ribbon: a local veil (spec §7.3) behind it keeps
+     its label at 4.5:1. The wrapper hugs the button, since .brp clips with overflow: hidden. */
+  .home {
+    width: fit-content;
+    margin-top: 2rem;
   }
 
   @media (max-width: 1023px) {

@@ -4,7 +4,8 @@
 // its alpha at 0.55 or more, so it is used as is. Three columns: identity (monogram, name, location,
 // email and the credits with a link to This portfolio), the section navigation with "back to
 // top", and contact links plus preferences (language and, not in the design, the pause button,
-// spec §8). Under them, the copyright and the link to the accessibility statement.
+// spec §8), styled as the header's segmented group and icon button. Under them, the copyright and
+// the link to the accessibility statement.
 // Links are 44 px tall (the design's are 40, raised for spec §8); the text links (email, credits
 // and accessibility) keep their look and get a 44 px hit area from a pseudo-element.
 import type { Locale, PageId } from '../../i18n/config';
@@ -88,7 +89,7 @@ const contactLinks = [
         </div>
         <p class="fh pref">{footer.preferencesHeading}</p>
         <div class="prefs">
-          <LanguageSwitcher lang={lang} page={page} variant="pill" />
+          <LanguageSwitcher lang={lang} page={page} />
           <MotionToggle lang={lang} />
         </div>
       </div>
@@ -244,10 +245,11 @@ const contactLinks = [
     margin-top: 2rem;
   }
 
+  /* Same row as the header's controls. */
   .prefs {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+    gap: 0.5rem;
   }
 
   .bar {

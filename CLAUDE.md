@@ -44,7 +44,7 @@ Astro + TypeScript (`strictest`) + Tailwind CSS. Salida 100 % estática. Rutas `
   - carruseles, acordeón de hitos y galería de MoodNest;
   - botón de pausa;
   - ajuste de la palabra rotativa, solo en EN.
-- JS medido en R12, sin comprimir: 5207 B en `/es/` y 5504 B en `/en/`, por encima del objetivo inicial de 2 KB (detalle en la spec §9). Cualquier script nuevo se mide y se anota allí.
+- JS medido sin comprimir (R12, actualizado en la ronda de ajustes 1): 5322 B en `/es/` y 5619 B en `/en/`, por encima del objetivo inicial de 2 KB (detalle en la spec §9). Cualquier script nuevo se mide y se anota allí.
 - Colores siempre mediante tokens CSS (`:root` y `:root[data-theme="light"]`), nunca valores sueltos.
 - Iconos como SVG inline. Imágenes en AVIF/WebP con `width`/`height`.
 - HTML semántico, un solo `<h1>`, foco visible, áreas táctiles de 44×44 px como mínimo.

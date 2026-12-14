@@ -9,6 +9,7 @@
     "pathPrefix": "~/",
     "brand": "Guillermo Palacios",
     "homeLink": "Guillermo Palacios, ir al inicio",
+    "homePageLink": "Guillermo Palacios, ir a la portada",
     "downloadCv": "Descargar CV",
     "nav": {
       "label": "Principal",
@@ -188,7 +189,7 @@
           "Inicio",
           "Dashboard",
           "Calendario",
-          "Evolución",
+          "Estadísticas",
           "Análisis"
         ],
         "current": "Captura actual: {caption}",
@@ -196,7 +197,8 @@
         "prev": "Captura anterior",
         "next": "Captura siguiente",
         "pick": "Elegir captura",
-        "counter": "{n} / 5 · {caption}"
+        "counter": "{n} / 5",
+        "separator": "·"
       },
       "screenshotAlts": [
         "Página de inicio de MoodNest con el titular «Toma el control de tu bienestar emocional» y el botón para empezar el diario",
@@ -420,6 +422,7 @@
     },
     "title": "Declaración de accesibilidad",
     "backLink": "Volver al portfolio",
+    "homeLink": "Volver al inicio",
     "intro": "Quiero que cualquier persona pueda usar este portfolio, también con lector de pantalla, solo con el teclado, con zoom o con la preferencia de reducir el movimiento. El objetivo es cumplir el nivel AA de las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2.",
     "status": {
       "heading": "Estado",
