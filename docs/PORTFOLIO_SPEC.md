@@ -85,19 +85,22 @@ No hay sección "Sobre mí" independiente: hero y formación la cubren.
 
 ### 6.3 Proyectos (2)
 
-**Proyecto 1 — MoodNest (TFG, calificación 9,5)**
-- **Resumen:** aplicación web de seguimiento diario del estado de ánimo frente al estrés y la hiperdigitalización. Registro contextualizado de emociones y actividades, con un módulo completo de análisis de datos.
-- **Ingeniería aplicada:** ciclo de vida completo (requisitos, arquitectura física/lógica/de datos, implementación, testing y validación de requisitos no funcionales: rendimiento, seguridad, usabilidad). Gestión ágil con GitHub: Issues, Milestones y tablero Kanban.
-- **Stack:** React · Tailwind CSS · Java · Spring Boot · MongoDB · JWT · JUnit · Mockito · Postman · Docker · Git.
-- **Material visual:** 4–5 capturas de la interfaz en `src/assets/moodnest/`. **No hay demo desplegada**: usar capturas.
-- **Enlaces:** repositorio de GitHub (`https://github.com/guillermo-palacios/tfg-moodnest`). No mostrar botón de demo.
-- Presentación como caso de estudio escaneable: problema → decisiones de arquitectura → stack → testing → resultado.
+**Proyecto 1 — MoodNest (etiqueta «TFG», calificación 9,5)**
+- **Resumen:** Aplicación web para fomentar el autoconocimiento emocional y gestionar el impacto del estrés y la hiperdigitalización en el bienestar. Permite registrar estados de ánimo y actividades diarias y analizarlos para identificar patrones y tendencias.
+- **Calificación:** «9,5» en grande (`aria-hidden`) con el rótulo «Calificación del TFG»; el lector lee «TFG con calificación 9,5.».
+- **Pilares:**
+  - **Ingeniería aplicada:** Ciclo de vida completo (requisitos, arquitectura física/lógica/de datos, implementación, testing y validación de requisitos no funcionales: rendimiento, seguridad, usabilidad). Gestión ágil con GitHub: Issues, Milestones y tablero Kanban.
+  - **Decisiones de arquitectura:** Arquitectura desacoplada por capas, separando presentación, lógica de negocio y persistencia mediante una API REST. Organización modular con React y Spring Boot, persistencia NoSQL con MongoDB y autenticación Stateless mediante JWT.
+  - **Testing:** JUnit · Mockito · Postman. Validación de requisitos no funcionales: rendimiento, seguridad, usabilidad.
+- **Stack** (carrusel, nombre accesible «Tecnologías de MoodNest»): React · Tailwind CSS · Java · Spring Boot · MongoDB · JWT · JUnit · Mockito · Postman · Docker · Git · GitHub.
+- **Material visual:** las 5 capturas del diseño (`src/assets/moodnest/`) en un coverflow que se abre en Calendario: Inicio · Dashboard · Calendario · Evolución · Análisis. **No hay demo desplegada**: usar capturas.
+- **Enlaces:** botón «Ver repositorio» (`https://github.com/guillermo-palacios/tfg-moodnest`). No mostrar botón de demo.
 
-**Proyecto 2 — Este portfolio**
-- **Resumen:** sitio estático bilingüe construido con Astro, TypeScript y Tailwind, desarrollado con flujo asistido por IA (Claude Code).
-- **Decisiones a destacar:** rendimiento (JS mínimo, fuentes autoalojadas, imágenes AVIF/WebP), accesibilidad WCAG 2.2 AA, tema claro/oscuro con tokens CSS, glassmorphism con fallbacks.
-- **Métricas Lighthouse:** `TODO` — se rellenan con mediciones reales cuando el sitio esté desplegado. No escribir cifras estimadas.
-- **Enlaces:** repositorio (`https://github.com/guillermo-palacios/guillermo-palacios.github.io`).
+**Proyecto 2 — Este portfolio (etiqueta «Proyecto personal»)**
+- **Resumen:** Sitio estático bilingüe construido con Astro, TypeScript y Tailwind, desarrollado con flujo asistido por IA (Claude Code).
+- **Chips:** Astro · TypeScript · Tailwind CSS.
+- **Ventana de terminal «portfolio»:** rendimiento: JS mínimo, fuentes autoalojadas, imágenes AVIF/WebP. · accesibilidad: WCAG 2.2 AA. · tema claro/oscuro: Tokens CSS. · glassmorphism: Con fallbacks. · lighthouse: `TODO` · métricas Lighthouse (mediciones reales tras desplegar). No escribir cifras estimadas.
+- **Enlaces:** botón «Ver repositorio» (`https://github.com/guillermo-palacios/guillermo-palacios.github.io`).
 
 *YouTube Media Converter queda fuera hasta que exista repositorio.*
 
@@ -143,7 +146,7 @@ Glassmorphism: tarjetas de cristal sobre una cinta translúcida jade que recorre
 - **Tema oscuro (por defecto):** negro con la cinta jade y brillos.
 - **Tema claro:** base teñida de menta (no blanco puro) con cintas verdes con color real, para que el cristal se perciba.
 - **Navegación, tarjetas, chips y botones secundarios:** glass. Texto largo siempre sobre capa semiopaca.
-- **Hero:** un único panel glass con el texto y el retrato. El retrato va anclado al borde inferior del panel, que lo recorta con su radio; detrás lleva un degradado radial jade suave (`--portrait-glow`, por tema), sin `backdrop-filter` adicional. Dentro del panel no hay glass anidado: los botones secundarios llevan borde de acento y los enlaces a GitHub y LinkedIn son píldoras neutras con borde sutil (`--glass-border`).
+- **Hero:** texto y retrato directamente sobre la página. El retrato va anclado abajo a la derecha (debajo del texto por debajo de 768 px), sobre un brillo radial jade (`--glow`). Debajo, el carrusel de tecnologías en una barra glass.
 - **Cortes del diseño:** 1180, 1023 y 767 px (`max-width`).
 - **Cabecera:** barra glass flotante, sticky, a 20 px del borde superior. Mide 68 px de alto y hasta 80rem (1280 px, `--container-page`) de ancho, con 16 px de margen lateral (`--gutter`).
   - Por debajo de 1024 px pasa a una barra de 64 px a todo el ancho, pegada arriba y sin radio. El panel del menú es una lámina glass a todo el ancho bajo la barra: 3 columnas hasta 768 px y 1 columna, con el botón de CV, por debajo.
@@ -151,10 +154,10 @@ Glassmorphism: tarjetas de cristal sobre una cinta translúcida jade que recorre
 - **Monograma y favicon** (`logo-favicon.html`): círculo con las iniciales GP en Sora Bold convertidas a trazados.
   - En la cabecera mide 40 px, con el círculo en `--accent` y las letras en `--btn-fg`, así que sigue al tema.
   - Favicon: `favicon.svg`, `favicon.ico` (32 px) y `apple-touch-icon.png` (180 px, sobre `--bg` oscuro porque iOS rellena la transparencia de negro). Usa los colores fijos `#34D399` y `#04120C` en los dos temas del navegador.
-- El hero y las tarjetas de sección son más estrechos (`--container-section`, clase `max-w-section`: 4rem menos por cada lado, `--section-inset`) y van centrados, de modo que la barra sobresale a los lados. Desde `lg`, su margen lateral es `--section-gutter` (`--header-gap` más 4rem). Es provisional hasta que se rehagan (R3–R5).
+- El hero y las secciones (`.sec`) miden hasta 72rem (1152 px), con el mismo margen lateral de 16 px, así que la barra de la cabecera sobresale a los lados. Separación entre secciones: 152 px (120 por debajo de 1024 px y 96 por debajo de 768).
 - **Fondo de página:** la cinta SVG de §7.3, sin imágenes ni mesh CSS.
-- **Sin animaciones** en la fase 1. Si se añaden después, respetar `prefers-reduced-motion`.
-- **Tecnologías:** píldoras con icono de Tabler Icons y nombre visible, con el mismo estilo que las de GitHub y LinkedIn, sin colores de marca y no interactivas (sin hover ni foco por ahora).
+- **Movimiento:** carruseles de chips (deslizables con arrastre, inercia y rueda), palabras rotativas, punto pulsante, barra indeterminada y transiciones del acordeón y del coverflow. Todo se detiene con `prefers-reduced-motion` y sin JS; el botón de pausa del footer (R10) detiene lo que se mueve solo, y cada carrusel se pausa con el ratón encima o con el foco.
+- **Tecnologías:** chips del diseño en monoespaciada, con icono de Tabler Icons (trazo 1,75) en el color del texto, sin colores de marca.
 
 ### 7.2 Paleta (tokens CSS)
 Los ratios son aproximados: **verificar con WebAIM Contrast Checker, axe o Lighthouse** antes de darlos por válidos.

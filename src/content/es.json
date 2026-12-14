@@ -137,19 +137,31 @@
   },
   "projects": {
     "title": "Proyectos",
-    "labels": {
-      "summary": "Resumen",
-      "engineering": "Ingeniería aplicada",
-      "stack": "Stack",
-      "decisions": "Decisiones a destacar",
-      "metrics": "Métricas Lighthouse",
-      "links": "Enlaces"
-    },
+    "path": "proyectos",
     "moodnest": {
+      "tag": "TFG",
       "name": "MoodNest",
-      "context": "TFG, calificación 9,5",
-      "summary": "aplicación web de seguimiento diario del estado de ánimo frente al estrés y la hiperdigitalización. Registro contextualizado de emociones y actividades, con un módulo completo de análisis de datos.",
-      "engineering": "ciclo de vida completo (requisitos, arquitectura física/lógica/de datos, implementación, testing y validación de requisitos no funcionales: rendimiento, seguridad, usabilidad). Gestión ágil con GitHub: Issues, Milestones y tablero Kanban.",
+      "summary": "Aplicación web para fomentar el autoconocimiento emocional y gestionar el impacto del estrés y la hiperdigitalización en el bienestar. Permite registrar estados de ánimo y actividades diarias y analizarlos para identificar patrones y tendencias.",
+      "grade": "9,5",
+      "gradeSr": "TFG con calificación 9,5.",
+      "gradeLabel": ["Calificación", "del TFG"],
+      "repoCta": "Ver repositorio",
+      "repoLabel": "Ver repositorio de MoodNest",
+      "repo": "https://github.com/guillermo-palacios/tfg-moodnest",
+      "pillars": [
+        {
+          "title": "Ingeniería aplicada",
+          "text": "Ciclo de vida completo (requisitos, arquitectura física/lógica/de datos, implementación, testing y validación de requisitos no funcionales: rendimiento, seguridad, usabilidad). Gestión ágil con GitHub: Issues, Milestones y tablero Kanban."
+        },
+        {
+          "title": "Decisiones de arquitectura",
+          "text": "Arquitectura desacoplada por capas, separando presentación, lógica de negocio y persistencia mediante una API REST. Organización modular con React y Spring Boot, persistencia NoSQL con MongoDB y autenticación Stateless mediante JWT."
+        },
+        {
+          "title": "Testing",
+          "text": "JUnit · Mockito · Postman. Validación de requisitos no funcionales: rendimiento, seguridad, usabilidad."
+        }
+      ],
       "stack": [
         "React",
         "Tailwind CSS",
@@ -161,38 +173,57 @@
         "Mockito",
         "Postman",
         "Docker",
-        "Git"
+        "Git",
+        "GitHub"
       ],
-      "links": [
-        {
-          "label": "repositorio de GitHub",
-          "href": "https://github.com/guillermo-palacios/tfg-moodnest"
-        }
-      ],
+      "stackLabel": "Tecnologías de MoodNest",
+      "gallery": {
+        "label": "Capturas de MoodNest",
+        "roleDescription": "carrusel",
+        "captions": [
+          "Inicio",
+          "Dashboard",
+          "Calendario",
+          "Evolución",
+          "Análisis"
+        ],
+        "current": "Captura actual: {caption}",
+        "show": "Ver captura: {caption}",
+        "prev": "Captura anterior",
+        "next": "Captura siguiente",
+        "pick": "Elegir captura",
+        "counter": "{n} / 5 · {caption}"
+      },
       "screenshotAlts": [
-        "Página de inicio de MoodNest con el titular «Toma el control de tu bienestar emocional» y el botón «Comienza tu diario gratis»",
-        "Panel principal de MoodNest: saludo, contador de días seguidos, botón «Registrar mi Día» y la puntuación de los cinco últimos registros",
-        "Calendario de junio de 2026 con cada día coloreado según su puntuación y, al lado, el detalle del 26 de junio: puntuación global 9, comentario y etiquetas",
-        "Pantalla de análisis y estadísticas: gráfica de la evolución del estado de ánimo con la puntuación media mensual de febrero a agosto",
-        "Más estadísticas: los días con la etiqueta #Amigos mejoran 2 puntos, la puntuación media por día de la semana y un gráfico de anillo con el reparto de días según la nota"
+        "Página de inicio de MoodNest con el titular «Toma el control de tu bienestar emocional» y el botón para empezar el diario",
+        "Dashboard de MoodNest con el saludo, el botón «Registrar mi día» y los últimos cinco registros",
+        "Calendario de MoodNest con el historial de junio de 2026 y el detalle del día seleccionado",
+        "Estadísticas de MoodNest: gráfico de evolución del estado de ánimo a lo largo del año",
+        "Estadísticas de MoodNest: comparación con y sin amigos, días de la semana y distribución global"
       ]
     },
     "portfolio": {
+      "tag": "Proyecto personal",
       "name": "Este portfolio",
-      "summary": "sitio estático bilingüe construido con Astro, TypeScript y Tailwind, desarrollado con flujo asistido por IA (Claude Code).",
+      "summary": "Sitio estático bilingüe construido con Astro, TypeScript y Tailwind, desarrollado con flujo asistido por IA (Claude Code).",
+      "chips": ["Astro", "TypeScript", "Tailwind CSS"],
+      "repoCta": "Ver repositorio",
+      "repoLabel": "Ver repositorio de este portfolio",
+      "repo": "https://github.com/guillermo-palacios/guillermo-palacios.github.io",
+      "terminalTitle": "portfolio",
       "decisions": [
-        "rendimiento (JS mínimo, fuentes autoalojadas, imágenes AVIF/WebP)",
-        "accesibilidad WCAG 2.2 AA",
-        "tema claro/oscuro con tokens CSS",
-        "glassmorphism con fallbacks"
-      ],
-      "metrics": "TODO — se rellenan con mediciones reales cuando el sitio esté desplegado.",
-      "links": [
         {
-          "label": "repositorio",
-          "href": "https://github.com/guillermo-palacios/guillermo-palacios.github.io"
-        }
-      ]
+          "term": "rendimiento",
+          "text": "JS mínimo, fuentes autoalojadas, imágenes AVIF/WebP."
+        },
+        { "term": "accesibilidad", "text": "WCAG 2.2 AA." },
+        { "term": "tema claro/oscuro", "text": "Tokens CSS." },
+        { "term": "glassmorphism", "text": "Con fallbacks." }
+      ],
+      "metrics": {
+        "term": "lighthouse",
+        "text": "TODO · métricas Lighthouse (mediciones reales tras desplegar)"
+      }
     }
   },
   "stack": {

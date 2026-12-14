@@ -1,0 +1,36 @@
+---
+// "View repository" button of each project (the design's .btn-repo): the primary split button
+// (.brp.fill) a little lower, with the GitHub icon, the label and an arrow. Its accessible name
+// (label) starts with the visible text (WCAG 2.5.3).
+import Icon from './Icon.astro';
+
+interface Props {
+  href: string;
+  text: string;
+  label: string;
+  class?: string;
+}
+
+const { href, text, label, class: className } = Astro.props;
+---
+
+<a class:list={['brp fill repo', className]} href={href} aria-label={label}>
+  <span class="a">
+    <Icon name="github" size={22} />
+  </span>
+  <span class="b">{text}</span>
+  <span class="c">
+    <Icon name="arrowUpRight" size={20} />
+  </span>
+</a>
+
+<style>
+  .repo {
+    min-height: 3.25rem;
+  }
+
+  .repo .b {
+    flex: none;
+    padding: 0 1.25rem;
+  }
+</style>

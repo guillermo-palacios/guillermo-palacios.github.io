@@ -137,19 +137,31 @@
   },
   "projects": {
     "title": "Projects",
-    "labels": {
-      "summary": "Summary",
-      "engineering": "Applied engineering",
-      "stack": "Stack",
-      "decisions": "Key decisions",
-      "metrics": "Lighthouse metrics",
-      "links": "Links"
-    },
+    "path": "projects",
     "moodnest": {
+      "tag": "Bachelor's thesis",
       "name": "MoodNest",
-      "context": "Bachelor's thesis, grade 9.5",
-      "summary": "web application for daily mood tracking in the face of stress and hyper-digitalization. Contextualized logging of emotions and activities, with a complete data analysis module.",
-      "engineering": "complete lifecycle (requirements, physical/logical/data architecture, implementation, testing and validation of non-functional requirements: performance, security, usability). Agile management with GitHub: Issues, Milestones and Kanban board.",
+      "summary": "Web application that encourages emotional self-awareness and helps manage the impact of stress and hyper-digitalization on well-being. It lets users log their moods and daily activities and analyze them to spot patterns and trends.",
+      "grade": "9.5",
+      "gradeSr": "Bachelor's thesis graded 9.5 out of 10.",
+      "gradeLabel": ["Thesis", "grade"],
+      "repoCta": "View repository",
+      "repoLabel": "View MoodNest repository",
+      "repo": "https://github.com/guillermo-palacios/tfg-moodnest",
+      "pillars": [
+        {
+          "title": "Applied engineering",
+          "text": "Complete lifecycle (requirements, physical/logical/data architecture, implementation, testing and validation of non-functional requirements: performance, security, usability). Agile management with GitHub: Issues, Milestones and Kanban board."
+        },
+        {
+          "title": "Architecture decisions",
+          "text": "Decoupled layered architecture, separating presentation, business logic and persistence through a REST API. Modular organization with React and Spring Boot, NoSQL persistence with MongoDB and stateless authentication with JWT."
+        },
+        {
+          "title": "Testing",
+          "text": "JUnit · Mockito · Postman. Validation of non-functional requirements: performance, security, usability."
+        }
+      ],
       "stack": [
         "React",
         "Tailwind CSS",
@@ -161,38 +173,57 @@
         "Mockito",
         "Postman",
         "Docker",
-        "Git"
+        "Git",
+        "GitHub"
       ],
-      "links": [
-        {
-          "label": "GitHub repository",
-          "href": "https://github.com/guillermo-palacios/tfg-moodnest"
-        }
-      ],
+      "stackLabel": "MoodNest technologies",
+      "gallery": {
+        "label": "MoodNest screenshots",
+        "roleDescription": "carousel",
+        "captions": [
+          "Home",
+          "Dashboard",
+          "Calendar",
+          "Mood over time",
+          "Analysis"
+        ],
+        "current": "Current screenshot: {caption}",
+        "show": "Show screenshot: {caption}",
+        "prev": "Previous screenshot",
+        "next": "Next screenshot",
+        "pick": "Choose a screenshot",
+        "counter": "{n} / 5 · {caption}"
+      },
       "screenshotAlts": [
-        "MoodNest landing page (interface in Spanish): a headline about taking control of your emotional well-being and a button to start your diary for free",
-        "MoodNest dashboard: a greeting, a streak counter, a button to log the day and the scores of the last five entries",
-        "June 2026 calendar with each day colored by its score and, beside it, the details of 26 June: overall score 9, a comment and tags",
-        "Analysis and statistics screen: a chart of mood over time with the monthly average score from February to August",
-        "More statistics: days tagged #Amigos (friends) score 2 points higher, the average score by day of the week and a donut chart of days by score"
+        "MoodNest home page (interface in Spanish) with a headline about taking control of your emotional well-being and the button to start the diary",
+        "MoodNest dashboard with the greeting, the button to log the day and the last five entries",
+        "MoodNest calendar with the June 2026 history and the details of the selected day",
+        "MoodNest statistics: chart of mood over the year",
+        "MoodNest statistics: comparison with and without friends, days of the week and overall distribution"
       ]
     },
     "portfolio": {
+      "tag": "Personal project",
       "name": "This portfolio",
-      "summary": "bilingual static site built with Astro, TypeScript and Tailwind, developed with an AI-assisted workflow (Claude Code).",
+      "summary": "Bilingual static site built with Astro, TypeScript and Tailwind, developed with an AI-assisted workflow (Claude Code).",
+      "chips": ["Astro", "TypeScript", "Tailwind CSS"],
+      "repoCta": "View repository",
+      "repoLabel": "View this portfolio's repository",
+      "repo": "https://github.com/guillermo-palacios/guillermo-palacios.github.io",
+      "terminalTitle": "portfolio",
       "decisions": [
-        "performance (minimal JS, self-hosted fonts, AVIF/WebP images)",
-        "WCAG 2.2 AA accessibility",
-        "light/dark theme with CSS tokens",
-        "glassmorphism with fallbacks"
-      ],
-      "metrics": "TODO — to be filled in with real measurements once the site is deployed.",
-      "links": [
         {
-          "label": "repository",
-          "href": "https://github.com/guillermo-palacios/guillermo-palacios.github.io"
-        }
-      ]
+          "term": "performance",
+          "text": "Minimal JS, self-hosted fonts, AVIF/WebP images."
+        },
+        { "term": "accessibility", "text": "WCAG 2.2 AA." },
+        { "term": "light/dark theme", "text": "CSS tokens." },
+        { "term": "glassmorphism", "text": "With fallbacks." }
+      ],
+      "metrics": {
+        "term": "lighthouse",
+        "text": "TODO · Lighthouse metrics (real measurements after deployment)"
+      }
     }
   },
   "stack": {

@@ -8,13 +8,13 @@ export interface NavItem {
   label: string;
 }
 
-export interface Link {
-  label: string;
-  href: string;
-}
-
 export interface Highlight {
   title: string;
+  text: string;
+}
+
+export interface TermRow {
+  term: string;
   text: string;
 }
 
@@ -123,32 +123,51 @@ export interface SiteContent {
   };
   projects: {
     title: string;
-    // Field names from the spec; summary and links are not shown as visible text (PLAN task 10).
-    labels: {
-      summary: string;
-      engineering: string;
-      stack: string;
-      decisions: string;
-      metrics: string;
-      links: string;
-    };
+    path: string;
     moodnest: {
+      tag: string;
       name: string;
-      context: string;
       summary: string;
-      engineering: string;
-      // One technology name per entry, the same in ES and EN: one TechPill each.
+      // The big grade is aria-hidden; gradeSr says it in full. gradeLabel is its label, one entry
+      // per line.
+      grade: string;
+      gradeSr: string;
+      gradeLabel: string[];
+      // Repository button: visible text and accessible name, which starts with it (WCAG 2.5.3).
+      repoCta: string;
+      repoLabel: string;
+      repo: string;
+      pillars: Highlight[];
+      // One technology name per entry, the same in ES and EN (ui/Chip), and the carousel's name.
       stack: string[];
-      links: Link[];
-      // Alt texts of src/assets/moodnest/moodnest-1..5.jpg, in that order.
+      stackLabel: string;
+      // Coverflow (scripts/coverflow.ts). {caption} and {n} are filled in when rendering.
+      gallery: {
+        label: string;
+        roleDescription: string;
+        captions: string[];
+        current: string;
+        show: string;
+        prev: string;
+        next: string;
+        pick: string;
+        counter: string;
+      };
+      // Alt texts of src/assets/moodnest/moodnest-1..5-*.webp, in that order.
       screenshotAlts: string[];
     };
     portfolio: {
+      tag: string;
       name: string;
       summary: string;
-      decisions: string[];
-      metrics: string;
-      links: Link[];
+      chips: string[];
+      repoCta: string;
+      repoLabel: string;
+      repo: string;
+      // The terminal window: its title and its rows (term in accent, then the text).
+      terminalTitle: string;
+      decisions: TermRow[];
+      metrics: TermRow;
     };
   };
   stack: {

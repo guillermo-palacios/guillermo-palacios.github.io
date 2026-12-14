@@ -24,13 +24,19 @@ const jobs = [
     copy: true,
     alpha: true,
   },
-  ...[1, 2, 3, 4, 5].map((n) => ({
-    from: `CapturaMoodnest${n}.jpeg`,
-    to: `moodnest/moodnest-${n}.jpg`,
-    // Light recompression at their own size (never resized, so never upscaled): the sources
-    // are already ~q80, and q85 keeps the extra generation loss small.
-    encode: (image) => image.jpeg({ quality: 85, mozjpeg: true }),
-    alpha: false,
+  // Redesign (R5): the design's MoodNest screenshots, 755 x 557 WebP with alpha (the app window
+  // floats on a transparent canvas) and no metadata, copied as is like the portrait.
+  ...[
+    '1-inicio',
+    '2-dashboard',
+    '3-calendario',
+    '4-evolucion',
+    '5-analisis',
+  ].map((name) => ({
+    from: `diseno-portfolio/assets/moodnest-${name}.webp`,
+    to: `moodnest/moodnest-${name}.webp`,
+    copy: true,
+    alpha: true,
   })),
 ];
 
