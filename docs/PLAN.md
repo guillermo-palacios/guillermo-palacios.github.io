@@ -191,7 +191,9 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Nota:* piezas compartidas nuevas: `ui/Chip` (iconos del diseño), `ui/Marquee` + `scripts/marquee.ts`, `ui/RotatingText` y `ui/MailLink`; estilos en `global.css` (`.chip`, `.mq`, `.rot`, `.brp`, `.mailr`, `.lead`). Sin JS, con `prefers-reduced-motion` o con `data-motion="paused"`, todo queda quieto.
   *Nota:* en EN la palabra rotativa va delante («{word} Software Engineer»): la ventana se ajusta al ancho de cada palabra (`.rot-fit`, script inline que mide en `em` tras cargar las fuentes).
   *Incidencia:* la cinta escala con la altura total de la página (`xMidYMin slice`), así que el contraste medido cambia al añadir secciones. En R3, a 390 px en oscuro, la entradilla del hero cae sobre un trazo brillante (mín. 3,22:1, p5 5,23). La medición que decide va al final de R10, con la página completa; si falla, se para y se enseña antes y después.
-- [ ] **R4. `feat/redesign-experience`**: acordeón de hitos (`accordion.ts`); se borra `tabs.ts`.
+- [x] **R4. `feat/redesign-experience`**: acordeón de hitos (`accordion.ts`); se borra `tabs.ts`.
+  *Nota:* `ui/SectionHead` (rótulo `~/ruta` con `aria-hidden`, porque repite el título, y h2 `.h2x`) y `.sec` en `global.css` sirven para las demás secciones. Los números 01–03 del acordeón llevan `aria-hidden` (decorativos, con contorno).
+  *Incidencia:* contraste medido sobre la cinta (página aún incompleta): fallan a 390 px en oscuro la nota «(contrato de prácticas)» (2,20), «Cordoware» (2,44) y la descripción (3,41; 2,71 a 1280); en claro, «Cordoware» a 390 (2,96). Los chips del carrusel varían según su posición (mín. 3,81 a 1280). Se decide al final de R10.
 - [ ] **R5. `feat/redesign-projects`**: MoodNest (coverflow) y Este portfolio; se borran `SectionCard`, `LinkPills`, `TechPill`, los `.jpg` viejos y los alias temporales.
 - [ ] **R6. `feat/redesign-stack`**: muro de palabras y 6 tarjetas.
 - [ ] **R7. `feat/redesign-ai`**: fichas y declaración.

@@ -1,0 +1,25 @@
+---
+// Section heading from the design: the ~/path label (decorative, it repeats the title, so it is
+// hidden from assistive technology) and the big h2 (.path, .h2x in global.css).
+import type { Locale } from '../../i18n/config';
+import { getContent } from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+  path: string;
+  title: string;
+  titleId: string;
+}
+
+const { lang, path, title, titleId } = Astro.props;
+const { ui } = getContent(lang);
+---
+
+<div class="path" aria-hidden="true">
+  <span>{ui.pathPrefix}</span>
+  {path}
+  <i></i>
+</div>
+<h2 id={titleId} class="h2x">
+  {title}
+</h2>

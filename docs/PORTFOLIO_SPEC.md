@@ -71,16 +71,16 @@ No hay sección "Sobre mí" independiente: hero y formación la cubren.
 - **Carrusel de tecnologías:** Java, Spring Boot, React, C#, ASP.NET MVC, TypeScript, MongoDB, SQL Server, Docker, Git, Tailwind CSS, Python, JavaScript, .NET Framework, Astro, Entity Framework, JUnit, HTML5, GitHub, ASP.NET Identity, C++, Mockito, CSS3, JWT, SQL, Postman, Bootstrap 5, C. Nombre accesible: «Tecnologías».
 
 ### 6.2 Experiencia
-- **Puesto:** Desarrollador Web Full-Stack (contrato de prácticas)
+- **Puesto:** Desarrollador Web Full-Stack, con la nota «(contrato de prácticas)» debajo
 - **Empresa:** Cordoware
 - **Periodo:** febrero 2026 – julio 2026 · Córdoba, presencial
-- **Contexto:** equipo de 3 desarrolladores con control de versiones compartido.
+- **Contexto:** Desarrollo en equipo con otros desarrolladores utilizando un sistema de control de versiones (VCS).
 - **Descripción:** Desarrollo web full-stack cubriendo el ciclo de vida completo del software.
-- **Hitos:**
-  - **CRM corporativo (full-stack):** implementación end-to-end (controladores, servicios y vistas) de los módulos comerciales de Presupuestos, Pedidos, Albaranes y Facturas, con la lógica de negocio y los flujos de conversión entre documentos. Fue el módulo más complejo del periodo. Optimización de *Data Annotations* para garantizar la integridad de datos.
-  - **Modernización de software legacy:** refactorización y actualización de sistemas heredados en producción hacia una arquitectura de componentes y estándares visuales modernos, preservando la lógica de negocio original.
-  - **Backend y e-commerce:** modelado de base de datos relacional con Entity Framework (Code-First), paso de procesos a comunicación asíncrona (AJAX/JSON/jQuery) y navegación condicional con seguridad mediante ASP.NET Identity.
-- **Chips:** `C#` `ASP.NET Framework` `SQL Server` `JavaScript` `jQuery` `HTML5` `CSS3` `Bootstrap 5`
+- **Hitos** (acordeón, el primero abierto):
+  - **CRM corporativo:** Participación en el desarrollo integral de los módulos de gestión comercial, abarcando presupuestos, pedidos, albaranes y facturación, así como sus principales procesos de negocio.
+  - **Modernización de software legacy:** Modernización y refactorización de sistemas heredados en producción hacia una arquitectura de componentes y estándares visuales actuales, preservando la lógica de negocio original. Revisión y optimización de *Data Annotations* para reforzar la validación y la integridad de los datos.
+  - **Bases de datos y seguridad:** Modelado y gestión de bases de datos relacionales mediante Entity Framework (Code-First), ejecución de migraciones y evolución de esquemas. Implementación de comunicación asíncrona mediante AJAX/JSON y gestión de autenticación y accesos con ASP.NET Identity.
+- **Chips** (carrusel de dos filas, nombre accesible «Tecnologías utilizadas»): `C#` `.NET Framework` `ASP.NET MVC` `ASP.NET Identity` `Entity Framework` `SQL Server` `SQL` `JavaScript` `HTML5` `CSS3` `Bootstrap 5`
 - **Reglas de redacción:** sin cifras de impacto (no las hay; no inventarlas). Sin afirmar metodología formal (no se seguía ninguna).
 
 ### 6.3 Proyectos (2)

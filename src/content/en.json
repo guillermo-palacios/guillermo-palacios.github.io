@@ -6,6 +6,7 @@
   },
   "ui": {
     "skipLink": "Skip to main content",
+    "pathPrefix": "~/",
     "brand": "Guillermo Palacios",
     "homeLink": "Guillermo Palacios, go to top",
     "downloadCv": "Download CV",
@@ -93,42 +94,40 @@
   },
   "experience": {
     "title": "Experience",
-    "labels": {
-      "context": "Context",
-      "highlights": "Highlights"
-    },
+    "path": "experience",
     "technologiesLabel": "Technologies used",
     "items": [
       {
-        "role": "Full-Stack Web Developer (internship contract)",
+        "role": "Full-Stack Web Developer",
+        "roleNote": "(internship contract)",
         "company": "Cordoware",
         "period": "February 2026 – July 2026",
         "location": "Córdoba, on-site",
-        "context": "team of 3 developers with shared version control.",
+        "context": "Team development alongside other developers, using a version control system (VCS).",
         "description": "Full-stack web development covering the complete software lifecycle.",
         "highlights": [
           {
-            "tab": "CRM",
-            "title": "Corporate CRM (full-stack)",
-            "text": "end-to-end implementation (controllers, services and views) of the Quotes, Orders, Delivery Notes and Invoices sales modules, with the business logic and the conversion flows between documents. It was the most complex module of the period. Optimization of Data Annotations to ensure data integrity."
+            "title": "Corporate CRM",
+            "text": "Contribution to the full development of the sales management modules, covering quotes, orders, delivery notes and invoicing, as well as their main business processes."
           },
           {
-            "tab": "Legacy",
             "title": "Legacy software modernization",
-            "text": "refactoring and upgrading of legacy systems in production towards a component-based architecture and modern visual standards, preserving the original business logic."
+            "text": "Modernization and refactoring of legacy systems in production towards a component-based architecture and current visual standards, preserving the original business logic. Review and optimization of Data Annotations to strengthen data validation and integrity."
           },
           {
-            "tab": "Backend",
-            "title": "Backend and e-commerce",
-            "text": "relational database modeling with Entity Framework (Code-First), migration of processes to asynchronous communication (AJAX/JSON/jQuery) and conditional navigation secured with ASP.NET Identity."
+            "title": "Databases and security",
+            "text": "Relational database modeling and management with Entity Framework (Code-First), running migrations and evolving schemas. Implementation of asynchronous communication with AJAX/JSON, and authentication and access management with ASP.NET Identity."
           }
         ],
         "chips": [
           "C#",
-          "ASP.NET Framework",
+          ".NET Framework",
+          "ASP.NET MVC",
+          "ASP.NET Identity",
+          "Entity Framework",
           "SQL Server",
+          "SQL",
           "JavaScript",
-          "jQuery",
           "HTML5",
           "CSS3",
           "Bootstrap 5"

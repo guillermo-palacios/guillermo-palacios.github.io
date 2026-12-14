@@ -885,26 +885,78 @@
   }
 
   /*
-   * Highlight tabs (Experience). Without JS the panels are stacked, divided by a rule. With JS
-   * (data-theme is set by the anti-flicker script before the first paint, so this never shifts)
-   * they share one grid cell and only the active one is visible: the height never changes when
-   * switching, with no measuring in JS.
+   * Section shell from the design (ui/SectionHead): 1152 px wide with the 16 px gutter, 152 px
+   * above (120 below 1024 px, 96 below 768), the ~/path label and the big h2.
    */
-  .tab-panels {
-    display: grid;
-    gap: 2rem;
+  .sec {
+    position: relative;
+    width: calc(100% - 2 * var(--gutter));
+    max-width: 72rem;
+    margin: 9.5rem auto 0;
   }
 
-  :root:not([data-theme]) .tab-panels > * + * {
-    border-top: 1px solid var(--glass-border);
-    padding-top: 2rem;
+  .path {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    color: var(--accent);
+    font: 500 1rem/1 var(--font-mono);
   }
 
-  :root[data-theme] .tab-panels > * {
-    grid-area: 1 / 1;
+  .path span {
+    color: var(--muted);
   }
 
-  :root[data-theme] .tab-panels > :not([data-active]) {
-    visibility: hidden;
+  .path i {
+    display: inline-block;
+    width: 0.6em;
+    height: 1.1em;
+    margin-left: 6px;
+    background: var(--accent);
+  }
+
+  .h2x {
+    margin: 0.875rem 0 0;
+    color: var(--text);
+    font: 700 3rem/1.1 var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .h3 {
+    margin: 0;
+    color: var(--text);
+    font: 600 1.375rem/1.3 var(--font-heading);
+  }
+
+  .body {
+    margin: 0;
+    color: var(--text);
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 44.16em;
+  }
+
+  @media (max-width: 1023px) {
+    .sec {
+      margin-top: 7.5rem;
+    }
+
+    .h2x {
+      font-size: 2.5rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sec {
+      margin-top: 6rem;
+    }
+
+    .h2x {
+      font-size: 2.125rem;
+    }
+
+    .path {
+      font-size: 0.875rem;
+    }
   }
 }

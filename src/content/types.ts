@@ -16,12 +16,12 @@ export interface Link {
 export interface Highlight {
   title: string;
   text: string;
-  // Short label of the highlight's tab; the panel shows the full title.
-  tab: string;
 }
 
 export interface Job {
   role: string;
+  // Small line under the role, inside its heading.
+  roleNote: string;
   company: string;
   period: string;
   location: string;
@@ -52,6 +52,8 @@ export interface SiteContent {
   };
   ui: {
     skipLink: string;
+    // Prefix of the ~/path labels over each section title, the same in every language.
+    pathPrefix: string;
     // Visible logo text, hidden below 768 px; homeLink (the link's accessible name) must start
     // with it (WCAG 2.5.3).
     brand: string;
@@ -113,12 +115,9 @@ export interface SiteContent {
   };
   experience: {
     title: string;
-    // Field names from the spec; not shown as visible text (PLAN task 9).
-    labels: {
-      context: string;
-      highlights: string;
-    };
-    // Title of the box with the technology tiles.
+    // ~/path label over the h2 (ui/SectionHead), without the ui.pathPrefix.
+    path: string;
+    // Accessible name of the chip carousel.
     technologiesLabel: string;
     items: Job[];
   };
