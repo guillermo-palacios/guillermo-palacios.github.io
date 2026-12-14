@@ -229,7 +229,7 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 - Contraste 4,5:1 en texto normal; 3:1 en texto grande (≥ 24 px, o ≥ 18,66 px en negrita) y en bordes o iconos que sean el único indicador de un control. Se mide en ambos temas y, para el texto que va directamente sobre la cinta, en sus peores puntos.
 - Foco visible siempre; nunca `outline: none` sin sustituto.
 - Navegación completa con teclado, `skip link` y menú móvil operable con teclado.
-- Áreas táctiles de al menos 44×44 px.
+- Áreas táctiles de al menos 44×44 px, salvo los puntos de la galería de MoodNest (24×44), que tienen las flechas de 48 px como alternativa (decidido en R11).
 - Un solo `<h1>`, jerarquía sin saltos, landmarks (`header`, `nav`, `main`, `footer`), `lang` en `<html>`, `hreflang` entre idiomas.
 - `alt` descriptivo en foto y capturas; decorativas con `alt=""`.
 - Usable a 200 % de zoom y a 320 px de ancho sin scroll horizontal.

@@ -428,7 +428,7 @@
       "items": [
         "Semantic HTML, with a single main heading, headings in order and header, navigation, main content and footer regions.",
         "Full keyboard navigation, a link to skip to the main content and a focus indicator that is always visible.",
-        "Touch targets of at least 44 × 44 pixels.",
+        "Touch targets of at least 44 × 44 pixels, except the MoodNest gallery dots, which have the 48 px arrows as an alternative.",
         "Alternative text for the portrait and the MoodNest screenshots; decorative images are hidden from screen readers.",
         "The language of each page is declared, with versions in Spanish and English.",
         "Light and dark themes.",
@@ -440,7 +440,7 @@
       "heading": "Known limitations",
       "items": [
         "The full audit of the site has not been done yet, so there may be problems I don't know about yet.",
-        "In the light theme, some text does not reach the minimum contrast of 4.5:1 yet. The light theme is still under review.",
+        "Some text, mostly in the light theme, does not reach the minimum contrast of 4.5:1 yet. This is under review.",
         "The carousels and the MoodNest screenshot gallery have not yet been tested with screen readers.",
         "In Safari versions earlier than 17, the mobile menu panel may not hide properly.",
         "The MoodNest screenshots show the interface in Spanish, also in the English version.",

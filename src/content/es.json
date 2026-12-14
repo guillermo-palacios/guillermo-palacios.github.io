@@ -430,7 +430,7 @@
       "items": [
         "HTML semántico, con un único encabezado principal, encabezados ordenados y regiones de cabecera, navegación, contenido y pie.",
         "Navegación completa con teclado, enlace para saltar al contenido principal y foco siempre visible.",
-        "Áreas táctiles de al menos 44 × 44 píxeles.",
+        "Áreas táctiles de al menos 44 × 44 píxeles, salvo los puntos de la galería de MoodNest, que tienen las flechas de 48 px como alternativa.",
         "Texto alternativo en el retrato y en las capturas de MoodNest; las imágenes decorativas quedan ocultas para los lectores de pantalla.",
         "Idioma declarado en cada página, con versión en español y en inglés.",
         "Tema claro y tema oscuro.",
@@ -442,7 +442,7 @@
       "heading": "Limitaciones conocidas",
       "items": [
         "La auditoría completa del sitio aún no está hecha, así que puede haber problemas que todavía no conozco.",
-        "En el tema claro, algunos textos todavía no alcanzan el contraste mínimo de 4,5:1. El tema claro sigue en revisión.",
+        "Algunos textos, sobre todo en el tema claro, todavía no alcanzan el contraste mínimo de 4,5:1. Está en revisión.",
         "Los carruseles y la galería de capturas de MoodNest aún no se han probado con lectores de pantalla.",
         "En Safari anterior a la versión 17, el panel del menú móvil puede no ocultarse correctamente.",
         "Las capturas de MoodNest muestran la interfaz en español, también en la versión en inglés.",
