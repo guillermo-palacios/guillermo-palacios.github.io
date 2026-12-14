@@ -1,8 +1,9 @@
 ---
-// One-page site: hero, experience, projects, stack, AI and education so far; contact arrives with
-// the redesign (PLAN §8, R9).
+// One-page site: hero, experience, projects, stack, AI, education and contact, all inside <main>
+// (BaseLayout); the footer arrives with the redesign (PLAN §8, R10).
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Ai from '../../components/sections/Ai.astro';
+import Contact from '../../components/sections/Contact.astro';
 import Education from '../../components/sections/Education.astro';
 import Experience from '../../components/sections/Experience.astro';
 import Hero from '../../components/sections/Hero.astro';
@@ -29,4 +30,5 @@ const { lang } = Astro.props;
   <Stack lang={lang} />
   <Ai lang={lang} />
   <Education lang={lang} />
+  <Contact lang={lang} />
 </BaseLayout>

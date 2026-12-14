@@ -371,22 +371,27 @@
     "certifications": []
   },
   "contact": {
-    "title": "Contact and availability",
-    "labels": {
-      "status": "Status",
-      "modality": "Work arrangement",
-      "links": "Links"
+    "title": "Contact",
+    "path": "contact",
+    "statusLabel": "status:",
+    "status": "open to new challenges",
+    "locationLabel": "location:",
+    "location": "anywhere, no restrictions",
+    "headline": {
+      "before": "Need someone for",
+      "words": [
+        "full-stack development",
+        "backend development",
+        "software engineering",
+        "AI-assisted development",
+        "project development",
+        "DevOps",
+        "CI/CD"
+      ],
+      "after": "?",
+      "sr": "Need someone for full-stack development, backend development, software engineering, AI-assisted development, project development, DevOps or CI/CD?"
     },
-    "status": "available to join as a Junior Software Developer / Engineer or for projects.",
-    "modality": [
-      "on-site in Córdoba city",
-      "hybrid in Córdoba and surrounding areas",
-      "remote anywhere in Spain"
-    ],
-    "links": {
-      "email": "email",
-      "linkedin": "LinkedIn",
-      "github": "GitHub"
-    }
+    "lead": "Computer Engineer with full-stack experience, sound software engineering judgment and an AI-assisted workflow applied to real projects. If your team is growing, I'd love to hear about the project.",
+    "mailIntro": "Email me and let's talk"
   }
 }

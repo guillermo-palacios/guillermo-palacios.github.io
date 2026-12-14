@@ -253,17 +253,22 @@ export interface SiteContent {
   };
   contact: {
     title: string;
-    labels: {
-      status: string;
-      modality: string;
-      links: string;
-    };
+    path: string;
+    // Status bar on top of the card: "label value" twice.
+    statusLabel: string;
     status: string;
-    modality: string[];
-    links: {
-      email: string;
-      linkedin: string;
-      github: string;
+    locationLabel: string;
+    location: string;
+    // "before {word} after", with seven rotating words (aria-hidden); sr is the whole question
+    // for screen readers.
+    headline: {
+      before: string;
+      words: string[];
+      after: string;
+      sr: string;
     };
+    lead: string;
+    // Line over the big email link.
+    mailIntro: string;
   };
 }

@@ -3,8 +3,8 @@
 // and a wide one below. Degree: label, degree, specialization, university, period and status,
 // and the thesis grade at the bottom. Languages: native Spanish, then English with its two
 // Cambridge exams and the CEFR bar (role="img"; its letters below are aria-hidden). Continuous
-// learning: status and an indeterminate bar, which stands still (full and faded) without JS,
-// with reduced motion and when paused. Certifications get their own box only when there are any.
+// learning: status and an indeterminate bar (global.css), which stands still (full and faded)
+// without JS and with reduced motion, and stops when paused. Certifications get their own box only when there are any.
 // Each box label is an h3; the degree is the h4 of its box.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
@@ -433,47 +433,9 @@ const titleId = `${SECTION_ID}-title`;
     letter-spacing: -0.02em;
   }
 
-  @keyframes indet {
-    0% {
-      transform: translateX(-100%);
-    }
-
-    100% {
-      transform: translateX(250%);
-    }
-  }
-
+  /* The bar itself (.indet) and its stops live in global.css. */
   .indet {
-    position: relative;
-    height: 6px;
     margin-top: 1.875rem;
-    overflow: hidden;
-    border-radius: 999px;
-    background: color-mix(in srgb, var(--accent) 14%, transparent);
-  }
-
-  .indet i {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: 40%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, transparent, var(--accent), transparent);
-    animation: indet 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
-  }
-
-  /* Standing still (global.css stops it): the design's static bar, full and faded. */
-  :root:not([data-theme]) .indet i {
-    width: 100%;
-    opacity: 0.5;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .indet i {
-      width: 100%;
-      opacity: 0.5;
-    }
   }
 
   .certifications {

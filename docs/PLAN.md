@@ -207,7 +207,9 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Acepta:* las certificaciones no se renderizan con `[]` y sí con un elemento de prueba.
   *Medido:* con `[]` no aparece el bloque; con un elemento de prueba (sin versionar) aparece una caja «Certificaciones» bajo Formación continua, con el enlace. El diseño no tiene esa caja: se hizo con sus mismas piezas (`.box3`, `.bxh`, `.lr`).
   *Nota:* los rótulos de caja («Formación académica», «Idiomas», «Formación continua») son h3 y el grado, el h4 de su caja. La escala MCER se calcula a partir de los exámenes (`level`, `done`). La barra indeterminada queda quieta, llena y atenuada sin JS y con `prefers-reduced-motion`, como en el diseño. `.ilink` pasa a `global.css`. Contraste del h2 sobre la cinta: pasa.
-- [ ] **R9. `feat/redesign-contact`**: contacto. Si se queda «ubicación: cualquiera, sin restricciones», se actualiza la spec §4 en esta rama.
+- [x] **R9. `feat/redesign-contact`**: contacto. Si se queda «ubicación: cualquiera, sin restricciones», se actualiza la spec §4 en esta rama.
+  *Nota:* spec §4 (disponibilidad), §5 (Contacto como sección y Footer aparte) y §6.7 actualizadas. Contacto va dentro de `<main>` y a 136 px de Formación en todos los anchos, como en el diseño. Como allí, el «?» queda tras el ancho de la palabra rotativa más larga; medido: cabe a 390, 1024 y 1280 en ES y EN.
+  *Incidencia (arreglada aquí):* las reglas que paran animaciones están en `@layer components`, y una animación declarada en el `<style>` de un componente (sin capa) les gana. La barra indeterminada de R8 no se paraba sin JS ni con movimiento reducido: `.indet` y `.ldot` pasan a `global.css`. Las animaciones y transiciones de los demás componentes ya tenían su propia regla de movimiento reducido.
 - [ ] **R10. `feat/redesign-footer`**: footer con los tres enlaces de contacto, idioma (enlaces de 44 px) y botón «Pausar animaciones».
   - El botón detiene todo lo que se mueve solo: carruseles, palabras rotativas, punto pulsante y barra indeterminada.
   - Cada carrusel se pausa también al recibir el foco de teclado.

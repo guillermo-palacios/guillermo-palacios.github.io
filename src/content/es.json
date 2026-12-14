@@ -373,22 +373,27 @@
     "certifications": []
   },
   "contact": {
-    "title": "Contacto y disponibilidad",
-    "labels": {
-      "status": "Estado",
-      "modality": "Modalidad",
-      "links": "Enlaces"
+    "title": "Contacto",
+    "path": "contacto",
+    "statusLabel": "estado:",
+    "status": "disponible para nuevos retos",
+    "locationLabel": "ubicación:",
+    "location": "cualquiera, sin restricciones",
+    "headline": {
+      "before": "¿Buscas a alguien para",
+      "words": [
+        "desarrollo full-stack",
+        "desarrollo backend",
+        "ingeniería del software",
+        "desarrollo con IA",
+        "desarrollo de proyectos",
+        "DevOps",
+        "CI/CD"
+      ],
+      "after": "?",
+      "sr": "¿Buscas a alguien para desarrollo full-stack, desarrollo backend, ingeniería del software, desarrollo con IA, desarrollo de proyectos, DevOps o CI/CD?"
     },
-    "status": "disponible para incorporación como Desarrollador / Ingeniero de Software Junior o proyectos.",
-    "modality": [
-      "presencial en Córdoba capital",
-      "híbrido en Córdoba y alrededores",
-      "remoto en toda España"
-    ],
-    "links": {
-      "email": "email",
-      "linkedin": "LinkedIn",
-      "github": "GitHub"
-    }
+    "lead": "Ingeniero Informático con experiencia full-stack, criterio de ingeniería del software y un flujo de trabajo con IA aplicado a proyectos reales. Si tu equipo está creciendo, me encantará conocer el proyecto.",
+    "mailIntro": "Escríbeme y lo hablamos"
   }
 }

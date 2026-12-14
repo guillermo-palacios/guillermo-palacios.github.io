@@ -431,6 +431,59 @@
     width: max-content;
   }
 
+  /*
+   * Pulsing dot (Contact's status) and indeterminate bar (continuous learning). Here and not in
+   * their components: the rules below that stop them are in this layer, and an animation set in
+   * a component's (unlayered) style would win over them.
+   */
+  @keyframes pulse {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 55%, transparent);
+    }
+
+    100% {
+      box-shadow: 0 0 0 12px transparent;
+    }
+  }
+
+  .ldot {
+    flex: none;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: pulse 1.8s ease-out infinite;
+  }
+
+  @keyframes indet {
+    0% {
+      transform: translateX(-100%);
+    }
+
+    100% {
+      transform: translateX(250%);
+    }
+  }
+
+  .indet {
+    position: relative;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+  }
+
+  .indet i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 40%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: indet 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+  }
+
   :root[data-motion='paused'] :is(.rot, .rot > span, .ldot, .indet i) {
     animation-play-state: paused;
   }
@@ -460,6 +513,12 @@
     & :is(.rot, .rot > span, .ldot, .indet i) {
       animation: none;
     }
+
+    /* The design's still bar: full and faded. */
+    & .indet i {
+      width: 100%;
+      opacity: 0.5;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -485,6 +544,11 @@
 
     :is(.rot, .rot > span, .ldot, .indet i) {
       animation: none;
+    }
+
+    .indet i {
+      width: 100%;
+      opacity: 0.5;
     }
   }
 

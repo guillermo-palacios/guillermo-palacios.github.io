@@ -41,7 +41,7 @@ Sitio web personal que funcione como **prueba de solvencia en ingeniería de sof
 - **Email:** palaciosgarciaguillermo7@gmail.com
 - **GitHub:** https://github.com/guillermo-palacios
 - **LinkedIn:** https://www.linkedin.com/in/guillermo-palacios-garcia
-- **Disponibilidad:** presencial en Córdoba capital, híbrido en Córdoba y alrededores, remoto en toda España. Busca incorporación como Desarrollador / Ingeniero de Software Junior o proyectos.
+- **Disponibilidad:** disponible para nuevos retos; ubicación: cualquiera, sin restricciones (aprobado en el rediseño, diciembre de 2026).
 - **Activos ya disponibles:** foto PNG recortada (traje, fondo transparente), CV en PDF en español e inglés, 4–5 capturas de MoodNest y su documentación de diseño y desarrollo.
 
 ## 5. Estructura de la página (orden)
@@ -55,7 +55,8 @@ Sitio web personal que funcione como **prueba de solvencia en ingeniería de sof
 5. **Stack tecnológico**
 6. **Cómo trabajo con IA**
 7. **Formación e idiomas** (incluye bloque de certificaciones preparado y vacío)
-8. **Contacto y disponibilidad** (footer)
+8. **Contacto** (sección dentro de <main>)
+9. **Footer** (contacto, navegación, preferencias, créditos y enlace a la declaración de accesibilidad; R10)
 
 No hay sección "Sobre mí" independiente: hero y formación la cubren.
 
@@ -134,11 +135,13 @@ Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).
 - **Formación continua** («En curso»): Aprendizaje autodidacta orientado a IA y Machine Learning.
 - **Certificaciones:** bloque preparado en el componente y en el JSON, **vacío por ahora** (`certifications: []`). No se renderiza si el array está vacío; con elementos, aparece como una caja más bajo Formación continua.
 
-### 6.7 Contacto y disponibilidad
-- Estado: disponible para incorporación como Desarrollador / Ingeniero de Software Junior o proyectos.
-- Modalidad: presencial en Córdoba capital · híbrido en Córdoba y alrededores · remoto en toda España.
-- Enlaces: email, LinkedIn, GitHub.
-
+### 6.7 Contacto
+Una tarjeta glass dentro de `<main>`:
+- **Barra de estado:** «estado: disponible para nuevos retos» (con un punto que late) · «ubicación: cualquiera, sin restricciones».
+- **Titular:** «¿Buscas a alguien para **desarrollo full-stack / desarrollo backend / ingeniería del software / desarrollo con IA / desarrollo de proyectos / DevOps / CI/CD**?», con la palabra rotativa (`aria-hidden`; el lector lee la pregunta completa).
+- **Entradilla:** Ingeniero Informático con experiencia full-stack, criterio de ingeniería del software y un flujo de trabajo con IA aplicado a proyectos reales. Si tu equipo está creciendo, me encantará conocer el proyecto.
+- **Email:** «Escríbeme y lo hablamos» y el email grande, con asunto «Oportunidad para Guillermo».
+- **Botones:** Descargar CV (PDF) · LinkedIn · GitHub.
 ---
 
 ## 7. Especificación de diseño
