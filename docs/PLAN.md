@@ -6,7 +6,7 @@ El repo solo tiene `docs/PORTFOLIO_SPEC.md`, `CLAUDE.md`, `.gitignore` y `.gitat
 Jerarquía de documentos: la spec manda en contenido y diseño; este plan, en arquitectura y orden de trabajo. Ante un conflicto, se pregunta.
 
 Decisiones acordadas que no estaban en la spec:
-- **CV en inglés:** lo aporta Guillermo. Hasta entonces `/en/` enlaza al PDF en español, con `TODO` visible.
+- **CV en inglés:** lo aporta Guillermo. Ya está en `public/cv/` y `/en/` lo enlaza.
 - **Esferas 3D:** el hero sale sin ellas y queda un slot preparado.
 - **Hook pre-commit:** Git nativo, sin dependencias.
 - **Extras aceptados:** `@astrojs/sitemap`, favicon + imagen OG (diseño `TODO`), `eslint-plugin-jsx-a11y`.
@@ -15,26 +15,30 @@ Decisiones acordadas que no estaban en la spec:
 - **Rediseño (diciembre de 2026):** el diseño final (`ContenidoMedia/diseno-portfolio/`, sin versionar) sustituye a la estética anterior y manda en diseño, textos y comportamiento. Se implementa en las ramas R1–R12 (§8), que sustituyen a las tareas 11 y 12. El inglés de los textos nuevos lo redacta Claude y lo aprueba Guillermo en cada rama; las frases que cambian afirmaciones sobre él se revisan aparte, una a una.
 
 ## 1. Estructura de carpetas
+Estructura al cerrar el rediseño (R12):
 ```
 .github/workflows/deploy.yml
 .githooks/pre-commit
-scripts/optimize-images.mjs        # one-off: ContenidoMedia → src/assets (sharp, devDependency con la versión de Astro)
+scripts/
+  optimize-images.mjs   # a mano: ContenidoMedia → src/assets (sharp, devDependency con la versión de Astro)
+  make-favicons.mjs     # a mano: favicon.svg → favicon.ico y apple-touch-icon.png
 public/
-  cv/guillermo-palacios-garcia-cv-es.pdf   (+ -en.pdf)
-  favicon.svg, og-es.png, og-en.png        (TODO diseño)
-  robots.txt
+  cv/guillermo-palacios-garcia-cv-es.pdf, -en.pdf
+  favicon.svg, favicon.ico, apple-touch-icon.png, THIRD-PARTY-NOTICES.txt
+  (pendientes: og-es.png y og-en.png en la tarea 15; robots.txt en la tarea 17)
 src/
-  config.ts                         # SITE_INDEXABLE = false, URLs base
+  config.ts             # SITE_URL, SITE_INDEXABLE = false, CV_PATHS
   assets/portrait/  assets/moodnest/
   components/
-    layout/   Header, Nav, MobileMenu, LanguageSwitcher, ThemeToggle, SkipLink, SeoHead
-    sections/ Hero, Experience, Projects, Stack, AiWorkflow, Education, Contact
-    ui/       SectionCard, TechPill, GlassCard, Button, Icon, Todo
+    layout/   Header, Nav, MobileMenu, LanguageSwitcher, ThemeToggle, CvLink, SkipLink, SeoHead,
+              PageBackground, Footer, MotionToggle
+    sections/ Hero, Experience, Projects, Stack, Ai, Education, Contact, A11yStatement
+    ui/       Chip, Icon, MailLink, Marquee, Monogram, RepoLink, RotatingText, SectionHead, Todo
   content/    es.json, en.json, types.ts
-  i18n/       config.ts, utils.ts
+  i18n/       config.ts (LOCALES, PAGE_SLUGS), utils.ts
   layouts/    BaseLayout.astro
-  pages/      [lang]/index.astro, index.astro (redirección)
-  scripts/    theme-toggle.ts, tabs.ts
+  pages/      [lang]/index.astro, [lang]/[a11y].astro (declaración), index.astro (redirección)
+  scripts/    theme-toggle.ts, marquee.ts, accordion.ts, coverflow.ts, motion-toggle.ts
   styles/     global.css, fonts.css
 ```
 - **`[lang]/index.astro` con `getStaticPaths`.** Descartado: páginas `es/` y `en/` duplicadas, porque terminan divergiendo.
@@ -67,35 +71,45 @@ src/
 - **Anti-parpadeo:** `<script is:inline>` al principio del `<head>` (menos de 300 B). Lee `localStorage` dentro de `try/catch` y pone `data-theme` antes del primer pintado. Descartado: un script de módulo, que se ejecuta después de pintar y produce parpadeo.
 
 ## 4. Componentes
+JS medido al cerrar el rediseño (R12), sin comprimir:
+
 | Componente | Responsabilidad | JS |
 |---|---|---|
-| BaseLayout | `lang`, SeoHead, preload de fuentes, anti-parpadeo, landmarks, `<main id="main">` | inline |
-| SeoHead | title, description, canonical, hreflang, OG, favicon, robots | — |
+| BaseLayout | `lang`, `page` y `meta`; SeoHead, preload de fuentes, anti-parpadeo (tema y pausa guardados), cinta, landmarks y `<main id="main">` | 283 B |
+| SeoHead | title, description, canonical y hreflang de cada página, OG, favicon, robots | — |
 | SkipLink | Saltar al contenido | — |
-| Header | Cabecera fija glass con logo, Nav, idioma, tema, CV y MobileMenu; desde `lg`, logo a la izquierda, Nav centrada y controles a la derecha | — |
-| Nav | Anclas (lista compartida con MobileMenu) | — |
-| MobileMenu | Popover API (`popovertarget`): botón con etiqueta fija (`ui.menu.label`) y el estado de `aria-expanded` nativo, sin cambiar el nombre; Esc y cierre al pulsar fuera nativos; un script mínimo lo cierra al pulsar un ancla y cuando el foco sale a la página | ~0,3 KB |
-| LanguageSwitcher | Enlace al otro idioma: texto visible «EN»/«ES» (`ui.languageShort`) y nombre accesible «EN, English»/«ES, Español» | — |
-| ThemeToggle | `<button>` sol/luna con dos etiquetas (`ui.theme.toLight` / `ui.theme.toDark`) que cambian con el estado, sin `aria-pressed`; guarda la elección | ~0,5 KB |
-| Hero | h1, subtítulo, retrato `<Picture fetchpriority=high>`, CTAs, slot de decoración | — |
-| Experience | Cordoware en SectionCard: datos y tecnologías (TechPill) a la izquierda, hitos en pestañas APG a la derecha | ~0,65 KB |
-| Projects | Caso de estudio de MoodNest (capturas lazy) y portfolio con `TODO` | — |
-| Stack | Áreas con chips principales y secundarios | — |
-| AiWorkflow | Lista breve | — |
-| Education | Grado, idiomas, formación, certificaciones (si `length > 0`) | — |
-| Contact (footer) | Disponibilidad, modalidades, enlaces | — |
-| ui/* | Piezas sin texto propio; todo llega por props | — |
+| PageBackground | Cinta SVG decorativa detrás de todo el contenido | — |
+| Header | Barra glass sticky: monograma y nombre, Nav, idioma, tema, CV y MobileMenu | — |
+| Nav | Anclas de sección, en la barra y en el panel; fuera de la portada llevan su ruta (`/es/#id`) | — |
+| MobileMenu | Popover API (`popovertarget`): botón con etiqueta fija y `aria-expanded` nativo; Esc y cierre al pulsar fuera nativos; un script lo cierra al pulsar un ancla y cuando el foco sale a la página | 321 B |
+| LanguageSwitcher | Un enlace por idioma a la misma página en el otro idioma («ES \| EN»); variantes barra y píldora (footer) | — |
+| ThemeToggle | `<button>` sol/luna con dos etiquetas que cambian con el estado, sin `aria-pressed`; guarda la elección | 215 B |
+| CvLink | Botón «Descargar CV», en la barra y en el panel | — |
+| Footer | Identidad y créditos, navegación, contacto, preferencias (idioma y pausa), copyright y enlace a la declaración | — |
+| MotionToggle | «Pausar animaciones»: pone y guarda `data-motion="paused"` | 281 B |
+| Hero | h1, rol rotativo, retrato `<Picture fetchpriority=high>`, email grande, botones y carrusel | — |
+| Experience | Acordeón de hitos (`accordion.ts`) | 488 B |
+| Projects | MoodNest con galería coverflow (`coverflow.ts`) y Este portfolio con su terminal | 1052 B |
+| Stack | Seis tarjetas y muro de palabras, solo CSS | — |
+| Ai | Fichas de fase en abanico y cita firmada | — |
+| Education | Grado, idiomas con escala MCER, formación continua y certificaciones (si `length > 0`) | — |
+| Contact | Tarjeta con barra de estado, pregunta rotativa, email y botones | — |
+| A11yStatement | Declaración de accesibilidad (página aparte) | — |
+| ui/Marquee | Carrusel deslizable (`marquee.ts`); se para con el ratón encima, con el foco, con la pausa, con movimiento reducido y sin JS | 2567 B |
+| ui/RotatingText | Palabras rotativas (`aria-hidden`; el lector lee la frase completa). En EN, un script inline ajusta el ancho a cada palabra | 297 B (solo EN) |
+| ui/* (resto) | Chip, Icon, MailLink, Monogram, RepoLink, SectionHead, Todo: piezas sin texto propio; todo llega por props | — |
 
 - **MobileMenu con Popover API.** Descartado: un script propio con `aria-expanded`, que reimplementa Esc y el foco. Descartado: `<details>`, que no se cierra con Esc ni al pulsar fuera.
 - **Sin React.** Descartado `@astrojs/react` para el toggle: unos 45 KB de runtime sin necesidad.
 - **Icon:** mapa TypeScript de paths SVG (copiados de Tabler Icons v3.49.0, MIT, sin instalar el paquete).
-- **JS total:** menos de 2 KB.
+- **JS total** (R12, todo inline): 5207 B en `/es/`, 5504 B en `/en/` y 1100 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
 
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.
 - **Imágenes** (`scripts/optimize-images.mjs`, se ejecuta a mano con sharp):
-  - `RetratoProfesional.png` (771 KB) → `src/assets/portrait/portrait.webp`, **WebP con alfa, calidad 85–90 y unos 1200 px de ancho**. Es el máster ligero que se versiona.
-  - Capturas → `src/assets/moodnest/moodnest-1..5.jpg` (recompresión ligera).
+  - Retrato: desde R3, el del diseño (`diseno-portfolio/assets/retrato.webp`, 640 px, WebP con alfa y sin metadatos), copiado tal cual a `src/assets/portrait/portrait.webp`. Antes era `RetratoProfesional.png` recomprimido.
+  - Capturas: desde R5, las del diseño (`moodnest-1-inicio.webp`…`moodnest-5-analisis.webp`, 755×557, WebP con alfa), copiadas tal cual a `src/assets/moodnest/`.
+  - Favicons: `scripts/make-favicons.mjs` genera `favicon.ico` y `apple-touch-icon.png` desde `public/favicon.svg` (R2), a mano.
   - CV → `public/cv/` con nombre ASCII.
   - En build, `<Picture formats={['avif','webp']} widths sizes>` genera el `srcset`, el `width`/`height` y conserva la transparencia.
   - Descartado: versionar a mano los AVIF/WebP finales, porque se pierde el `srcset` automático. Descartado: versionar el PNG de 4 MB. Descartado: un máster PNG, más pesado que WebP con alfa y sin ventaja, ya que Astro reprocesa igualmente.
@@ -224,7 +238,12 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Nota:* áreas táctiles. El email grande (hero y contacto) y «Ver detalles» ganan área de 44 px con un pseudoelemento, sin cambiar el aspecto. «IA» / «AI» de la barra pasa de 39 a 44 px de ancho; la barra cabe de 1024 a 1440 px en ES y EN. Ningún área ampliada tapa otro control.
   *Medido:* sin scroll horizontal a 320, 390 y 1280. Contraste con fondos reales, en los dos temas, a 390, 768, 1024 y 1280: el texto de la declaración pasa. Falla solo el idioma actual de la cabecera: en claro, 3,90–4,21; en oscuro, 4,44 a 1024 en `/es/accesibilidad/` (con la página más corta, la cinta cae distinta bajo la barra). JS: `/es/` 5207 B, `/en/` 5504 B y la declaración 1100 B.
   *Decisión (Guillermo):* los puntos de la galería de MoodNest se quedan en 24 × 44, como desde R5, porque ensancharlos cambia el aspecto. La declaración y la spec §8 recogen la salvedad: las flechas de 48 px son la alternativa.
-- [ ] **R12. `docs/redesign-wrapup`**: JS total medido (spec §9 y CLAUDE.md) y estructura (§1, §4 y §5 de este plan).
+- [x] **R12. `docs/redesign-wrapup`**: JS total medido (spec §9 y CLAUDE.md) y estructura (§1, §4 y §5 de este plan).
+  *Medido:* JS inline de cada página, sin comprimir y con gzip script a script: `/es/` 5207 / 2812 B, `/en/` 5504 / 3032 B y la declaración 1100 / 740 B. El reparto está en §4 y en la spec §9.
+  *Nota:* supera el objetivo inicial de 2 KB; queda documentado el valor medido, sin fijar un límite nuevo.
+  *Incidencia:* `robots.txt` no existe, aunque §1 lo daba por hecho; pasa a la tarea 17.
+
+**Rediseño cerrado (R1–R12, 14 de diciembre de 2026).** Siguen las tareas 13–17.
 - [ ] **13. `feat/light-theme`**: pulir el tema claro y activar `prefers-color-scheme`; quitar la nota de §9.
   *Acepta:* contraste ≥ 4,5:1 en los peores puntos de la cinta bajo el texto; axe limpio en claro.
   *Nota:* los tokens claros ya vienen del diseño final (R1).
@@ -248,7 +267,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
 - [ ] **16. `docs/metrics`**: Lighthouse real del sitio desplegado → JSON del proyecto 2.
   *Acepta:* cifras de una medición real, con el informe guardado.
 - [ ] **17. `chore/pre-launch`**:
-  - `SITE_INDEXABLE = true` (se quita `noindex`; `robots.txt` y el sitemap quedan activos).
+  - `SITE_INDEXABLE = true`: se quita `noindex`, se crea `robots.txt` (aún no existe) y el sitemap queda activo.
   - `dist/` sin ningún `TODO` (búsqueda en el build).
   - CV en inglés en `public/cv/` y enlazado en `/en/`.
   - URLs reales de MoodNest y del portfolio.

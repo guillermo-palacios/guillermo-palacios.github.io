@@ -39,7 +39,12 @@ Astro + TypeScript (`strictest`) + Tailwind CSS. Salida 100 % estática. Rutas `
 
 ## Convenciones
 
-- Componentes Astro pequeños y sin JS por defecto. El JS total (por debajo de 2 KB) se limita al toggle de tema, el selector de idioma, el menú móvil y las pestañas de los hitos de Experiencia.
+- Componentes Astro pequeños y sin JS por defecto. El JS va inline y se limita a lo siguiente:
+  - anti-parpadeo, tema y menú móvil;
+  - carruseles, acordeón de hitos y galería de MoodNest;
+  - botón de pausa;
+  - ajuste de la palabra rotativa, solo en EN.
+- JS medido en R12, sin comprimir: 5207 B en `/es/` y 5504 B en `/en/`, por encima del objetivo inicial de 2 KB (detalle en la spec §9). Cualquier script nuevo se mide y se anota allí.
 - Colores siempre mediante tokens CSS (`:root` y `:root[data-theme="light"]`), nunca valores sueltos.
 - Iconos como SVG inline. Imágenes en AVIF/WebP con `width`/`height`.
 - HTML semántico, un solo `<h1>`, foco visible, áreas táctiles de 44×44 px como mínimo.

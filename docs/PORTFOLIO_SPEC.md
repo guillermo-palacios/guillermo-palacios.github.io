@@ -240,7 +240,17 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 Objetivos de trabajo, no cifras garantizadas:
 - Lighthouse ≥ 95 en Performance, Accessibility, Best Practices y SEO, en móvil y escritorio.
 - LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
-- JS total por debajo de 2 KB: solo toggle de tema, selector de idioma, menú móvil y pestañas de los hitos de Experiencia.
+- **JS** (medido al cerrar el rediseño, R12, diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
+
+  | Página | Sin comprimir | Con gzip, script a script |
+  |---|---|---|
+  | `/es/` | 5207 B | 2812 B |
+  | `/en/` | 5504 B | 3032 B |
+  | Declaración de accesibilidad | 1100 B | 740 B |
+
+  Reparto: carruseles 2567 B, galería de MoodNest 1052 B, acordeón de hitos 488 B, menú móvil 321 B, anti-parpadeo 283 B, botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (297 B).
+  - Supera el objetivo inicial de 2 KB: el exceso viene de los carruseles, la galería y el botón de pausa del rediseño.
+  - Cualquier script nuevo se mide y se anota aquí.
 - Imágenes AVIF/WebP con `width`/`height` y `srcset`; hero con `fetchpriority="high"`; capturas con `loading="lazy"`.
 - Iconos en SVG inline. Script inline mínimo en `<head>` para aplicar el tema sin parpadeo.
 - Tema: sigue `prefers-color-scheme` por defecto, toggle manual guardado en `localStorage`.
