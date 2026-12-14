@@ -1,0 +1,25 @@
+---
+// Accessibility statement, one page per locale at the slug from PAGE_SLUGS.a11y:
+// /es/accesibilidad/ and /en/accessibility/. Header and footer come from BaseLayout, told which
+// page this is so their links lead back to the portfolio and to the other locale's statement.
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import A11yStatement from '../../components/sections/A11yStatement.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { LOCALES, PAGE_SLUGS } from '../../i18n/config';
+import { getContent } from '../../i18n/utils';
+
+export const getStaticPaths = (() =>
+  LOCALES.map((lang) => ({
+    params: { lang, a11y: PAGE_SLUGS.a11y[lang] },
+    props: { lang },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { lang } = Astro.props;
+const { a11y } = getContent(lang);
+---
+
+<BaseLayout lang={lang} page="a11y" meta={a11y.meta}>
+  <A11yStatement lang={lang} />
+</BaseLayout>

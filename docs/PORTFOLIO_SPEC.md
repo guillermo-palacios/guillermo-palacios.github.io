@@ -60,6 +60,8 @@ Sitio web personal que funcione como **prueba de solvencia en ingeniería de sof
 
 No hay sección "Sobre mí" independiente: hero y formación la cubren.
 
+Fuera de la página única solo está la declaración de accesibilidad (§6.8), con la misma cabecera y el mismo footer: desde ella, las anclas llevan a la portada y el selector de idioma, a la declaración en el otro idioma.
+
 ## 6. Contenido (versión final en español)
 
 ### 6.1 Hero
@@ -142,6 +144,11 @@ Una tarjeta glass dentro de `<main>`:
 - **Entradilla:** Ingeniero Informático con experiencia full-stack, criterio de ingeniería del software y un flujo de trabajo con IA aplicado a proyectos reales. Si tu equipo está creciendo, me encantará conocer el proyecto.
 - **Email:** «Escríbeme y lo hablamos» y el email grande, con asunto «Oportunidad para Guillermo».
 - **Botones:** Descargar CV (PDF) · LinkedIn · GitHub.
+
+### 6.8 Declaración de accesibilidad (página aparte)
+`/es/accesibilidad/` y `/en/accessibility/`, enlazada desde el footer (R11). Redactada como objetivo (WCAG 2.2 AA), sin afirmar conformidad hasta la auditoría de la tarea 14 de `docs/PLAN.md`.
+- **Partes:** objetivo, estado, medidas adoptadas, limitaciones conocidas, cómo avisar de un problema (el email, sin asunto) y la fecha de la declaración.
+- Los textos están en `a11y` de los JSON. Cada medida debe estar implementada y cada limitación, vigente. Cuando cambie alguna, se actualizan la página y la fecha.
 ---
 
 ## 7. Especificación de diseño

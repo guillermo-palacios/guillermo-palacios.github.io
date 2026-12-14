@@ -219,6 +219,11 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Corrección (`fix/ribbon-contrast`, aprobada por Guillermo sin capturas; lo revisa en el navegador):* desplazar la cinta no sirve (con −120, −60, +60 y +120 px los fallos pasan a otros textos). Paso 2 de la regla: velo radial local de `--bg` al 70 % (`.veil` en `global.css`, sin `backdrop-filter`) detrás de todos los rótulos `~/ruta`, la entradilla de IA, la descripción de Experiencia y la etiqueta de Este portfolio. Medido después en oscuro, ES y EN, a 390, 768, 1024 y 1280: todo pasa (mín. 5,17, la entradilla de IA a 768). Sin scroll horizontal a 390 y 1280. Los fallos del tema claro pasan a la tarea 13.
   *Incidencia:* el enlace «Accesibilidad» da 404 hasta R11.
 - [ ] **R11. `feat/redesign-a11y-statement`**: declaración de accesibilidad redactada como objetivo, con limitaciones conocidas, fecha y el email para avisar de problemas. No afirma conformidad.
+  *Nota:* rutas en `PAGE_SLUGS` (`i18n/config.ts`) y `getPagePath`. `BaseLayout` recibe `page`. Fuera de la portada, las anclas de la cabecera y del footer llevan `/es/#id`, y los enlaces de idioma, la `canonical` y los `hreflang` apuntan a la declaración. «Accesibilidad» lleva `aria-current="page"` en la propia declaración. El email para avisar va sin asunto, porque `profile.mailSubject` es para ofertas.
+  *Nota:* limitaciones, como pidió Guillermo: auditoría completa pendiente (tarea 14) y contraste del tema claro, que sustituye a la 1 y la 3 del borrador. Se quita la frase de que la web en inglés enlaza al CV en español, porque el CV en inglés existe. Comprobadas las demás medidas: un solo h1 sin saltos de nivel, regiones, `lang`, `alt`, ningún `outline: none` y el enlace para saltar.
+  *Nota:* áreas táctiles. El email grande (hero y contacto) y «Ver detalles» ganan área de 44 px con un pseudoelemento, sin cambiar el aspecto. «IA» / «AI» de la barra pasa de 39 a 44 px de ancho; la barra cabe de 1024 a 1440 px en ES y EN. Ningún área ampliada tapa otro control.
+  *Medido:* sin scroll horizontal a 320, 390 y 1280. Contraste con fondos reales, en los dos temas, a 390, 768, 1024 y 1280: el texto de la declaración pasa. Falla solo el idioma actual de la cabecera: en claro, 3,90–4,21; en oscuro, 4,44 a 1024 en `/es/accesibilidad/` (con la página más corta, la cinta cae distinta bajo la barra). JS: `/es/` 5207 B, `/en/` 5504 B y la declaración 1100 B.
+  *Pendiente de decidir (sin merge):* los puntos de la galería de MoodNest miden 24 × 44 desde R5, por debajo de los 44 × 44 de la spec §8 y de lo que dice la declaración. Ensancharlos cambia el aspecto (pasan de 24 a 44 px de separación); si no se ensanchan, esa medida necesita una salvedad (las flechas, de 48 px, hacen lo mismo).
 - [ ] **R12. `docs/redesign-wrapup`**: JS total medido (spec §9 y CLAUDE.md) y estructura (§1, §4 y §5 de este plan).
 - [ ] **13. `feat/light-theme`**: pulir el tema claro y activar `prefers-color-scheme`; quitar la nota de §9.
   *Acepta:* contraste ≥ 4,5:1 en los peores puntos de la cinta bajo el texto; axe limpio en claro.
@@ -226,7 +231,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Pendiente (medido en claro con fondos reales tras los velos de `fix/ribbon-contrast`, ES y EN, a 390, 768, 1024 y 1280):*
   - Etiqueta «Proyecto personal» / «Personal project» de Este portfolio, a 390: 4,50 redondeado, por debajo de 4,5 por milésimas.
   - Estado «Finalizado» / «Completed» de Formación: 4,20–4,43 en todos los anchos; «Certificado» / «Certified»: 4,14–4,38 a 390 y 768. El fondo es uniforme: falla el color del estado, no la cinta.
-  - Enlace del idioma actual en la cabecera («ES» en `/es/`, «EN» en `/en/`): 3,92–4,15 a 1024 y 1280; «EN», 4,45 a 768.
+  - Enlace del idioma actual en la cabecera («ES» en `/es/`, «EN» en `/en/`): 3,92–4,15 a 1024 y 1280; «EN», 4,45 a 768. En la declaración (R11), 3,90–4,21 de 390 a 1280.
   - Enlace «Este portfolio está diseñado…» / «This portfolio was designed…» de una ficha de IA, a 1024: 4,26 (p5 4,92); puede deberse al solape de las fichas.
   - No cuentan: los números 02 y 03 del acordeón (contorno decorativo, `aria-hidden`), el texto de los hitos cerrados, las fichas de IA solapadas y el chip bajo la máscara del borde del carrusel.
 - [ ] **14. `chore/a11y-audit`**, en los dos temas.
@@ -237,6 +242,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Nota (rediseño):* medir el rendimiento en móvil con hasta 8 elementos con `backdrop-filter` a la vez (Stack). Si cae, las tarjetas de Stack llevan fondo sólido en móvil.
   *Nota (rediseño):* repasar en toda la página, en los dos temas, el contraste del texto que va directamente sobre la cinta. Cada rama ya lo mide y lo corrige con la regla de la spec §7.3, porque en R1 el peor punto de toda la cinta no llega a 4,5:1 (ver R1).
   *Nota (rediseño):* la declaración de accesibilidad (R11) solo añade la conformidad con WCAG 2.2 AA después de esta auditoría.
+  *Nota (R11):* la cabecera es de cristal y sticky, así que el contraste del idioma actual depende de la cinta que pasa por debajo. En oscuro da 4,44 a 1024 px en `/es/accesibilidad/` con la página arriba. Medirlo con scroll en todas las páginas; corregirlo cambia el aspecto de la cabecera. A 1024 px, la ficha siguiente de IA tapa un 10 % del enlace «Este portfolio está diseñado…».
 - [ ] **15. `feat/seo-assets`**: OG (según tu diseño) + revisión de la traducción EN. El favicon llega con el rediseño (R2).
   *Acepta:* OG válido en el depurador de LinkedIn; EN revisado por ti.
 - [ ] **16. `docs/metrics`**: Lighthouse real del sitio desplegado → JSON del proyecto 2.

@@ -6,7 +6,7 @@
 // full-width bar flush with the top: the nav moves to the MobileMenu panel, whose button comes
 // last. Below 768 px only the monogram stays (the link keeps its full accessible name) and the CV
 // button moves to the panel too. On short viewports the bar scrolls away with the page.
-import type { Locale } from '../../i18n/config';
+import type { Locale, PageId } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Monogram from '../ui/Monogram.astro';
 import CvLink from './CvLink.astro';
@@ -17,9 +17,10 @@ import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   lang: Locale;
+  page: PageId;
 }
 
-const { lang } = Astro.props;
+const { lang, page } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
@@ -30,15 +31,15 @@ const { ui } = getContent(lang);
       <span class="brand-name">{ui.brand}</span>
     </a>
     <div class="nav">
-      <Nav lang={lang} />
+      <Nav lang={lang} page={page} />
     </div>
     <div class="controls">
-      <LanguageSwitcher lang={lang} />
+      <LanguageSwitcher lang={lang} page={page} />
       <ThemeToggle lang={lang} />
       <div class="cv">
         <CvLink lang={lang} variant="bar" />
       </div>
-      <MobileMenu lang={lang} />
+      <MobileMenu lang={lang} page={page} />
     </div>
   </header>
 </div>

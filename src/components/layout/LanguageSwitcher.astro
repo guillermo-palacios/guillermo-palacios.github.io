@@ -7,15 +7,17 @@
 // stretches the hit area over the border to the full 44 px (spec §8) without changing the look.
 // variant="pill" is the footer's: a round group with the current one filled in accent and links
 // 44 px tall (the design's are 40, raised for spec §8).
-import { LOCALES, type Locale } from '../../i18n/config';
-import { getContent, getLocalePath } from '../../i18n/utils';
+// Each link leads to the same page in its locale (the statement's slug changes with the locale).
+import { LOCALES, type Locale, type PageId } from '../../i18n/config';
+import { getContent, getPagePath } from '../../i18n/utils';
 
 interface Props {
   lang: Locale;
+  page: PageId;
   variant?: 'bar' | 'pill';
 }
 
-const { lang, variant = 'bar' } = Astro.props;
+const { lang, page, variant = 'bar' } = Astro.props;
 const { ui } = getContent(lang);
 const { label, items } = ui.languages;
 ---
@@ -23,7 +25,7 @@ const { label, items } = ui.languages;
 <div role="group" aria-label={label} class:list={['lang', variant]}>
   {LOCALES.map((locale) => (
     <a
-      href={getLocalePath(locale)}
+      href={getPagePath(locale, page)}
       hreflang={locale}
       lang={locale}
       aria-label={`${items[locale].short}, ${items[locale].name}`}

@@ -632,6 +632,7 @@
 
   /* Big email link (ui/MailLink): Sora in the accent colour, underlined, with an arrow. */
   .mailr {
+    position: relative;
     display: inline-flex;
     align-items: center;
     gap: 1rem;
@@ -642,6 +643,16 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 8px;
     word-break: break-all;
+  }
+
+  /* At its smaller sizes the link is 16 to 26 px tall: a pseudo-element gives it a 44 px hit
+     area (spec §8) without changing its look. */
+  .mailr::after {
+    content: '';
+    position: absolute;
+    inset: 50% 0 auto;
+    height: max(100%, 2.75rem);
+    transform: translateY(-50%);
   }
 
   .mailr svg {

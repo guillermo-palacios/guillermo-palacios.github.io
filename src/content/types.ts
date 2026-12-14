@@ -291,4 +291,40 @@ export interface SiteContent {
     copyright: string;
     a11yLink: string;
   };
+  // Accessibility statement (its own page, pages/[lang]/[a11y].astro): written as a goal, with no
+  // conformance claim until the audit of task 14.
+  a11y: {
+    meta: {
+      title: string;
+      description: string;
+    };
+    title: string;
+    backLink: string;
+    intro: string;
+    status: {
+      heading: string;
+      text: string;
+    };
+    measures: {
+      heading: string;
+      items: string[];
+    };
+    // Numbered list.
+    limitations: {
+      heading: string;
+      items: string[];
+    };
+    // "before {email} after": the email (profile.email) is a mailto link.
+    report: {
+      heading: string;
+      before: string;
+      after: string;
+    };
+    // iso fills the datetime of <time>.
+    date: {
+      label: string;
+      text: string;
+      iso: string;
+    };
+  };
 }

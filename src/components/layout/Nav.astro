@@ -3,15 +3,17 @@
 // - bar: the header's horizontal links, labelled ui.nav.label.
 // - panel: the MobileMenu grid (3 columns from 768 to 1023 px, 1 below), labelled
 //   ui.menu.panelLabel; the slot adds the panel's CV button after the list.
-import type { Locale } from '../../i18n/config';
-import { getContent } from '../../i18n/utils';
+// Outside the portfolio page the anchors carry its path (getSectionHref).
+import type { Locale, PageId } from '../../i18n/config';
+import { getContent, getSectionHref } from '../../i18n/utils';
 
 interface Props {
   lang: Locale;
+  page: PageId;
   variant?: 'bar' | 'panel';
 }
 
-const { lang, variant = 'bar' } = Astro.props;
+const { lang, page, variant = 'bar' } = Astro.props;
 const { ui } = getContent(lang);
 const panel = variant === 'panel';
 ---
@@ -20,7 +22,10 @@ const panel = variant === 'panel';
   <ul class:list={[panel ? 'panel-list' : 'bar-list']}>
     {ui.nav.items.map(({ id, label }) => (
       <li>
-        <a href={`#${id}`} class:list={[panel ? 'panel-link' : 'bar-link']}>
+        <a
+          href={getSectionHref(lang, page, id)}
+          class:list={[panel ? 'panel-link' : 'bar-link']}
+        >
           {label}
         </a>
       </li>
@@ -35,9 +40,12 @@ const panel = variant === 'panel';
     gap: 2px;
   }
 
+  /* min-width: the shortest label («IA», «AI») is 39 px wide; spec §8 asks for 44. */
   .bar-link {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
     min-height: 2.75rem;
     padding: 0 0.75rem;
     border-radius: 0.625rem;

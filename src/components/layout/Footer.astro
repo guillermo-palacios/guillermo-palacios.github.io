@@ -5,26 +5,28 @@
 // email and the credits with a link to This portfolio), the section navigation with "back to
 // top", and contact links plus preferences (language and, not in the design, the pause button,
 // spec §8). Under them, the copyright and the link to the accessibility statement.
-// Links are 44 px tall (the design's are 40, raised for spec §8); the two standalone text links
-// keep their look and get a 44 px hit area from a pseudo-element.
-import type { Locale } from '../../i18n/config';
-import { getContent, getMailHref } from '../../i18n/utils';
+// Links are 44 px tall (the design's are 40, raised for spec §8); the text links (email, credits
+// and accessibility) keep their look and get a 44 px hit area from a pseudo-element.
+import type { Locale, PageId } from '../../i18n/config';
+import {
+  getContent,
+  getMailHref,
+  getPagePath,
+  getSectionHref,
+} from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
 import MotionToggle from './MotionToggle.astro';
 
 interface Props {
   lang: Locale;
+  page: PageId;
 }
 
-// Targets on the page: This portfolio (sections/Projects) and the accessibility statement (R11).
-const CREDITS_TARGET = '#portfolio';
-const A11Y_PATHS: Record<Locale, string> = {
-  es: '/es/accesibilidad/',
-  en: '/en/accessibility/',
-};
+// The credits link to This portfolio (sections/Projects), from any page.
+const CREDITS_SECTION = 'portfolio';
 
-const { lang } = Astro.props;
+const { lang, page } = Astro.props;
 const { footer, profile, ui } = getContent(lang);
 const mailHref = getMailHref(lang);
 
@@ -58,7 +60,10 @@ const contactLinks = [
           {profile.email}
         </a>
         <p class="credits">
-          {footer.credits} <a href={CREDITS_TARGET}>{footer.creditsLink}</a>
+          {footer.credits}{' '}
+          <a class="hit" href={getSectionHref(lang, page, CREDITS_SECTION)}>
+            {footer.creditsLink}
+          </a>
         </p>
       </div>
       <nav class="fcol" aria-label={footer.navLabel}>
@@ -68,7 +73,7 @@ const contactLinks = [
           <Icon name="arrowUp" size={16} />
         </a>
         {ui.nav.items.map(({ id, label }) => (
-          <a href={`#${id}`}>{label}</a>
+          <a href={getSectionHref(lang, page, id)}>{label}</a>
         ))}
       </nav>
       <div>
@@ -83,14 +88,18 @@ const contactLinks = [
         </div>
         <p class="fh pref">{footer.preferencesHeading}</p>
         <div class="prefs">
-          <LanguageSwitcher lang={lang} variant="pill" />
+          <LanguageSwitcher lang={lang} page={page} variant="pill" />
           <MotionToggle lang={lang} />
         </div>
       </div>
     </div>
     <div class="bar">
       <span>{footer.copyright}</span>
-      <a class="hit" href={A11Y_PATHS[lang]}>
+      <a
+        class="hit"
+        href={getPagePath(lang, 'a11y')}
+        aria-current={page === 'a11y' ? 'page' : undefined}
+      >
         {footer.a11yLink}
       </a>
     </div>

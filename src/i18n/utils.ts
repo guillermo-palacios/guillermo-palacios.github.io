@@ -2,7 +2,13 @@ import en from '../content/en.json';
 import es from '../content/es.json';
 import type { SiteContent } from '../content/types';
 import { SITE_URL } from '../config';
-import { DEFAULT_LOCALE, LOCALES, type Locale } from './config';
+import {
+  DEFAULT_LOCALE,
+  LOCALES,
+  PAGE_SLUGS,
+  type Locale,
+  type PageId,
+} from './config';
 
 // `satisfies` makes `astro check` fail if either file misses a key or has a wrong type.
 const content: Record<Locale, SiteContent> = {
@@ -32,23 +38,33 @@ export function getMailHref(lang: Locale): string {
   return `mailto:${profile.email}?subject=${encodeURIComponent(profile.mailSubject)}`;
 }
 
-export function getLocalePath(lang: Locale): string {
-  return `/${lang}/`;
+// Path of a page in a locale, with the trailing slash astro.config asks for.
+export function getPagePath(lang: Locale, page: PageId = 'home'): string {
+  const slug = PAGE_SLUGS[page][lang];
+  return slug ? `/${lang}/${slug}/` : `/${lang}/`;
+}
+
+// Link to a section of the one-page portfolio: a bare anchor there, the home path plus the
+// anchor from any other page.
+export function getSectionHref(lang: Locale, page: PageId, id: string): string {
+  return page === 'home' ? `#${id}` : `${getPagePath(lang)}#${id}`;
 }
 
 export function getAbsoluteUrl(path: string): string {
   return new URL(path, SITE_URL).href;
 }
 
-export function getAlternates(): { hreflang: string; href: string }[] {
+export function getAlternates(
+  page: PageId = 'home',
+): { hreflang: string; href: string }[] {
   return [
     ...LOCALES.map((lang) => ({
       hreflang: lang,
-      href: getAbsoluteUrl(getLocalePath(lang)),
+      href: getAbsoluteUrl(getPagePath(lang, page)),
     })),
     {
       hreflang: 'x-default',
-      href: getAbsoluteUrl(getLocalePath(DEFAULT_LOCALE)),
+      href: getAbsoluteUrl(getPagePath(DEFAULT_LOCALE, page)),
     },
   ];
 }

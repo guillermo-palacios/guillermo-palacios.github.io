@@ -5,7 +5,7 @@
 // design. The panel is a full-width glass sheet right under the bar, in the top layer, so it
 // covers the page instead of pushing it down. Below 768 px it also holds the CV button, which no
 // longer fits in the bar.
-import type { Locale } from '../../i18n/config';
+import type { Locale, PageId } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
 import CvLink from './CvLink.astro';
@@ -13,9 +13,10 @@ import Nav from './Nav.astro';
 
 interface Props {
   lang: Locale;
+  page: PageId;
 }
 
-const { lang } = Astro.props;
+const { lang, page } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
@@ -28,7 +29,7 @@ const { ui } = getContent(lang);
   <Icon name="menu" size={22} strokeWidth={1.9} />
 </button>
 <div id="mobile-menu" popover class="glass panel">
-  <Nav lang={lang} variant="panel">
+  <Nav lang={lang} page={page} variant="panel">
     <div class="panel-cv">
       <CvLink lang={lang} variant="panel" />
     </div>

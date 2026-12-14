@@ -410,5 +410,52 @@
     "preferencesHeading": "Preferences",
     "copyright": "© 2026 Guillermo Palacios García",
     "a11yLink": "Accessibility"
+  },
+  "a11y": {
+    "meta": {
+      "title": "Accessibility statement · Guillermo Palacios",
+      "description": "Accessibility goal of Guillermo Palacios García's portfolio, known limitations and how to report a problem."
+    },
+    "title": "Accessibility statement",
+    "backLink": "Back to the portfolio",
+    "intro": "I want everyone to be able to use this portfolio, including with a screen reader, with the keyboard only, with zoom or with reduced motion turned on. The goal is to meet level AA of the Web Content Accessibility Guidelines (WCAG) 2.2.",
+    "status": {
+      "heading": "Status",
+      "text": "I haven't carried out a full audit of the site yet, so this statement does not claim that it meets WCAG 2.2 AA. Once the audit is done, I'll update this page with the result."
+    },
+    "measures": {
+      "heading": "What I've done",
+      "items": [
+        "Semantic HTML, with a single main heading, headings in order and header, navigation, main content and footer regions.",
+        "Full keyboard navigation, a link to skip to the main content and a focus indicator that is always visible.",
+        "Touch targets of at least 44 × 44 pixels.",
+        "Alternative text for the portrait and the MoodNest screenshots; decorative images are hidden from screen readers.",
+        "The language of each page is declared, with versions in Spanish and English.",
+        "Light and dark themes.",
+        "If your system asks for reduced motion, animations don't start. The \"Pause animations\" button in the footer also stops everything that moves on its own, and each carousel stops when you hover over it or move keyboard focus into it.",
+        "Without JavaScript, all content can still be read and the carousels stay still."
+      ]
+    },
+    "limitations": {
+      "heading": "Known limitations",
+      "items": [
+        "The full audit of the site has not been done yet, so there may be problems I don't know about yet.",
+        "In the light theme, some text does not reach the minimum contrast of 4.5:1 yet. The light theme is still under review.",
+        "The carousels and the MoodNest screenshot gallery have not yet been tested with screen readers.",
+        "In Safari versions earlier than 17, the mobile menu panel may not hide properly.",
+        "The MoodNest screenshots show the interface in Spanish, also in the English version.",
+        "The PDF CV has not been reviewed as an accessible document."
+      ]
+    },
+    "report": {
+      "heading": "Found a problem?",
+      "before": "If something doesn't work with the way you browse, email me at",
+      "after": "and tell me the page and what went wrong."
+    },
+    "date": {
+      "label": "Date of this statement:",
+      "text": "14 December 2026",
+      "iso": "2026-12-14"
+    }
   }
 }

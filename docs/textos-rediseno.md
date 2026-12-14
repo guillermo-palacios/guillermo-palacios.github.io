@@ -491,6 +491,8 @@ Al cerrar R11 hay que comprobar dos cosas:
 
 La fecha se actualiza al día de la publicación.
 
+*Aplicado en R11 (14 de diciembre de 2026):* las limitaciones 1 y 3 se sustituyen por la auditoría pendiente y el contraste del tema claro, como pidió Guillermo. Se quita la segunda frase de la 6, porque el CV en inglés existe. El texto final está en `a11y` de los JSON.
+
 | Clave | ES | EN |
 |---|---|---|
 | `a11y.meta.title` | Declaración de accesibilidad · Guillermo Palacios | Accessibility statement · Guillermo Palacios |

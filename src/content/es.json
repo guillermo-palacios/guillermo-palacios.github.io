@@ -412,5 +412,52 @@
     "preferencesHeading": "Preferencias",
     "copyright": "© 2026 Guillermo Palacios García",
     "a11yLink": "Accesibilidad"
+  },
+  "a11y": {
+    "meta": {
+      "title": "Declaración de accesibilidad · Guillermo Palacios",
+      "description": "Objetivo de accesibilidad del portfolio de Guillermo Palacios García, limitaciones conocidas y cómo avisar de un problema."
+    },
+    "title": "Declaración de accesibilidad",
+    "backLink": "Volver al portfolio",
+    "intro": "Quiero que cualquier persona pueda usar este portfolio, también con lector de pantalla, solo con el teclado, con zoom o con la preferencia de reducir el movimiento. El objetivo es cumplir el nivel AA de las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2.",
+    "status": {
+      "heading": "Estado",
+      "text": "Todavía no he hecho una auditoría completa del sitio, así que esta declaración no afirma que cumpla WCAG 2.2 AA. Cuando la termine, actualizaré esta página con el resultado."
+    },
+    "measures": {
+      "heading": "Medidas adoptadas",
+      "items": [
+        "HTML semántico, con un único encabezado principal, encabezados ordenados y regiones de cabecera, navegación, contenido y pie.",
+        "Navegación completa con teclado, enlace para saltar al contenido principal y foco siempre visible.",
+        "Áreas táctiles de al menos 44 × 44 píxeles.",
+        "Texto alternativo en el retrato y en las capturas de MoodNest; las imágenes decorativas quedan ocultas para los lectores de pantalla.",
+        "Idioma declarado en cada página, con versión en español y en inglés.",
+        "Tema claro y tema oscuro.",
+        "Si el sistema pide reducir el movimiento, las animaciones no arrancan. Además, el botón «Pausar animaciones» del pie detiene todo lo que se mueve solo, y cada carrusel se detiene al pasar el ratón por encima o al recibir el foco del teclado.",
+        "Sin JavaScript, todo el contenido se puede leer y los carruseles quedan quietos."
+      ]
+    },
+    "limitations": {
+      "heading": "Limitaciones conocidas",
+      "items": [
+        "La auditoría completa del sitio aún no está hecha, así que puede haber problemas que todavía no conozco.",
+        "En el tema claro, algunos textos todavía no alcanzan el contraste mínimo de 4,5:1. El tema claro sigue en revisión.",
+        "Los carruseles y la galería de capturas de MoodNest aún no se han probado con lectores de pantalla.",
+        "En Safari anterior a la versión 17, el panel del menú móvil puede no ocultarse correctamente.",
+        "Las capturas de MoodNest muestran la interfaz en español, también en la versión en inglés.",
+        "El CV en PDF no se ha revisado como documento accesible."
+      ]
+    },
+    "report": {
+      "heading": "¿Has encontrado un problema?",
+      "before": "Si algo no funciona bien con tu forma de navegar, escríbeme a",
+      "after": "e indica la página y qué ha fallado."
+    },
+    "date": {
+      "label": "Fecha de esta declaración:",
+      "text": "14 de diciembre de 2026",
+      "iso": "2026-12-14"
+    }
   }
 }

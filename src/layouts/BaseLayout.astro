@@ -6,14 +6,20 @@ import Header from '../components/layout/Header.astro';
 import PageBackground from '../components/layout/PageBackground.astro';
 import SeoHead from '../components/layout/SeoHead.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
-import type { Locale } from '../i18n/config';
+import type { Locale, PageId } from '../i18n/config';
+import { getContent } from '../i18n/utils';
 import '../styles/global.css';
 
+// page tells the header, footer and head where they are: section links get the home path on
+// other pages and the language links point to the same page in the other locale. meta defaults
+// to the portfolio's title and description.
 interface Props {
   lang: Locale;
+  page?: PageId;
+  meta?: { title: string; description: string };
 }
 
-const { lang } = Astro.props;
+const { lang, page = 'home', meta = getContent(lang).meta } = Astro.props;
 ---
 
 <!doctype html>
@@ -39,7 +45,7 @@ const { lang } = Astro.props;
     </script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SeoHead lang={lang} />
+    <SeoHead lang={lang} page={page} meta={meta} />
     <link
       rel="preload"
       href={soraWoff2}
@@ -65,11 +71,11 @@ const { lang } = Astro.props;
     <div id="top" class="page">
       <PageBackground />
       <div class="page-content">
-        <Header lang={lang} />
+        <Header lang={lang} page={page} />
         <main id="main">
           <slot />
         </main>
-        <Footer lang={lang} />
+        <Footer lang={lang} page={page} />
       </div>
     </div>
   </body>
