@@ -698,6 +698,36 @@
     color: var(--muted);
   }
 
+  /*
+   * Local veil (spec §7.3, step 2): a soft radial gradient of --bg behind text that sits straight
+   * on the ribbon, where the ribbon's bright cores pull the contrast under 4.5:1. Moving the
+   * ribbon was tried first and only moves the failures to other text. The veil goes under all
+   * the page content (z-index -1 in .page-content's stacking context) and spills well past its
+   * block, so it fades out before any edge shows.
+   */
+  .veil {
+    position: relative;
+  }
+
+  .veil::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: -4rem -8rem;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--bg) 70%, transparent) 60%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  /* The ~/path label only fills the start of its line: the veil centres on the text. */
+  .path.veil::before {
+    inset: -3rem auto -3rem -5rem;
+    width: 18rem;
+  }
+
   .path i {
     display: inline-block;
     width: 0.6em;
