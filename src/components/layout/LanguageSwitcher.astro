@@ -5,19 +5,22 @@
 // (WCAG 2.5.3), spoken in its own language thanks to lang and hreflang.
 // The group is 44 px tall with a 1 px border, so each link box is 42 px; a pseudo-element
 // stretches the hit area over the border to the full 44 px (spec §8) without changing the look.
+// variant="pill" is the footer's: a round group with the current one filled in accent and links
+// 44 px tall (the design's are 40, raised for spec §8).
 import { LOCALES, type Locale } from '../../i18n/config';
 import { getContent, getLocalePath } from '../../i18n/utils';
 
 interface Props {
   lang: Locale;
+  variant?: 'bar' | 'pill';
 }
 
-const { lang } = Astro.props;
+const { lang, variant = 'bar' } = Astro.props;
 const { ui } = getContent(lang);
 const { label, items } = ui.languages;
 ---
 
-<div role="group" aria-label={label} class="lang">
+<div role="group" aria-label={label} class:list={['lang', variant]}>
   {LOCALES.map((locale) => (
     <a
       href={getLocalePath(locale)}
@@ -71,5 +74,29 @@ const { label, items } = ui.languages;
   .lang a[aria-current='page'] {
     background: color-mix(in srgb, var(--accent) 14%, transparent);
     color: var(--accent);
+  }
+
+  .lang.pill {
+    height: auto;
+    overflow: hidden;
+    border-radius: 999px;
+  }
+
+  .lang.pill a {
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0 0.9375rem;
+    border-radius: 0;
+    color: var(--text);
+    font: 600 0.8125rem/1 var(--font-mono);
+  }
+
+  .lang.pill a::after {
+    content: none;
+  }
+
+  .lang.pill a[aria-current='page'] {
+    background: var(--accent);
+    color: var(--btn-fg);
   }
 </style>

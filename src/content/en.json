@@ -36,6 +36,10 @@
       "toLight": "Switch to light theme",
       "toDark": "Switch to dark theme"
     },
+    "motion": {
+      "pause": "Pause animations",
+      "resume": "Resume animations"
+    },
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
@@ -393,5 +397,18 @@
     },
     "lead": "Computer Engineer with full-stack experience, sound software engineering judgment and an AI-assisted workflow applied to real projects. If your team is growing, I'd love to hear about the project.",
     "mailIntro": "Email me and let's talk"
+  },
+  "footer": {
+    "label": "Footer",
+    "navLabel": "Sections",
+    "credits": "Designed with AI and built with Astro, TypeScript and Tailwind CSS.",
+    "creditsLink": "See details",
+    "navHeading": "Navigation",
+    "backToTop": "Back to top",
+    "contactHeading": "Contact",
+    "email": "Email",
+    "preferencesHeading": "Preferences",
+    "copyright": "© 2026 Guillermo Palacios García",
+    "a11yLink": "Accessibility"
   }
 }

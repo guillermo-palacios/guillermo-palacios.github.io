@@ -101,6 +101,12 @@ export interface SiteContent {
       toLight: string;
       toDark: string;
     };
+    // Footer button that stops everything moving on its own (WCAG 2.2.2): two labels that follow
+    // the state, like the theme toggle.
+    motion: {
+      pause: string;
+      resume: string;
+    };
     // Visible text of the hero pills, which is also their whole accessible name (no aria-label).
     social: {
       github: string;
@@ -270,5 +276,19 @@ export interface SiteContent {
     lead: string;
     // Line over the big email link.
     mailIntro: string;
+  };
+  footer: {
+    // aria-label of the <footer>, and of its navigation.
+    label: string;
+    navLabel: string;
+    credits: string;
+    creditsLink: string;
+    navHeading: string;
+    backToTop: string;
+    contactHeading: string;
+    email: string;
+    preferencesHeading: string;
+    copyright: string;
+    a11yLink: string;
   };
 }

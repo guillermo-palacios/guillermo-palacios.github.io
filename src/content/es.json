@@ -36,6 +36,10 @@
       "toLight": "Cambiar a tema claro",
       "toDark": "Cambiar a tema oscuro"
     },
+    "motion": {
+      "pause": "Pausar animaciones",
+      "resume": "Reanudar animaciones"
+    },
     "social": {
       "github": "GitHub",
       "linkedin": "LinkedIn"
@@ -395,5 +399,18 @@
     },
     "lead": "Ingeniero Informático con experiencia full-stack, criterio de ingeniería del software y un flujo de trabajo con IA aplicado a proyectos reales. Si tu equipo está creciendo, me encantará conocer el proyecto.",
     "mailIntro": "Escríbeme y lo hablamos"
+  },
+  "footer": {
+    "label": "Pie de página",
+    "navLabel": "Secciones",
+    "credits": "Diseñado con IA y desarrollado con Astro, TypeScript y Tailwind CSS.",
+    "creditsLink": "Ver detalles",
+    "navHeading": "Navegación",
+    "backToTop": "Volver arriba",
+    "contactHeading": "Contacto",
+    "email": "Correo",
+    "preferencesHeading": "Preferencias",
+    "copyright": "© 2026 Guillermo Palacios García",
+    "a11yLink": "Accesibilidad"
   }
 }

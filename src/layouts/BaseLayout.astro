@@ -1,6 +1,7 @@
 ---
 import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+import Footer from '../components/layout/Footer.astro';
 import Header from '../components/layout/Header.astro';
 import PageBackground from '../components/layout/PageBackground.astro';
 import SeoHead from '../components/layout/SeoHead.astro';
@@ -21,15 +22,19 @@ const { lang } = Astro.props;
     {/*
      * Anti-flicker (< 300 B, first in <head>): sets data-theme on <html> before the first paint.
      * Until task 13 it forces dark unless the visitor saved a manual choice; matchMedia
-     * (prefers-color-scheme) is not read yet. data-theme also reveals ThemeToggle, so the
-     * toggle stays hidden without JS.
+     * (prefers-color-scheme) is not read yet. data-theme also reveals ThemeToggle and
+     * MotionToggle, so both stay hidden without JS. A saved pause (MotionToggle) is restored
+     * here too, so nothing starts moving before it applies.
      */}
     <script is:inline>
-      try {
-        document.documentElement.dataset.theme =
-          localStorage.theme === 'light' ? 'light' : 'dark';
-      } catch {
-        document.documentElement.dataset.theme = 'dark';
+      {
+        const d = document.documentElement.dataset;
+        try {
+          d.theme = localStorage.theme === 'light' ? 'light' : 'dark';
+          if (localStorage.motion === 'paused') d.motion = 'paused';
+        } catch {
+          d.theme = 'dark';
+        }
       }
     </script>
     <meta charset="utf-8" />
@@ -64,8 +69,7 @@ const { lang } = Astro.props;
         <main id="main">
           <slot />
         </main>
-        {/* The footer arrives in R10 (feat/redesign-footer). */}
-        <slot name="footer" />
+        <Footer lang={lang} />
       </div>
     </div>
   </body>

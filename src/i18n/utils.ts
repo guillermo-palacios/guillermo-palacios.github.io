@@ -26,6 +26,12 @@ export function isTodo(text: string): boolean {
   return text.startsWith('TODO');
 }
 
+// Every mailto link opens a message with the subject from profile.mailSubject.
+export function getMailHref(lang: Locale): string {
+  const { profile } = getContent(lang);
+  return `mailto:${profile.email}?subject=${encodeURIComponent(profile.mailSubject)}`;
+}
+
 export function getLocalePath(lang: Locale): string {
   return `/${lang}/`;
 }
