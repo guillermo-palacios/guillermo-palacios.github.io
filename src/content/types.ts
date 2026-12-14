@@ -31,10 +31,10 @@ export interface Job {
   chips: string[];
 }
 
-export interface StackRow {
+export interface StackGroup {
   area: string;
-  primary: string[];
-  secondary: string[];
+  // Technology names, the same in ES and EN (ui/Chip).
+  items: string[];
 }
 
 export interface Certification {
@@ -172,12 +172,10 @@ export interface SiteContent {
   };
   stack: {
     title: string;
-    columns: {
-      area: string;
-      primary: string;
-      secondary: string;
-    };
-    rows: StackRow[];
+    path: string;
+    // Six cards in the design's layout (the first one full width); the word wall behind them is
+    // built from the same items.
+    groups: StackGroup[];
   };
   ai: {
     title: string;

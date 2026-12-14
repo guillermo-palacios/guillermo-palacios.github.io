@@ -105,17 +105,18 @@ No hay sección "Sobre mí" independiente: hero y formación la cubren.
 *YouTube Media Converter queda fuera hasta que exista repositorio.*
 
 ### 6.4 Stack tecnológico
-Dos niveles: principal (visible) y secundario (pequeño). Sin barras de porcentaje.
+Seis tarjetas, sin niveles ni barras de porcentaje, sobre un muro decorativo de palabras (`aria-hidden`) con las mismas tecnologías.
 
-| Área | Principal | Secundario |
-|---|---|---|
-| Lenguajes | Java, C#, JavaScript, SQL, Python | C, C++ |
-| Backend | Spring Boot, ASP.NET (MVC), Entity Framework, APIs REST, autenticación (JWT, ASP.NET Identity) | — |
-| Frontend | React, Tailwind CSS, HTML5/CSS3, diseño responsive | Bootstrap 5 |
-| Bases de datos | SQL Server, MongoDB | — |
-| Calidad y DevOps | Git/GitHub, Docker, JUnit, Mockito | Postman |
+| Bloque | Tecnologías |
+|---|---|
+| 01 Lenguajes | Java, C#, JavaScript, TypeScript, Python, C, C++, SQL |
+| 02 Frontend | React, Astro, HTML5, CSS3, Tailwind CSS, Bootstrap 5 |
+| 03 Backend | Spring Boot, .NET Framework, ASP.NET MVC, ASP.NET Identity, JWT |
+| 04 Bases de datos | SQL Server, MongoDB, Entity Framework |
+| 05 Testing | JUnit, Mockito, Postman |
+| 06 DevOps y control de versiones | Git, GitHub, Docker |
 
-Eliminados a propósito: Oracle, MariaDB, AJAX/JSON como tecnologías, jQuery (solo aparece como chip en Cordoware).
+Eliminados a propósito: Oracle, MariaDB, AJAX/JSON como tecnologías, jQuery, APIs REST y diseño responsive.
 
 ### 6.5 Cómo trabajo con IA
 Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).

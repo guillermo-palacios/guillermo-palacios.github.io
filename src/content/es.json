@@ -228,42 +228,50 @@
   },
   "stack": {
     "title": "Stack tecnológico",
-    "columns": {
-      "area": "Área",
-      "primary": "Principal",
-      "secondary": "Secundario"
-    },
-    "rows": [
+    "path": "stack",
+    "groups": [
       {
         "area": "Lenguajes",
-        "primary": ["Java", "C#", "JavaScript", "SQL", "Python"],
-        "secondary": ["C", "C++"]
-      },
-      {
-        "area": "Backend",
-        "primary": [
-          "Spring Boot",
-          "ASP.NET (MVC)",
-          "Entity Framework",
-          "APIs REST",
-          "autenticación (JWT, ASP.NET Identity)"
-        ],
-        "secondary": []
+        "items": [
+          "Java",
+          "C#",
+          "JavaScript",
+          "TypeScript",
+          "Python",
+          "C",
+          "C++",
+          "SQL"
+        ]
       },
       {
         "area": "Frontend",
-        "primary": ["React", "Tailwind CSS", "HTML5/CSS3", "diseño responsive"],
-        "secondary": ["Bootstrap 5"]
+        "items": [
+          "React",
+          "Astro",
+          "HTML5",
+          "CSS3",
+          "Tailwind CSS",
+          "Bootstrap 5"
+        ]
+      },
+      {
+        "area": "Backend",
+        "items": [
+          "Spring Boot",
+          ".NET Framework",
+          "ASP.NET MVC",
+          "ASP.NET Identity",
+          "JWT"
+        ]
       },
       {
         "area": "Bases de datos",
-        "primary": ["SQL Server", "MongoDB"],
-        "secondary": []
+        "items": ["SQL Server", "MongoDB", "Entity Framework"]
       },
+      { "area": "Testing", "items": ["JUnit", "Mockito", "Postman"] },
       {
-        "area": "Calidad y DevOps",
-        "primary": ["Git/GitHub", "Docker", "JUnit", "Mockito"],
-        "secondary": ["Postman"]
+        "area": "DevOps y control de versiones",
+        "items": ["Git", "GitHub", "Docker"]
       }
     ]
   },

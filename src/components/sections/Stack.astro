@@ -1,0 +1,298 @@
+---
+// Tech stack (spec §6.4), from the final design: six glass cards over a wall of big outlined
+// words that slide in five rows across the whole window. The wall is decorative (aria-hidden): it
+// repeats every technology of the cards, dealt round-robin into the rows. Hovering a card lights
+// its border and its words in the wall (CSS :has, no JS). The wall moves only through CSS, so it
+// stops with prefers-reduced-motion, without JS and with the footer's pause button (global.css).
+// The first card (languages) spans the grid; then two and three per row. Two columns below
+// 1024 px (the first and the last card full width) and one below 768.
+import type { Locale } from '../../i18n/config';
+import { getContent } from '../../i18n/utils';
+import Chip from '../ui/Chip.astro';
+import SectionHead from '../ui/SectionHead.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const SECTION_ID = 'stack';
+const WALL_ROWS = 5;
+
+const { lang } = Astro.props;
+const { stack, ui } = getContent(lang);
+
+// The nav links to #stack: fail the build if the id ever drifts from ui.nav.items.
+if (!ui.nav.items.some(({ id }) => id === SECTION_ID)) {
+  throw new Error(`ui.nav.items has no "${SECTION_ID}" entry`);
+}
+
+// Words of the wall with the index of their card, dealt into the rows as the design does.
+const words = stack.groups.flatMap(({ items }, group) =>
+  items.map((label) => ({ label, group })),
+);
+const wall = Array.from({ length: WALL_ROWS }, (_, row) => ({
+  words: words.filter((_, i) => i % WALL_ROWS === row),
+  reverse: row % 2 === 1,
+  duration: 60 + row * 9,
+}));
+
+const titleId = `${SECTION_ID}-title`;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+
+{stack.groups.length > 0 && (
+  <section id={SECTION_ID} class="sec" aria-labelledby={titleId}>
+    <SectionHead
+      lang={lang}
+      path={stack.path}
+      title={stack.title}
+      titleId={titleId}
+    />
+    <div class="stage">
+      <div class="wall" aria-hidden="true">
+        {wall.map((row) => (
+          <div
+            class="mq"
+            data-rev={row.reverse ? '' : undefined}
+            style={`--mq-dur: ${row.duration}s`}
+          >
+            <div class="mt">
+              {[false, true].map((copy) => (
+                <div class:list={['mg', 'big', { dup: copy }]}>
+                  {row.words.map(({ label, group }) => (
+                    <Fragment>
+                      <span class="wword" data-group={group}>
+                        {label}
+                      </span>
+                      <span class="dotsep" />
+                    </Fragment>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="cards">
+        {stack.groups.map(({ area, items }, i) => (
+          <div class="wcard glass" data-group={i}>
+            <div class="head">
+              <span class="num">{pad(i)}</span>
+              <h3>{area}</h3>
+            </div>
+            <ul class="chips">
+              {items.map((name) => (
+                <li>
+                  <Chip
+                    name={name}
+                    size={i === 0 ? 'md' : 'sm'}
+                    iconSize={i === 0 ? 20 : 16}
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .stage {
+    position: relative;
+    margin-top: 2.5rem;
+    padding: 3.5rem 0;
+  }
+
+  /* The wall spans the window (the page clips anything wider, BaseLayout). */
+  .wall {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 50vw);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 100vw;
+    padding: 1.125rem 0;
+    overflow: hidden;
+  }
+
+  .wall .mg.big {
+    gap: 3.5rem;
+    padding-right: 3.5rem;
+  }
+
+  .wword {
+    color: transparent;
+    font: 700 4.25rem/1 var(--font-heading);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    -webkit-text-stroke: 1.2px color-mix(in srgb, var(--muted) 45%, transparent);
+    transition: color 0.4s;
+  }
+
+  .dotsep {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    opacity: 0.25;
+  }
+
+  /* The wall keeps its rows on one line when it stands still (no JS, reduced motion). */
+  :root:not([data-theme]) .wall :is(.mt, .mg) {
+    width: max-content;
+    flex-wrap: nowrap;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wall :is(.mt, .mg) {
+      width: max-content;
+      flex-wrap: nowrap;
+    }
+
+    .wword {
+      transition: none;
+    }
+  }
+
+  .cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .wcard {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem 1.625rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+    transition: border-color 0.3s;
+  }
+
+  .wcard:hover {
+    border-color: var(--accent);
+  }
+
+  .stage:has(.wcard[data-group='0']:hover) .wword[data-group='0'],
+  .stage:has(.wcard[data-group='1']:hover) .wword[data-group='1'],
+  .stage:has(.wcard[data-group='2']:hover) .wword[data-group='2'],
+  .stage:has(.wcard[data-group='3']:hover) .wword[data-group='3'],
+  .stage:has(.wcard[data-group='4']:hover) .wword[data-group='4'],
+  .stage:has(.wcard[data-group='5']:hover) .wword[data-group='5'] {
+    color: var(--accent);
+    -webkit-text-stroke: 0;
+  }
+
+  .wcard:nth-child(1) {
+    grid-column: 1 / 7;
+  }
+
+  .wcard:nth-child(2) {
+    grid-column: 1 / 4;
+  }
+
+  .wcard:nth-child(3) {
+    grid-column: 4 / 7;
+  }
+
+  .wcard:nth-child(n + 4) {
+    grid-column: span 2;
+  }
+
+  .head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .num {
+    color: var(--accent);
+    font: 500 0.8125rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  h3 {
+    margin: 0;
+    color: var(--text);
+    font: 700 1.25rem/1.25 var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips :global(.chip-sm) {
+    padding-block: 6px;
+    color: var(--text);
+    line-height: 1.25;
+    white-space: normal;
+  }
+
+  /* The languages card: name on the left, bigger chips on the right. */
+  .wcard:first-child {
+    display: grid;
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.75rem;
+  }
+
+  .wcard:first-child .head {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .wcard:first-child h3 {
+    font-size: 2rem;
+    line-height: 1.08;
+  }
+
+  .wcard:first-child :global(.chip) {
+    min-height: 3rem;
+    padding: 0 1.125rem;
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 1023px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wcard:nth-child(n) {
+      grid-column: auto;
+    }
+
+    .wcard:first-child,
+    .wcard:last-child {
+      grid-column: 1 / -1;
+    }
+
+    .wcard:first-child {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.125rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .cards {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .wcard {
+      padding: 1.375rem 1.25rem;
+    }
+  }
+</style>
