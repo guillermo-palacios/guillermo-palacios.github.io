@@ -86,11 +86,16 @@ const socialLinks = [
         ))}
       </div>
     </div>
+    {/*
+     * quality 80: with Astro's default AVIF quality the face lost over half of its detail and
+     * looked blurry (measured in fix/ajustes-2).
+     */}
     <Picture
       src={portrait}
       alt={hero.portraitAlt}
       formats={['avif', 'webp']}
       fallbackFormat="webp"
+      quality={80}
       widths={[230, 333, 460, 640]}
       sizes="(max-width: 767px) 230px, (max-width: 1023px) 260px, 333px"
       width={333}

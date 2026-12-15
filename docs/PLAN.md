@@ -109,7 +109,7 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.
 - **Imágenes** (`scripts/optimize-images.mjs`, se ejecuta a mano con sharp):
-  - Retrato: desde R3, el del diseño (`diseno-portfolio/assets/retrato.webp`, 640 px, WebP con alfa y sin metadatos), copiado tal cual a `src/assets/portrait/portrait.webp`. Antes era `RetratoProfesional.png` recomprimido.
+  - Retrato: desde R3, el del diseño (`diseno-portfolio/assets/retrato.webp`, 640 px, WebP con alfa y sin metadatos), copiado tal cual a `src/assets/portrait/portrait.webp`. Antes era `RetratoProfesional.png` recomprimido. Es un recorte de ese máster, que sigue siendo de paleta de 256 colores (2048×2048). Desde `fix/ajustes-2`, el `<Picture>` del hero usa `quality={80}`: con la calidad AVIF por defecto la cara perdía más de la mitad del detalle y se veía borrosa. Pesos AVIF: 16,4 KB a 333 px, 25,1 KB a 460 y 39,9 KB a 640.
   - Capturas: desde R5, las del diseño (`moodnest-1-inicio.webp`…`moodnest-5-analisis.webp`, 755×557, WebP con alfa), copiadas tal cual a `src/assets/moodnest/`.
   - Favicons: `scripts/make-favicons.mjs` genera `favicon.ico` y `apple-touch-icon.png` desde `public/favicon.svg` (R2), a mano.
   - CV → `public/cv/` con nombre ASCII.
