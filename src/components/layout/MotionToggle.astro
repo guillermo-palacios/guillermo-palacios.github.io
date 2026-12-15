@@ -4,10 +4,12 @@
 // indeterminate bar; global.css and scripts/marquee.ts), and stores the choice for the
 // anti-flicker script in BaseLayout. A 44 px icon button like the header's theme toggle: two
 // labels that follow the state (no aria-pressed) and the pause or play icon, switched through
-// CSS on data-motion. Hidden without JS, when nothing moves anyway.
+// CSS on data-motion. The tooltip (ui/Tooltip) shows the same label. Hidden without JS, when
+// nothing moves anyway.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
+import Tooltip from '../ui/Tooltip.astro';
 
 interface Props {
   lang: Locale;
@@ -17,21 +19,27 @@ const { lang } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
-<button
-  type="button"
-  data-motion-toggle
-  class="iconbtn hidden in-data-theme:inline-flex"
->
-  <span class="sr-only in-data-[motion=paused]:hidden">{ui.motion.pause}</span>
-  <span class="sr-only hidden in-data-[motion=paused]:inline">
-    {ui.motion.resume}
-  </span>
-  <Icon name="playerPause" size={20} class="in-data-[motion=paused]:hidden" />
-  <Icon
-    name="playerPlay"
-    size={20}
-    class="hidden in-data-[motion=paused]:block"
-  />
-</button>
+<Tooltip align="end" class="hidden in-data-theme:inline-flex">
+  <button type="button" data-motion-toggle class="iconbtn">
+    <span class="sr-only in-data-[motion=paused]:hidden">
+      {ui.motion.pause}
+    </span>
+    <span class="sr-only hidden in-data-[motion=paused]:inline">
+      {ui.motion.resume}
+    </span>
+    <Icon name="playerPause" size={20} class="in-data-[motion=paused]:hidden" />
+    <Icon
+      name="playerPlay"
+      size={20}
+      class="hidden in-data-[motion=paused]:block"
+    />
+  </button>
+  <Fragment slot="tip">
+    <span class="in-data-[motion=paused]:hidden">{ui.motion.pause}</span>
+    <span class="hidden in-data-[motion=paused]:inline">
+      {ui.motion.resume}
+    </span>
+  </Fragment>
+</Tooltip>
 
 <script src="../../scripts/motion-toggle.ts"></script>

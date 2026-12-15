@@ -3,10 +3,12 @@
 // Hidden until the anti-flicker script in BaseLayout sets data-theme on <html>: without JS it
 // never shows, and with JS it is already there on the first paint, so the header does not shift.
 // Label and icon (sun in dark, moon in light, as in the design) switch through CSS on
-// data-theme; the script only flips and stores the theme.
+// data-theme; the script only flips and stores the theme. The tooltip (ui/Tooltip) shows the
+// same label.
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
+import Tooltip from '../ui/Tooltip.astro';
 
 interface Props {
   lang: Locale;
@@ -16,17 +18,19 @@ const { lang } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
-<button
-  type="button"
-  data-theme-toggle
-  class="iconbtn hidden in-data-theme:inline-flex"
->
-  <span class="sr-only in-data-[theme=light]:hidden">{ui.theme.toLight}</span>
-  <span class="sr-only hidden in-data-[theme=light]:inline">
-    {ui.theme.toDark}
-  </span>
-  <Icon name="sun" size={20} class="in-data-[theme=light]:hidden" />
-  <Icon name="moon" size={20} class="hidden in-data-[theme=light]:block" />
-</button>
+<Tooltip align="end" class="hidden in-data-theme:inline-flex">
+  <button type="button" data-theme-toggle class="iconbtn">
+    <span class="sr-only in-data-[theme=light]:hidden">{ui.theme.toLight}</span>
+    <span class="sr-only hidden in-data-[theme=light]:inline">
+      {ui.theme.toDark}
+    </span>
+    <Icon name="sun" size={20} class="in-data-[theme=light]:hidden" />
+    <Icon name="moon" size={20} class="hidden in-data-[theme=light]:block" />
+  </button>
+  <Fragment slot="tip">
+    <span class="in-data-[theme=light]:hidden">{ui.theme.toLight}</span>
+    <span class="hidden in-data-[theme=light]:inline">{ui.theme.toDark}</span>
+  </Fragment>
+</Tooltip>
 
 <script src="../../scripts/theme-toggle.ts"></script>

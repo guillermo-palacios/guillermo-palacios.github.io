@@ -209,6 +209,81 @@
   }
 
   /*
+   * Tooltip (ui/Tooltip): under the control, on hover (only where the pointer can hover, so a tap
+   * on a phone does not leave it open) and on keyboard focus. It sits inside the wrapper, so the
+   * wrapper stays hovered while the pointer moves onto it; ::before bridges the gap. Esc sets
+   * data-tip-off (scripts/tooltip.ts), which hides it at once. It fades in and out, except with
+   * reduced motion or the pause on.
+   */
+  .tt {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+  }
+
+  .tip {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    z-index: 30;
+    padding: 0.375rem 0.625rem;
+    border: 1px solid var(--glass-border);
+    border-radius: 0.5rem;
+    background: var(--solid);
+    box-shadow: var(--shadow-panel);
+    color: var(--text);
+    font: 500 0.875rem/1.3 var(--font-sans);
+    white-space: nowrap;
+    visibility: hidden;
+    opacity: 0;
+    transition:
+      opacity 0.15s,
+      visibility 0.15s;
+  }
+
+  .tt-end > .tip {
+    right: 0;
+    left: auto;
+  }
+
+  .tip::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: 100%;
+    left: 0;
+    height: 0.75rem;
+  }
+
+  @media (hover: hover) {
+    .tt:hover > .tip {
+      visibility: visible;
+      opacity: 1;
+    }
+  }
+
+  .tt:has(:focus-visible) > .tip {
+    visibility: visible;
+    opacity: 1;
+  }
+
+  .tt[data-tip-off] > .tip {
+    visibility: hidden;
+    opacity: 0;
+    transition: none;
+  }
+
+  :root[data-motion='paused'] .tip {
+    transition: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tip {
+      transition: none;
+    }
+  }
+
+  /*
    * Redesign building blocks shared by several sections, as the design names them.
    * Moving parts (carousels, rotating words, the pulsing dot, the indeterminate bar) stop:
    * - with prefers-reduced-motion;

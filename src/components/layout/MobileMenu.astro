@@ -4,10 +4,12 @@
 // name (ui.menu.label) plus the native expanded state, and comes last in the bar, as in the
 // design. The panel is a full-width glass sheet right under the bar, in the top layer, so it
 // covers the page instead of pushing it down. Below 768 px it also holds the CV button, which no
-// longer fits in the bar.
+// longer fits in the bar. The button's tooltip (ui/Tooltip) shows its name; the wrapper hides
+// the button from 1024 px.
 import type { Locale, PageId } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
+import Tooltip from '../ui/Tooltip.astro';
 import CvLink from './CvLink.astro';
 import Nav from './Nav.astro';
 
@@ -20,14 +22,17 @@ const { lang, page } = Astro.props;
 const { ui } = getContent(lang);
 ---
 
-<button
-  type="button"
-  popovertarget="mobile-menu"
-  aria-label={ui.menu.label}
-  class="iconbtn menu-button"
->
-  <Icon name="menu" size={22} strokeWidth={1.9} />
-</button>
+<Tooltip align="end" class="hidden max-lg:inline-flex">
+  <button
+    type="button"
+    popovertarget="mobile-menu"
+    aria-label={ui.menu.label}
+    class="iconbtn"
+  >
+    <Icon name="menu" size={22} strokeWidth={1.9} />
+  </button>
+  <Fragment slot="tip">{ui.menu.label}</Fragment>
+</Tooltip>
 <div id="mobile-menu" popover class="glass panel">
   <Nav lang={lang} page={page} variant="panel">
     <div class="panel-cv">
@@ -37,10 +42,6 @@ const { ui } = getContent(lang);
 </div>
 
 <style>
-  .menu-button {
-    display: none;
-  }
-
   /* The popover's UA styles centre it with a border and padding; these replace them. */
   .panel {
     position: fixed;
@@ -59,12 +60,6 @@ const { ui } = getContent(lang);
 
   .panel-cv {
     display: none;
-  }
-
-  @media (max-width: 1023px) {
-    .menu-button {
-      display: inline-flex;
-    }
   }
 
   @media (min-width: 1024px) {

@@ -2,35 +2,49 @@
 // Language switcher from the design: a segmented "ES | EN" group (ui.languages.label) with one
 // plain link per locale, so it works without JS. The current one carries aria-current="page" and
 // the accent colours. Each link shows its short code; its accessible name is "short, name"
-// (WCAG 2.5.3), spoken in its own language thanks to lang and hreflang.
+// (WCAG 2.5.3), spoken in its own language thanks to lang and hreflang. Each link has a tooltip
+// (ui/Tooltip): ui.languages.current on the current one, ui.languages.switch on the other.
 // The group is 44 px tall with a 1 px border, so each link box is 42 px; a pseudo-element
 // stretches the hit area over the border to the full 44 px (spec §8) without changing the look.
-// The header and the footer's preferences use the same group.
+// The header and the footer's preferences use the same group. labelledby names the group from a
+// visible label (the footer's) instead of aria-label.
 // Each link leads to the same page in its locale (the statement's slug changes with the locale).
 import { LOCALES, type Locale, type PageId } from '../../i18n/config';
 import { getContent, getPagePath } from '../../i18n/utils';
+import Tooltip from '../ui/Tooltip.astro';
 
 interface Props {
   lang: Locale;
   page: PageId;
+  labelledby?: string;
 }
 
-const { lang, page } = Astro.props;
+const { lang, page, labelledby } = Astro.props;
 const { ui } = getContent(lang);
 const { label, items } = ui.languages;
 ---
 
-<div role="group" aria-label={label} class="lang">
+<div
+  role="group"
+  aria-label={labelledby ? undefined : label}
+  aria-labelledby={labelledby}
+  class="lang"
+>
   {LOCALES.map((locale) => (
-    <a
-      href={getPagePath(locale, page)}
-      hreflang={locale}
-      lang={locale}
-      aria-label={`${items[locale].short}, ${items[locale].name}`}
-      aria-current={locale === lang ? 'page' : undefined}
-    >
-      {items[locale].short}
-    </a>
+    <Tooltip align="end">
+      <a
+        href={getPagePath(locale, page)}
+        hreflang={locale}
+        lang={locale}
+        aria-label={`${items[locale].short}, ${items[locale].name}`}
+        aria-current={locale === lang ? 'page' : undefined}
+      >
+        {items[locale].short}
+      </a>
+      <Fragment slot="tip">
+        {locale === lang ? ui.languages.current : ui.languages.switch}
+      </Fragment>
+    </Tooltip>
   ))}
 </div>
 
@@ -56,12 +70,13 @@ const { label, items } = ui.languages;
   }
 
   /* The design clips the group with overflow: hidden; rounding the end links instead leaves
-     the hit area free to reach over the border. */
-  .lang a:first-child {
+     the hit area free to reach over the border. Each link sits in a tooltip wrapper (a span),
+     and the tooltip's script can land between them, hence of-type. */
+  .lang > :global(span:first-of-type) a {
     border-radius: calc(0.75rem - 1px) 0 0 calc(0.75rem - 1px);
   }
 
-  .lang a:last-child {
+  .lang > :global(span:last-of-type) a {
     border-radius: 0 calc(0.75rem - 1px) calc(0.75rem - 1px) 0;
   }
 

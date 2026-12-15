@@ -28,6 +28,8 @@
     },
     "languages": {
       "label": "Idioma",
+      "switch": "Cambiar idioma a inglés",
+      "current": "Idioma actual: español",
       "items": {
         "es": { "short": "ES", "name": "Español" },
         "en": { "short": "EN", "name": "English" }
@@ -38,12 +40,15 @@
       "toDark": "Cambiar a tema oscuro"
     },
     "motion": {
+      "label": "Animaciones",
       "pause": "Pausar animaciones",
       "resume": "Reanudar animaciones"
     },
     "social": {
       "github": "GitHub",
-      "linkedin": "LinkedIn"
+      "linkedin": "LinkedIn",
+      "githubProfile": "Perfil de GitHub",
+      "linkedinProfile": "Perfil de LinkedIn"
     }
   },
   "profile": {

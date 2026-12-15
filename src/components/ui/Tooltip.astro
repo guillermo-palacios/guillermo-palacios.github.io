@@ -1,0 +1,25 @@
+---
+// Tooltip for the controls that are only an icon or an abbreviation: language links, theme,
+// pause, menu, and the hero's LinkedIn and GitHub buttons. Not the title attribute: it shows on
+// hover and on keyboard focus, stays while the pointer moves onto it, and Esc hides it without
+// moving the pointer or the focus (WCAG 1.4.13, scripts/tooltip.ts). Styles in global.css (.tt).
+// The text is visual only (aria-hidden): it says the same as the control's accessible name, so
+// screen readers do not hear it twice.
+// align: the control's edge the tooltip lines up with, so it stays inside the viewport ("end"
+// for the controls on the right of the header and the footer).
+interface Props {
+  align?: 'start' | 'end';
+  class?: string;
+}
+
+const { align = 'start', class: className } = Astro.props;
+---
+
+<span class:list={['tt', { 'tt-end': align === 'end' }, className]} data-tt>
+  <slot />
+  <span class="tip" aria-hidden="true">
+    <slot name="tip" />
+  </span>
+</span>
+
+<script src="../../scripts/tooltip.ts"></script>

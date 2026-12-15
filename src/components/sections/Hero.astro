@@ -3,7 +3,7 @@
 // portrait anchored bottom right over a soft jade glow, then a glass card with the technology
 // carousel. h1 = name only; the role line has a rotating word (aria-hidden, with the whole line
 // for screen readers). The big email opens a message with a subject. CV button, then LinkedIn and
-// GitHub as icon buttons (aria-label and title).
+// GitHub as icon buttons, named by aria-label and with the same text as tooltip (ui/Tooltip).
 // Below 1024 px the text keeps to 60 % beside a smaller portrait; below 768 px everything stacks,
 // text first and the portrait under it, and the CV button gets a row of its own. The text comes
 // first in the DOM at every width.
@@ -16,6 +16,7 @@ import Icon from '../ui/Icon.astro';
 import MailLink from '../ui/MailLink.astro';
 import Marquee from '../ui/Marquee.astro';
 import RotatingText from '../ui/RotatingText.astro';
+import Tooltip from '../ui/Tooltip.astro';
 
 interface Props {
   lang: Locale;
@@ -30,8 +31,12 @@ if (!hero.roleLine.includes('{word}')) {
 }
 
 const socialLinks = [
-  { href: profile.linkedin, label: ui.social.linkedin, icon: 'linkedin' },
-  { href: profile.github, label: ui.social.github, icon: 'github' },
+  {
+    href: profile.linkedin,
+    label: ui.social.linkedinProfile,
+    icon: 'linkedin',
+  },
+  { href: profile.github, label: ui.social.githubProfile, icon: 'github' },
 ] as const;
 ---
 
@@ -70,16 +75,14 @@ const socialLinks = [
           </span>
         </a>
         {socialLinks.map(({ href, label, icon }) => (
-          <a
-            class="brp ghost icon"
-            href={href}
-            aria-label={label}
-            title={label}
-          >
-            <span class="a">
-              <Icon name={icon} size={22} />
-            </span>
-          </a>
+          <Tooltip>
+            <a class="brp ghost icon" href={href} aria-label={label}>
+              <span class="a">
+                <Icon name={icon} size={22} />
+              </span>
+            </a>
+            <Fragment slot="tip">{label}</Fragment>
+          </Tooltip>
         ))}
       </div>
     </div>

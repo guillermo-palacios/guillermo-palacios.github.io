@@ -88,31 +88,42 @@ export interface SiteContent {
       items: NavItem[];
     };
     menu: {
-      // Fixed name of the menu button; the open/closed state comes from the native aria-expanded.
+      // Fixed name and tooltip of the menu button; the open/closed state comes from the native
+      // aria-expanded.
       label: string;
       // Name of the menu panel's navigation landmark.
       panelLabel: string;
     };
     // Language switcher: a group (label) with one link per locale. Each link shows `short` and
-    // its accessible name is "short, name" (WCAG 2.5.3), spoken in its own language.
+    // its accessible name is "short, name" (WCAG 2.5.3), spoken in its own language. Tooltips:
+    // switch on the link to the other locale, current on the current one. label is also the
+    // visible label over the group in the footer's preferences.
     languages: {
       label: string;
+      switch: string;
+      current: string;
       items: Record<Locale, { short: string; name: string }>;
     };
+    // Accessible name and tooltip of the theme button, following the state.
     theme: {
       toLight: string;
       toDark: string;
     };
     // Footer button that stops everything moving on its own (WCAG 2.2.2): two labels that follow
-    // the state, like the theme toggle.
+    // the state, like the theme toggle, which are also its tooltip. label is the visible label
+    // over it.
     motion: {
+      label: string;
       pause: string;
       resume: string;
     };
-    // Visible text of the hero pills, which is also their whole accessible name (no aria-label).
+    // github and linkedin: visible text of the contact links (footer, Contact). The *Profile
+    // strings are the accessible name and the tooltip of the hero's icon buttons.
     social: {
       github: string;
       linkedin: string;
+      githubProfile: string;
+      linkedinProfile: string;
     };
   };
   profile: {

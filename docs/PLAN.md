@@ -33,12 +33,13 @@ src/
     layout/   Header, Nav, MobileMenu, LanguageSwitcher, ThemeToggle, CvLink, SkipLink, SeoHead,
               PageBackground, Footer, MotionToggle
     sections/ Hero, Experience, Projects, Stack, Ai, Education, Contact, A11yStatement
-    ui/       Chip, Icon, MailLink, Marquee, Monogram, RepoLink, RotatingText, SectionHead, Todo
+    ui/       Chip, Icon, MailLink, Marquee, Monogram, RepoLink, RotatingText, SectionHead, Todo,
+              Tooltip
   content/    es.json, en.json, types.ts
   i18n/       config.ts (LOCALES, PAGE_SLUGS), utils.ts
   layouts/    BaseLayout.astro
   pages/      [lang]/index.astro, [lang]/[a11y].astro (declaración), index.astro (redirección)
-  scripts/    theme-toggle.ts, marquee.ts, accordion.ts, coverflow.ts, motion-toggle.ts
+  scripts/    theme-toggle.ts, marquee.ts, accordion.ts, coverflow.ts, motion-toggle.ts, tooltip.ts
   styles/     global.css, fonts.css
 ```
 - **`[lang]/index.astro` con `getStaticPaths`.** Descartado: páginas `es/` y `en/` duplicadas, porque terminan divergiendo.
@@ -82,10 +83,10 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 | Header | Barra glass sticky: monograma y nombre, Nav, idioma, tema, CV y MobileMenu | — |
 | Nav | Anclas de sección, en la barra y en el panel; fuera de la portada llevan su ruta (`/es/#id`) | — |
 | MobileMenu | Popover API (`popovertarget`): botón con etiqueta fija y `aria-expanded` nativo; Esc y cierre al pulsar fuera nativos; un script lo cierra al pulsar un ancla y cuando el foco sale a la página | 321 B |
-| LanguageSwitcher | Un enlace por idioma a la misma página en el otro idioma («ES \| EN»); el mismo grupo segmentado en la cabecera y en el footer | — |
+| LanguageSwitcher | Un enlace por idioma a la misma página en el otro idioma («ES \| EN»); el mismo grupo segmentado en la cabecera y en el footer, donde lo nombra su etiqueta visible; tooltip en los dos enlaces (idioma actual y cambio de idioma) | — |
 | ThemeToggle | `<button>` sol/luna con dos etiquetas que cambian con el estado, sin `aria-pressed`; guarda la elección | 215 B |
 | CvLink | Botón «Descargar CV», en la barra y en el panel | — |
-| Footer | Identidad y créditos, navegación, contacto, preferencias (idioma y pausa), copyright y enlace a la declaración | — |
+| Footer | Identidad y créditos, navegación, contacto, preferencias (idioma y pausa, una debajo de otra con etiqueta visible), copyright y enlace a la declaración | — |
 | MotionToggle | Botón de icono «Pausar animaciones», como el del tema: pone y guarda `data-motion="paused"` | 281 B |
 | Hero | h1, rol rotativo, retrato `<Picture fetchpriority=high>`, email grande, botones y carrusel | — |
 | Experience | Acordeón de hitos (`accordion.ts`) | 488 B |
@@ -97,12 +98,13 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 | A11yStatement | Declaración de accesibilidad (página aparte) | — |
 | ui/Marquee | Carrusel deslizable (`marquee.ts`); se para con el ratón encima, con el foco, con la pausa, con movimiento reducido y sin JS | 2567 B |
 | ui/RotatingText | Palabras rotativas (`aria-hidden`; el lector lee la frase completa). En EN, un script inline ajusta el ancho a cada palabra | 297 B (solo EN) |
+| ui/Tooltip | Tooltip propio de los controles que son solo un icono o una abreviatura (idioma, tema, pausa, menú, LinkedIn y GitHub del hero): con el ratón encima y con el foco de teclado, se puede pasar el ratón por encima y Esc lo cierra (`tooltip.ts`, WCAG 1.4.13); `aria-hidden`, dice lo mismo que el nombre accesible | 348 B |
 | ui/* (resto) | Chip, Icon, MailLink, Monogram, RepoLink, SectionHead, Todo: piezas sin texto propio; todo llega por props | — |
 
 - **MobileMenu con Popover API.** Descartado: un script propio con `aria-expanded`, que reimplementa Esc y el foco. Descartado: `<details>`, que no se cierra con Esc ni al pulsar fuera.
 - **Sin React.** Descartado `@astrojs/react` para el toggle: unos 45 KB de runtime sin necesidad.
 - **Icon:** mapa TypeScript de paths SVG (copiados de Tabler Icons v3.49.0, MIT, sin instalar el paquete).
-- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería): 5322 B en `/es/`, 5619 B en `/en/` y 1100 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
+- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, y en `fix/ajustes-2`, que añade los tooltips): 5670 B en `/es/`, 5967 B en `/en/` y 1448 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
 
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.
@@ -252,7 +254,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - Estado «Finalizado» / «Completed» de Formación: 4,20–4,43 en todos los anchos; «Certificado» / «Certified»: 4,14–4,38 a 390 y 768. El fondo es uniforme: falla el color del estado, no la cinta.
   - Enlace del idioma actual en la cabecera («ES» en `/es/`, «EN» en `/en/`): 3,92–4,15 a 1024 y 1280; «EN», 4,45 a 768. En la declaración (R11), 3,90–4,21 de 390 a 1280.
   - Enlace «Este portfolio está diseñado…» / «This portfolio was designed…» de una ficha de IA, a 1024: 4,26 (p5 4,92); puede deberse al solape de las fichas.
-  - Enlace del idioma actual en las preferencias del footer (con el estilo de la cabecera desde `fix/ajustes-1`, medido a 390 y 1280): en la declaración, a 390, 4,20 («ES» en `/es/accesibilidad/`) y 3,88 («EN» en `/en/accessibility/`). A 1280 y en la portada pasa (4,75–4,76). En oscuro pasa (mínimo 4,51).
+  - Enlace del idioma actual en las preferencias del footer (con el estilo de la cabecera desde `fix/ajustes-1` y en vertical desde `fix/ajustes-2`, medido a 390 y 1280): en la declaración, a 390, 4,32 («ES» en `/es/accesibilidad/`) y 3,93 («EN» en `/en/accessibility/`). A 1280 y en la portada pasa (4,75–4,76). En oscuro pasa (mínimo 4,63).
   - No cuentan: los números 02 y 03 del acordeón (contorno decorativo, `aria-hidden`), el texto de los hitos cerrados, las fichas de IA solapadas y el chip bajo la máscara del borde del carrusel.
 - [ ] **14. `chore/a11y-audit`**, en los dos temas.
   *Acepta:* Lighthouse ≥ 95 ×4 en móvil y escritorio; axe limpio; zoom al 200 % y 320 px correctos; navegación solo con teclado.
@@ -274,7 +276,8 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - URLs reales de MoodNest y del portfolio.
   - Revisión manual de que los PDF de `public/cv/` no exponen teléfono ni dirección.
   - Sitemap configurado con i18n y `dist/` con las URLs de `/es/` y `/en/`.
-  *Acepta:* los seis puntos verificados y el sitio indexable en producción.
+  - Revisar y reescribir la declaración de accesibilidad con el resultado de la auditoría (tarea 14); es lo último antes del lanzamiento.
+  *Acepta:* los siete puntos verificados y el sitio indexable en producción.
 
 ## Verificación global
 `npm run lint && npm run check && npm run build && npm run preview`. Después: axe y Lighthouse (móvil y escritorio, los dos temas) sobre `/es/` y `/en/`, navegación solo con teclado, 320 px, zoom al 200 % y una pasada sin `backdrop-filter`.
