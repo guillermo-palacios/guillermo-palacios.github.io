@@ -97,14 +97,14 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 | Contact | Tarjeta con barra de estado, pregunta rotativa, email y botones | — |
 | A11yStatement | Declaración de accesibilidad (página aparte) | — |
 | ui/Marquee | Carrusel deslizable (`marquee.ts`); se para con el ratón encima, con el foco, con la pausa, con movimiento reducido y sin JS | 2567 B |
-| ui/RotatingText | Palabras rotativas (`aria-hidden`; el lector lee la frase completa). En EN, un script inline ajusta el ancho a cada palabra | 297 B (solo EN) |
+| ui/RotatingText | Palabras rotativas (`aria-hidden`; el lector lee la frase completa). En EN, un script inline mide las palabras: la ventana se recorta al ancho de la palabra y el texto que la sigue se desplaza con `transform`, sin saltos de layout; por debajo de 1024 px ese texto va en su propia línea | 342 B (solo EN) |
 | ui/Tooltip | Tooltip propio de los controles que son solo un icono o una abreviatura (idioma, tema, pausa, menú, LinkedIn y GitHub del hero): con el ratón encima y con el foco de teclado, se puede pasar el ratón por encima y Esc lo cierra (`tooltip.ts`, WCAG 1.4.13); `aria-hidden`, dice lo mismo que el nombre accesible | 348 B |
 | ui/* (resto) | Chip, Icon, MailLink, Monogram, RepoLink, SectionHead, Todo: piezas sin texto propio; todo llega por props | — |
 
 - **MobileMenu con Popover API.** Descartado: un script propio con `aria-expanded`, que reimplementa Esc y el foco. Descartado: `<details>`, que no se cierra con Esc ni al pulsar fuera.
 - **Sin React.** Descartado `@astrojs/react` para el toggle: unos 45 KB de runtime sin necesidad.
 - **Icon:** mapa TypeScript de paths SVG (copiados de Tabler Icons v3.49.0, MIT, sin instalar el paquete).
-- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, y en `fix/ajustes-2`, que añade los tooltips): 5670 B en `/es/`, 5967 B en `/en/` y 1448 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
+- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, y en `fix/ajustes-2`, que añade los tooltips y quita el salto del rol en EN): 5670 B en `/es/`, 6012 B en `/en/` y 1448 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
 
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.

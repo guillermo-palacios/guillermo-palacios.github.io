@@ -473,29 +473,60 @@
   }
 
   /*
-   * .rot-fit: the window follows the width of the current word (set in em by RotatingText's
-   * script), for a word that comes before more text, as in the English hero role.
+   * .rot-fit: the visible window follows the width of the current word (--w0…--w2, set in em by
+   * RotatingText's script on the window's parent), for a word that comes before more text, as in
+   * the English hero role. The window keeps the width of the longest word (--wm) and is clipped,
+   * and the text after it (.rot-after) slides with a transform, in step: nothing moves in the
+   * layout, so the rotation makes no layout shifts.
    */
   @keyframes rot3-fit {
     0%,
     28% {
-      width: var(--w0);
+      clip-path: inset(0 calc(var(--wm) - var(--w0)) 0 0);
     }
     33%,
     61% {
-      width: var(--w1);
+      clip-path: inset(0 calc(var(--wm) - var(--w1)) 0 0);
     }
     66%,
     94% {
-      width: var(--w2);
+      clip-path: inset(0 calc(var(--wm) - var(--w2)) 0 0);
     }
     100% {
-      width: var(--w0);
+      clip-path: inset(0 calc(var(--wm) - var(--w0)) 0 0);
     }
+  }
+
+  @keyframes rot3-after {
+    0%,
+    28% {
+      transform: translateX(calc(var(--w0) - var(--wm)));
+    }
+    33%,
+    61% {
+      transform: translateX(calc(var(--w1) - var(--wm)));
+    }
+    66%,
+    94% {
+      transform: translateX(calc(var(--w2) - var(--wm)));
+    }
+    100% {
+      transform: translateX(calc(var(--w0) - var(--wm)));
+    }
+  }
+
+  .rot-fit,
+  .rot-after {
+    --wm: max(var(--w0), var(--w1), var(--w2));
   }
 
   .rot-fit {
     animation: rot3-fit 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+  }
+
+  .rot-after {
+    display: inline-block;
+    animation: rot3-after 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
   }
 
   .rot-fit > span {
@@ -559,7 +590,8 @@
     animation: indet 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
   }
 
-  :root[data-motion='paused'] :is(.rot, .rot > span, .ldot, .indet i) {
+  :root[data-motion='paused']
+    :is(.rot, .rot > span, .rot-after, .ldot, .indet i) {
     animation-play-state: paused;
   }
 
@@ -585,7 +617,7 @@
       display: none;
     }
 
-    & :is(.rot, .rot > span, .ldot, .indet i) {
+    & :is(.rot, .rot > span, .rot-after, .ldot, .indet i) {
       animation: none;
     }
 
@@ -617,7 +649,7 @@
       display: none;
     }
 
-    :is(.rot, .rot > span, .ldot, .indet i) {
+    :is(.rot, .rot > span, .rot-after, .ldot, .indet i) {
       animation: none;
     }
 

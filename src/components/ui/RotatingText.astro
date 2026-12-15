@@ -3,9 +3,10 @@
 // the first one repeated at the end so the loop closes. Hidden from assistive technology: the
 // caller gives the whole sentence in a visually hidden text next to it.
 // Only the design's two sizes exist: 3 words (9 s) and 7 words (17 s).
-// fit: the window takes the width of the current word, for a word that more text follows (the
-// English hero role). A small inline script measures the words once the fonts have loaded; until
-// then, without JS or when nothing moves, the window shows only the first word.
+// fit: the window shows the width of the current word, for a word that more text follows (the
+// English hero role, whose text after the word is .rot-after; global.css). A small inline script
+// measures the words once the fonts have loaded and sets their widths on the window's parent, so
+// the text after it can follow too. Without JS or when nothing moves, only the first word shows.
 interface Props {
   words: string[];
   fit?: boolean;
@@ -33,7 +34,10 @@ const loop = [...words, words[0]];
     for (const r of document.querySelectorAll('.rot-fit')) {
       const size = parseFloat(getComputedStyle(r).fontSize);
       r.querySelectorAll('b').forEach((b, i) =>
-        r.style.setProperty(`--w${i}`, `${b.offsetWidth / size}em`),
+        r.parentElement.style.setProperty(
+          `--w${i}`,
+          `${b.offsetWidth / size}em`,
+        ),
       );
     }
   });

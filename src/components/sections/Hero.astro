@@ -2,7 +2,9 @@
 // Hero from the final design (spec §6.1): no panel, the text straight on the page with the
 // portrait anchored bottom right over a soft jade glow, then a glass card with the technology
 // carousel. h1 = name only; the role line has a rotating word (aria-hidden, with the whole line
-// for screen readers). The big email opens a message with a subject. CV button, then LinkedIn and
+// for screen readers). When text follows the word (EN), it slides with it (.rot-after) and, below
+// 1024 px, goes on its own line, so the line count does not change with the word and nothing
+// below it jumps. The big email opens a message with a subject. CV button, then LinkedIn and
 // GitHub as icon buttons, named by aria-label and with the same text as tooltip (ui/Tooltip).
 // Below 1024 px the text keeps to 60 % beside a smaller portrait; below 768 px everything stacks,
 // text first and the portrait under it, and the CV button gets a row of its own. The text comes
@@ -29,6 +31,9 @@ const [before = '', after = ''] = hero.roleLine.split('{word}');
 if (!hero.roleLine.includes('{word}')) {
   throw new Error(`hero.roleLine (${lang}) needs a {word} placeholder`);
 }
+// The text after the word goes in its own span (.rot-after), apart from the space before it.
+const afterText = after.trimStart();
+const afterSpace = after.slice(0, after.length - afterText.length);
 
 const socialLinks = [
   {
@@ -52,7 +57,8 @@ const socialLinks = [
         <span aria-hidden="true">
           {before}
           <RotatingText words={hero.roleWords} fit={after !== ''} />
-          {after}
+          {afterSpace}
+          {afterText !== '' && <span class="rot-after">{afterText}</span>}
         </span>
       </p>
       <p class="sub lead">{hero.subtitle}</p>
@@ -234,6 +240,13 @@ const socialLinks = [
 
     .role {
       font-size: 2rem;
+    }
+
+    /* The longest word with the text after it no longer fits on one line, and the shorter ones
+       do: the text always goes on its own line instead, still. */
+    .rot-after {
+      display: block;
+      animation: none;
     }
 
     .box :global(.portrait) {
