@@ -261,11 +261,14 @@ const shotId = (i: number) => `moodnest-shot-${i + 1}`;
     padding: 3.5rem 3rem 2.25rem;
   }
 
+  /* overflow-wrap: with WCAG 1.4.12 spacing at 320 px the name and the grade label are wider
+     than the card, which clips them; they break instead (task 14). */
   .mood-name {
     margin: 1.25rem 0 0;
     color: var(--text);
     font: 700 4rem/1 var(--font-heading);
     letter-spacing: -0.03em;
+    overflow-wrap: anywhere;
   }
 
   .mood-summary {
@@ -291,6 +294,7 @@ const shotId = (i: number) => `moodnest-shot-${i + 1}`;
     font: 500 0.875rem/1.4 var(--font-mono);
     letter-spacing: 0.06em;
     text-transform: uppercase;
+    overflow-wrap: anywhere;
   }
 
   :global(.mood-repo) {

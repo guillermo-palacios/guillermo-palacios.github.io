@@ -286,6 +286,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     }
   }
 
+  /*
+   * Below 768 px the six cards would add six backdrop-filters at once on a phone: they take the
+   * glass fallback, the solid --solid, instead (spec §7.3, task 14).
+   */
   @media (max-width: 767px) {
     .cards {
       grid-template-columns: minmax(0, 1fr);
@@ -293,6 +297,9 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
 
     .wcard {
       padding: 1.375rem 1.25rem;
+      background-color: var(--solid);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
     }
   }
 </style>

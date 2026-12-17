@@ -1,6 +1,7 @@
 ---
 // Big email link from the design (.mailr in global.css): the address with an arrow, opening a
 // message with the subject from profile.mailSubject. Each place sets its own size via class.
+// The address may break after the @ when it does not fit (320 px, WCAG 1.4.12 spacing).
 import type { Locale } from '../../i18n/config';
 import { getContent, getMailHref } from '../../i18n/utils';
 import Icon from './Icon.astro';
@@ -13,9 +14,13 @@ interface Props {
 
 const { lang, iconSize = 22, class: className } = Astro.props;
 const { profile } = getContent(lang);
+const [user, domain] = profile.email.split('@');
 ---
 
 <a class:list={['mailr', className]} href={getMailHref(lang)}>
-  {profile.email}
+  <span>
+    {user}@<wbr />
+    {domain}
+  </span>
   <Icon name="arrowUpRight" size={iconSize} />
 </a>

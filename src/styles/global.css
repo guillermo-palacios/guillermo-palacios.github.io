@@ -395,83 +395,69 @@
     cursor: grabbing;
   }
 
-  /* Rotating words (ui/RotatingText): a one-line window over a column of words. */
+  /*
+   * Rotating words (ui/RotatingText): the words share one grid cell, so the window takes the size
+   * of the biggest one, and each word slides up through it in turn, staggered by its index (--k):
+   * rot3 shows 3 words in 9 s and rot7 7 words in 17 s. A word leaves upwards, waits hidden and
+   * comes back from below. The window follows the line height, and a word wraps when the window
+   * is narrower than it, so text-spacing overrides (WCAG 1.4.12) cut nothing (task 14). Each word
+   * sits at the bottom of the window, on the line of the text around it.
+   */
   @keyframes rot3 {
     0%,
-    28% {
+    28.333% {
       transform: translateY(0);
     }
-    33%,
-    61% {
-      transform: translateY(-25%);
+    33.333% {
+      transform: translateY(-100%);
+      animation-timing-function: step-end;
     }
-    66%,
-    94% {
-      transform: translateY(-50%);
+    95% {
+      transform: translateY(100%);
     }
     100% {
-      transform: translateY(-75%);
+      transform: translateY(0);
     }
   }
 
   @keyframes rot7 {
     0%,
-    11.71% {
+    11.714% {
       transform: translateY(0);
     }
-    14.29%,
-    26% {
-      transform: translateY(-12.5%);
+    14.286% {
+      transform: translateY(-100%);
+      animation-timing-function: step-end;
     }
-    28.57%,
-    40.29% {
-      transform: translateY(-25%);
-    }
-    42.86%,
-    54.57% {
-      transform: translateY(-37.5%);
-    }
-    57.14%,
-    68.86% {
-      transform: translateY(-50%);
-    }
-    71.43%,
-    83.14% {
-      transform: translateY(-62.5%);
-    }
-    85.71%,
-    97.43% {
-      transform: translateY(-75%);
+    97.429% {
+      transform: translateY(100%);
     }
     100% {
-      transform: translateY(-87.5%);
+      transform: translateY(0);
     }
   }
 
   .rot {
-    display: inline-block;
-    height: 1.15em;
+    display: inline-grid;
     overflow: hidden;
+    line-height: 1.15em;
     vertical-align: bottom;
   }
 
-  .rot > span {
+  .rot > b {
     display: flex;
-    flex-direction: column;
+    grid-area: 1 / 1;
+    align-items: flex-end;
+    color: var(--accent);
+    white-space: normal;
     animation: rot3 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
+    animation-delay: calc((var(--k) - 3) * 3s);
   }
 
-  .rot-7 > span {
+  .rot-7 > b {
     animation-name: rot7;
     animation-duration: 17s;
-  }
-
-  .rot > span > b {
-    display: block;
-    height: 1.15em;
-    line-height: 1.15em;
-    color: var(--accent);
-    white-space: nowrap;
+    animation-delay: calc((var(--k) - 7) * 17s / 7);
   }
 
   /*
@@ -483,15 +469,15 @@
    */
   @keyframes rot3-fit {
     0%,
-    28% {
+    28.333% {
       clip-path: inset(0 calc(var(--wm) - var(--w0)) 0 0);
     }
-    33%,
-    61% {
+    33.333%,
+    61.667% {
       clip-path: inset(0 calc(var(--wm) - var(--w1)) 0 0);
     }
-    66%,
-    94% {
+    66.667%,
+    95% {
       clip-path: inset(0 calc(var(--wm) - var(--w2)) 0 0);
     }
     100% {
@@ -501,15 +487,15 @@
 
   @keyframes rot3-after {
     0%,
-    28% {
+    28.333% {
       transform: translateX(calc(var(--w0) - var(--wm)));
     }
-    33%,
-    61% {
+    33.333%,
+    61.667% {
       transform: translateX(calc(var(--w1) - var(--wm)));
     }
-    66%,
-    94% {
+    66.667%,
+    95% {
       transform: translateX(calc(var(--w2) - var(--wm)));
     }
     100% {
@@ -531,12 +517,10 @@
     animation: rot3-after 9s cubic-bezier(0.7, 0, 0.3, 1) infinite;
   }
 
-  .rot-fit > span {
-    align-items: flex-start;
-  }
-
-  .rot-fit > span > b {
-    width: max-content;
+  /* Measured widths: each word keeps its own width and one line. */
+  .rot-fit > b {
+    justify-self: start;
+    white-space: nowrap;
   }
 
   /*
@@ -592,8 +576,7 @@
     animation: indet 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
   }
 
-  :root[data-motion='paused']
-    :is(.rot, .rot > span, .rot-after, .ldot, .indet i) {
+  :root[data-motion='paused'] :is(.rot, .rot > b, .rot-after, .ldot, .indet i) {
     animation-play-state: paused;
   }
 
@@ -615,11 +598,11 @@
       mask-image: none;
     }
 
-    & :is(.dup, .mq-x, .rot > span > b:not(:first-child)) {
+    & :is(.dup, .mq-x, .rot > b:not(:first-child)) {
       display: none;
     }
 
-    & :is(.rot, .rot > span, .rot-after, .ldot, .indet i) {
+    & :is(.rot, .rot > b, .rot-after, .ldot, .indet i) {
       animation: none;
     }
 
@@ -647,11 +630,11 @@
       mask-image: none;
     }
 
-    :is(.dup, .mq-x, .rot > span > b:not(:first-child)) {
+    :is(.dup, .mq-x, .rot > b:not(:first-child)) {
       display: none;
     }
 
-    :is(.rot, .rot > span, .rot-after, .ldot, .indet i) {
+    :is(.rot, .rot > b, .rot-after, .ldot, .indet i) {
       animation: none;
     }
 
@@ -687,10 +670,11 @@
     padding: 0 1rem;
   }
 
+  /* The label wraps instead of being cut by the button's overflow when it does not fit (WCAG
+     1.4.12 spacing at 320 px). */
   .brp .b {
     flex: 1;
     padding: 0 1.125rem;
-    white-space: nowrap;
   }
 
   .brp .c {
@@ -856,11 +840,14 @@
     background: var(--accent);
   }
 
+  /* overflow-wrap: with WCAG 1.4.12 spacing at 320 px, "accesibilidad" is wider than the
+     statement's card (task 14). */
   .h2x {
     margin: 0.875rem 0 0;
     color: var(--text);
     font: 700 3rem/1.1 var(--font-heading);
     letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
   }
 
   .h3 {

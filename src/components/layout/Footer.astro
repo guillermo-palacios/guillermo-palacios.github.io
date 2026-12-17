@@ -32,6 +32,8 @@ const CREDITS_SECTION = 'portfolio';
 const { lang, page } = Astro.props;
 const { footer, profile, ui } = getContent(lang);
 const mailHref = getMailHref(lang);
+// The address may break after the @ when it does not fit (320 px, WCAG 1.4.12 spacing).
+const [emailUser, emailDomain] = profile.email.split('@');
 
 const contactLinks = [
   { href: mailHref, label: footer.email, icon: 'mail' },
@@ -60,7 +62,10 @@ const contactLinks = [
         </div>
         <a class="email hit" href={mailHref}>
           <Icon name="mail" size={16} />
-          {profile.email}
+          <span>
+            {emailUser}@<wbr />
+            {emailDomain}
+          </span>
         </a>
         <p class="credits">
           {footer.credits}{' '}

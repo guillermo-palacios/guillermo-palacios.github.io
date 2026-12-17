@@ -5,7 +5,8 @@
 // design. The panel is a full-width glass sheet right under the bar, in the top layer, so it
 // covers the page instead of pushing it down. Below 768 px it also holds the CV button, which no
 // longer fits in the bar. The button's tooltip (ui/Tooltip) shows its name; the wrapper hides
-// the button from 1024 px.
+// the button from 1024 px. Without the Popover API (Safari before 17) the panel stays hidden and
+// the script opens and closes it (task 14).
 import type { Locale, PageId } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
 import Icon from '../ui/Icon.astro';
@@ -68,6 +69,23 @@ const { ui } = getContent(lang);
     }
   }
 
+  /*
+   * Without the Popover API (Safari before 17) the popover attribute does nothing and the panel
+   * would sit open over the page. It stays hidden until the script's fallback sets data-open, and
+   * takes the solid background, as nested glass. The section links are in the footer too.
+   */
+  @supports not selector(:popover-open) {
+    .panel {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background-color: var(--solid);
+    }
+
+    .panel:not([data-open]) {
+      display: none;
+    }
+  }
+
   @media (max-width: 767px) {
     /* The grid gap (4 px) plus the design's 6 px margin above the button. */
     .panel-cv {
@@ -79,13 +97,36 @@ const { ui } = getContent(lang);
 
 <script>
   // Close the menu after jumping to a section, and when focus leaves it for the page.
+  // Without the Popover API (Safari before 17) the button toggles data-open, which the CSS shows,
+  // with aria-expanded in step, and Esc closes the panel and returns focus to the button.
   const menu = document.getElementById('mobile-menu');
-  const toggle = document.querySelector('[popovertarget="mobile-menu"]');
+  const toggle = document.querySelector<HTMLElement>(
+    '[popovertarget="mobile-menu"]',
+  );
+  const native = 'popover' in HTMLElement.prototype;
 
-  if (menu) {
+  if (menu && toggle) {
+    const show = (open: boolean) => {
+      menu.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    };
+    const hide = () => (native ? menu.hidePopover() : show(false));
+
+    if (!native) {
+      show(false);
+      toggle.addEventListener('click', () =>
+        show(!menu.hasAttribute('data-open')),
+      );
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menu.hasAttribute('data-open')) {
+          show(false);
+          toggle.focus();
+        }
+      });
+    }
     menu.addEventListener('click', (event) => {
       if (event.target instanceof Element && event.target.closest('a')) {
-        menu.hidePopover();
+        hide();
       }
     });
     // Stays open when focus goes nowhere (relatedTarget is null after a click on a non-focusable
@@ -96,7 +137,7 @@ const { ui } = getContent(lang);
         relatedTarget !== toggle &&
         !menu.contains(relatedTarget)
       ) {
-        menu.hidePopover();
+        hide();
       }
     });
   }

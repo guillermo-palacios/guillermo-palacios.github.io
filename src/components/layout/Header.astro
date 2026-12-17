@@ -101,6 +101,18 @@ const isHome = page === 'home';
   }
 
   /*
+   * Dark theme only: whatever scrolls under the glass bar (the ribbon's bright cores, the light
+   * MoodNest screenshots) pulled the current language down to 3.09:1 (task 14). Its tint goes
+   * over --solid instead of the glass, so it no longer depends on what is behind. The footer's
+   * group passes without it.
+   */
+  :global(:root:not([data-theme='light']))
+    .bar
+    :global(.lang a[aria-current='page']) {
+    background: color-mix(in srgb, var(--accent) 14%, var(--solid));
+  }
+
+  /*
    * Not in the design: from 1024 to 1180 px the full bar does not fit (ES needs 1102 px of bar,
    * 992 px at 1024), so the name hides as it does below 768 px (approved in R2).
    */

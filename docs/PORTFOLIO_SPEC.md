@@ -213,7 +213,7 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 - Fallback sólido bajo `@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)`.
 - **Reglas:**
   - Blur máximo 16 px y sin glass anidado.
-  - No más de 8 elementos con `backdrop-filter` visibles a la vez: Stack muestra 6 tarjetas más la cabecera. Vale para el MVP; el rendimiento en móvil se mide en la tarea 14.
+  - No más de 8 elementos con `backdrop-filter` visibles a la vez: Stack muestra 6 tarjetas más la cabecera. Por debajo de 768 px, las tarjetas de Stack llevan el fondo sólido `--solid` en lugar de `backdrop-filter` (tarea 14).
   - Alfa de `--glass-bg` no inferior a 0,55.
 
 ### 7.4 Tipografía
@@ -242,15 +242,15 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 Objetivos de trabajo, no cifras garantizadas:
 - Lighthouse ≥ 95 en Performance, Accessibility, Best Practices y SEO, en móvil y escritorio.
 - LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
-- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
+- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`, y en la tarea 14, que añade al menú móvil un fallback para navegadores sin Popover API; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
 
   | Página | Sin comprimir | Con gzip, script a script |
   |---|---|---|
-  | `/es/` | 5803 B | 3126 B |
-  | `/en/` | 6145 B | 3357 B |
-  | Declaración de accesibilidad | 1581 B | 1029 B |
+  | `/es/` | 6117 B | 3280 B |
+  | `/en/` | 6459 B | 3512 B |
+  | Declaración de accesibilidad | 1895 B | 1170 B |
 
-  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 416 B, menú móvil 321 B, botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
+  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 416 B, menú móvil 635 B (321 B más el fallback para Safari anterior a 17), botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
   - Supera el objetivo inicial de 2 KB: el exceso viene de los carruseles, la galería y el botón de pausa del rediseño.
   - Cualquier script nuevo se mide y se anota aquí.
 - Imágenes AVIF/WebP con `width`/`height` y `srcset`; hero con `fetchpriority="high"`; capturas con `loading="lazy"`.

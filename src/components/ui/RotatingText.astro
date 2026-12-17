@@ -1,6 +1,6 @@
 ---
-// Rotating words from the design (.rot in global.css): a one-line window over the words, with
-// the first one repeated at the end so the loop closes. Hidden from assistive technology: the
+// Rotating words from the design (.rot in global.css): a window where the words take turns, all
+// in the same grid cell, each delayed by its index (--k). Hidden from assistive technology: the
 // caller gives the whole sentence in a visually hidden text next to it.
 // Only the design's two sizes exist: 3 words (9 s) and 7 words (17 s).
 // fit: the window shows the width of the current word, for a word that more text follows (the
@@ -16,18 +16,15 @@ const { words, fit = false } = Astro.props;
 if (words.length !== 3 && words.length !== 7) {
   throw new Error(`RotatingText needs 3 or 7 words, got ${words.length}`);
 }
-const loop = [...words, words[0]];
 ---
 
 <span
   class:list={['rot', { 'rot-7': words.length === 7, 'rot-fit': fit }]}
   aria-hidden="true"
 >
-  <span>
-    {loop.map((word) => (
-      <b>{word}</b>
-    ))}
-  </span>
+  {words.map((word, k) => (
+    <b style={`--k: ${k}`}>{word}</b>
+  ))}
 </span>
 {fit && <script is:inline>
   document.fonts.ready.then(() => {

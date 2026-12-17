@@ -42,7 +42,7 @@ const titleId = `${SECTION_ID}-title`;
   <div class="tfan">
     {ai.phases.map(({ name, items, link }, i) => (
       <article
-        class="tkt glass"
+        class:list={['tkt glass', { 'tkt-link': link }]}
         style={`--i: ${i}; --tilt: ${TILT[i] ?? 0}deg; z-index: ${i + 1}`}
       >
         <div class="tkt-body">
@@ -262,6 +262,21 @@ const titleId = `${SECTION_ID}-title`;
   @media (prefers-reduced-motion: reduce) {
     .tkt {
       transition: none;
+    }
+  }
+
+  /*
+   * Below about 1208 px the fan is narrower than four tickets side by side, so each ticket covers
+   * the end of the previous one's lines. The ticket with the link wraps its text before the next
+   * ticket's edge, so nothing covers the link (task 14). The overlap is (4 tickets + 2 gutters -
+   * the window) / 3; the body padding and 0.5rem of slack for the tilt and a scrollbar remain.
+   */
+  @media (min-width: 1024px) {
+    .tkt-link .bl {
+      padding-right: max(
+        0px,
+        (4 * 18.75rem + 2 * var(--gutter) - 100vw) / 3 - 0.5rem
+      );
     }
   }
 
