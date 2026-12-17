@@ -3,7 +3,8 @@ import type { Locale } from './i18n/config';
 
 export const SITE_URL = 'https://guillermo-palacios.github.io';
 
-// Keep false until pre-launch (task 17): emits robots noindex and an empty sitemap.
+// Keep false until pre-launch (task 17): emits robots noindex, no sitemap and a robots.txt that
+// does not name one (pages/robots.txt.ts). true turns all three around.
 export const SITE_INDEXABLE = false;
 
 // CV PDFs in public/cv/; each page links to the one in its own language.

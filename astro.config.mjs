@@ -3,7 +3,22 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { SITE_INDEXABLE, SITE_URL } from './src/config.ts';
-import { DEFAULT_LOCALE, LOCALES } from './src/i18n/config.ts';
+import { DEFAULT_LOCALE, LOCALES, PAGE_SLUGS } from './src/i18n/config.ts';
+import { getAlternates } from './src/i18n/utils.ts';
+
+// Sitemap entries: each page of PAGE_SLUGS in every locale, with the same hreflang alternates as
+// its <head> (x-default included). The integration's own i18n option pairs URLs by path, and the
+// statement's slug differs between locales. The "/" redirect and the 404 are left out.
+const alternatesByUrl = new Map(
+  Object.keys(PAGE_SLUGS).flatMap((page) => {
+    const alternates = getAlternates(
+      /** @type {keyof typeof PAGE_SLUGS} */ (page),
+    );
+    return alternates
+      .filter(({ hreflang }) => hreflang !== 'x-default')
+      .map(({ href }) => [href, alternates]);
+  }),
+);
 
 export default defineConfig({
   site: SITE_URL,
@@ -19,7 +34,13 @@ export default defineConfig({
   integrations: [
     sitemap({
       // No URLs are advertised while the site is noindex.
-      filter: () => SITE_INDEXABLE,
+      filter: (page) => SITE_INDEXABLE && alternatesByUrl.has(page),
+      serialize: (item) => ({
+        ...item,
+        links: (alternatesByUrl.get(item.url) ?? []).map(
+          ({ hreflang, href }) => ({ lang: hreflang, url: href }),
+        ),
+      }),
     }),
   ],
   vite: {

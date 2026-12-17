@@ -27,7 +27,6 @@ public/
   cv/guillermo-palacios-garcia-cv-es.pdf, -en.pdf
   og/og-es.png, og-en.png (1200 × 630)
   favicon.svg, favicon.ico, apple-touch-icon.png, THIRD-PARTY-NOTICES.txt
-  (pendiente: robots.txt en la tarea 17)
 src/
   config.ts             # SITE_URL, SITE_INDEXABLE = false, CV_PATHS, OG_IMAGES
   assets/portrait/  assets/moodnest/
@@ -41,7 +40,7 @@ src/
   i18n/       config.ts (LOCALES, PAGE_SLUGS), utils.ts
   layouts/    BaseLayout.astro
   pages/      [lang]/index.astro, [lang]/[a11y].astro (declaración), index.astro (redirección),
-              404.astro (bilingüe)
+              404.astro (bilingüe), robots.txt.ts (según SITE_INDEXABLE)
   scripts/    theme-toggle.ts, marquee.ts, accordion.ts, coverflow.ts, motion-toggle.ts, tooltip.ts
   styles/     global.css, fonts.css
 ```
@@ -303,6 +302,11 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - Sitemap configurado con i18n y `dist/` con las URLs de `/es/` y `/en/`.
   - Revisar y reescribir la declaración de accesibilidad con el resultado de la auditoría (tarea 14); es lo último antes del lanzamiento.
   *Acepta:* los siete puntos verificados y el sitio indexable en producción.
+  *Preparado en `chore/pre-launch-prep`, con `SITE_INDEXABLE` todavía en `false`:*
+  - `robots.txt` sale de `src/pages/robots.txt.ts`: siempre permite rastrear, porque una página bloqueada no deja ver su `noindex`, y solo con `true` añade `Sitemap:` con `sitemap-index.xml`. El sitemap (`astro.config.mjs`) lista las cuatro páginas con los mismos `hreflang` que su `<head>`, `x-default` incluido; la integración no puede emparejarlas sola porque la declaración cambia de slug. Quedan fuera la redirección de `/` y la 404. Probado en local con `true`, sin commitearlo: `robots.txt` con la línea `Sitemap`, `sitemap-0.xml` con las cuatro URLs y sus alternates, y sin `noindex` salvo en la 404. Con `false`, sin sitemap ni línea `Sitemap`.
+  - `TODO` en `dist/`: solo quedan los de las métricas de Lighthouse, en `/es/` y `/en/` (tarea 16).
+  - `/en/` y `/en/accessibility/` enlazan `cv-en.pdf`, que está en inglés. Los repositorios de MoodNest y del portfolio responden 200 sin sesión y son públicos; el del portfolio coincide con el `origin` de git.
+  - Pendiente para el lanzamiento: poner `SITE_INDEXABLE` en `true`, la revisión manual de los PDF y la reescritura de la declaración. Esta ya tiene desfasada la limitación del menú en Safari anterior a 17, que se corrigió en la tarea 14.
 
 ## Verificación global
 `npm run lint && npm run check && npm run build && npm run preview`. Después: axe y Lighthouse (móvil y escritorio, los dos temas) sobre `/es/` y `/en/`, navegación solo con teclado, 320 px, zoom al 200 % y una pasada sin `backdrop-filter`.
