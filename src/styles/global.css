@@ -41,7 +41,9 @@
   --bg: #dde8e3;
   --text: #08130f;
   --muted: #2e4239;
-  --accent: #046c4e;
+  /* Darker than the design's #046c4e (task 13): accent text on its own 14 % tint over glass
+     (Education status, current language) fell to 3.90:1. --btn-bg keeps the design value. */
+  --accent: #006043;
   --btn-bg: #046c4e;
   --btn-fg: #ffffff;
   --glass-bg: rgba(250, 253, 251, 0.6);

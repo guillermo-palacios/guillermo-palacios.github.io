@@ -26,20 +26,24 @@ const { lang, page = 'home', meta = getContent(lang).meta } = Astro.props;
 <html lang={lang}>
   <head>
     {/*
-     * Anti-flicker (< 300 B, first in <head>): sets data-theme on <html> before the first paint.
-     * Until task 13 it forces dark unless the visitor saved a manual choice; matchMedia
-     * (prefers-color-scheme) is not read yet. data-theme also reveals ThemeToggle and
-     * MotionToggle, so both stay hidden without JS. A saved pause (MotionToggle) is restored
-     * here too, so nothing starts moving before it applies.
+     * Anti-flicker (first in <head>): sets data-theme on <html> before the first paint. It follows
+     * prefers-color-scheme unless the visitor saved a manual choice, which wins; with storage
+     * blocked it stays on the system theme. Without JS, :root (dark) applies. data-theme also
+     * reveals ThemeToggle and MotionToggle, so both stay hidden without JS. A saved pause
+     * (MotionToggle) is restored here too, so nothing starts moving before it applies.
      */}
     <script is:inline>
       {
         const d = document.documentElement.dataset;
+        const s = matchMedia('(prefers-color-scheme: light)').matches
+          ? 'light'
+          : 'dark';
         try {
-          d.theme = localStorage.theme === 'light' ? 'light' : 'dark';
+          const t = localStorage.theme;
+          d.theme = t === 'light' || t === 'dark' ? t : s;
           if (localStorage.motion === 'paused') d.motion = 'paused';
         } catch {
-          d.theme = 'dark';
+          d.theme = s;
         }
       }
     </script>

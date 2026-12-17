@@ -182,7 +182,7 @@ Valores del diseño final: `.t-dark` es `:root` y `.t-light`, con la sobrescritu
 | `--bg` | `#060A09` | `#DDE8E3` |
 | `--text` | `#EAF2EF` | `#08130F` |
 | `--muted` | `#A9BDB6` | `#2E4239` |
-| `--accent` (texto, enlaces, iconos) | `#34D399` | `#046C4E` |
+| `--accent` (texto, enlaces, iconos) | `#34D399` | `#006043` (el diseño trae `#046C4E`; ver nota) |
 | Botón primario (`--btn-bg`, `--btn-fg`) | fondo `#34D399`, texto `#04120C` | fondo `#046C4E`, texto `#FFFFFF` |
 | Foco | anillo 2 px `--accent`, offset 2 px | igual |
 | `--glass-bg` | `rgba(10,16,14,0.55)` | `rgba(250,253,251,0.60)` |
@@ -193,6 +193,8 @@ Valores del diseño final: `.t-dark` es `:root` y `.t-light`, con la sobrescritu
 | `--todo`, `--todo-bg` (marcas `TODO`) | `#FBBF24`, `rgba(251,191,36,0.12)` | `#92400E`, `rgba(180,83,9,0.10)` |
 | `--rb1` … `--rb7` (cinta) | `#34D399 #0F766E #10B981 #065F46 #2DD4BF #047857 #34D399` | `#0D9488 #34D399 #059669 #2DD4BF #047857 #10B981 #14B8A6` |
 | `--ribbon-opacity` | `1` | `0.9` |
+
+*Nota (tarea 13):* en claro, `--accent` se oscurece de `#046C4E` a `#006043`, el candidato más claro que pasa. Con el valor del diseño, el texto de acento sobre su propio tinte al 14 % y sobre cristal se quedaba entre 3,90 y 4,49:1: el estado de Formación, el idioma actual de la cabecera y del footer, el enlace de una ficha de IA y la etiqueta de Este portfolio. Con `#006043`, el mínimo medido es 4,53. El botón primario sigue con `--btn-bg` `#046C4E` (6,44:1 con blanco).
 
 La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se mide en su peor punto (§8). El tema se define con `:root` y `:root[data-theme="light"]`.
 
@@ -240,21 +242,20 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 Objetivos de trabajo, no cifras garantizadas:
 - Lighthouse ≥ 95 en Performance, Accessibility, Best Practices y SEO, en móvil y escritorio.
 - LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
-- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
+- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
 
   | Página | Sin comprimir | Con gzip, script a script |
   |---|---|---|
-  | `/es/` | 5670 B | 3073 B |
-  | `/en/` | 6012 B | 3304 B |
-  | Declaración de accesibilidad | 1448 B | 976 B |
+  | `/es/` | 5803 B | 3126 B |
+  | `/en/` | 6145 B | 3357 B |
+  | Declaración de accesibilidad | 1581 B | 1029 B |
 
-  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), menú móvil 321 B, anti-parpadeo 283 B, botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
+  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 416 B, menú móvil 321 B, botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
   - Supera el objetivo inicial de 2 KB: el exceso viene de los carruseles, la galería y el botón de pausa del rediseño.
   - Cualquier script nuevo se mide y se anota aquí.
 - Imágenes AVIF/WebP con `width`/`height` y `srcset`; hero con `fetchpriority="high"`; capturas con `loading="lazy"`.
 - Iconos en SVG inline. Script inline mínimo en `<head>` para aplicar el tema sin parpadeo.
 - Tema: sigue `prefers-color-scheme` por defecto, toggle manual guardado en `localStorage`.
-  - *Nota temporal:* hasta la tarea 13 de `docs/PLAN.md` (pulido del tema claro), el tema se fuerza a oscuro salvo elección manual, para no mostrar un tema claro a medio pulir. En la tarea 13 se activa `prefers-color-scheme` y se elimina esta nota.
 
 ## 10. Calidad de código y control de versiones
 

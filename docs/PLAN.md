@@ -68,15 +68,15 @@ src/
   - `--container-section` (`max-w-section`, 72rem = 1152 px) para el hero y las secciones.
   - Hasta R5, el hero y las tarjetas viejas siguen con `--section-gutter` (`--header-gap` más 4rem desde `lg`).
   - La cabecera es sticky (`--header-top`, `--header-h`) y `--scroll-offset` deja las anclas 1rem por debajo de ella.
-- **Tema:** `:root` es oscuro. Hasta la tarea 13 el script fuerza oscuro salvo elección manual, para no mostrar un tema claro a medio pulir. Desde la tarea 13 se sigue `prefers-color-scheme` y luego la elección guardada, como pide §9. La desviación temporal queda anotada en la spec (tarea 2).
-- **Anti-parpadeo:** `<script is:inline>` al principio del `<head>` (menos de 300 B). Lee `localStorage` dentro de `try/catch` y pone `data-theme` antes del primer pintado. Descartado: un script de módulo, que se ejecuta después de pintar y produce parpadeo.
+- **Tema:** `:root` es oscuro, y es lo que se ve sin JS. Desde la tarea 13, el script sigue `prefers-color-scheme` salvo que haya una elección guardada, que manda (spec §9). Hasta entonces forzaba oscuro salvo elección manual.
+- **Anti-parpadeo:** `<script is:inline>` al principio del `<head>` (416 B). Lee `matchMedia` y, dentro de `try/catch`, `localStorage`; pone `data-theme` antes del primer pintado. Si el almacenamiento está bloqueado, se queda el tema del sistema. Descartado: un script de módulo, que se ejecuta después de pintar y produce parpadeo.
 
 ## 4. Componentes
 JS medido al cerrar el rediseño (R12), sin comprimir:
 
 | Componente | Responsabilidad | JS |
 |---|---|---|
-| BaseLayout | `lang`, `page` y `meta`; SeoHead, preload de fuentes, anti-parpadeo (tema y pausa guardados), cinta, landmarks y `<main id="main">` | 283 B |
+| BaseLayout | `lang`, `page` y `meta`; SeoHead, preload de fuentes, anti-parpadeo (tema del sistema o guardado y pausa guardada), cinta, landmarks y `<main id="main">` | 416 B |
 | SeoHead | title, description, canonical y hreflang de cada página, OG, favicon, robots | — |
 | SkipLink | Saltar al contenido | — |
 | PageBackground | Cinta SVG decorativa detrás de todo el contenido | — |
@@ -104,7 +104,7 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 - **MobileMenu con Popover API.** Descartado: un script propio con `aria-expanded`, que reimplementa Esc y el foco. Descartado: `<details>`, que no se cierra con Esc ni al pulsar fuera.
 - **Sin React.** Descartado `@astrojs/react` para el toggle: unos 45 KB de runtime sin necesidad.
 - **Icon:** mapa TypeScript de paths SVG (copiados de Tabler Icons v3.49.0, MIT, sin instalar el paquete).
-- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, y en `fix/ajustes-2`, que añade los tooltips y quita el salto del rol en EN): 5670 B en `/es/`, 6012 B en `/en/` y 1448 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
+- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, en `fix/ajustes-2`, que añade los tooltips y quita el salto del rol en EN, y en `feat/light-theme`, que hace que el anti-parpadeo lea `prefers-color-scheme`): 5803 B en `/es/`, 6145 B en `/en/` y 1581 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
 
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.
@@ -246,7 +246,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   *Incidencia:* `robots.txt` no existe, aunque §1 lo daba por hecho; pasa a la tarea 17.
 
 **Rediseño cerrado (R1–R12, 14 de diciembre de 2026).** Siguen las tareas 13–17.
-- [ ] **13. `feat/light-theme`**: pulir el tema claro y activar `prefers-color-scheme`; quitar la nota de §9.
+- [x] **13. `feat/light-theme`**: pulir el tema claro y activar `prefers-color-scheme`; quitar la nota de §9.
   *Acepta:* contraste ≥ 4,5:1 en los peores puntos de la cinta bajo el texto; axe limpio en claro.
   *Nota:* los tokens claros ya vienen del diseño final (R1).
   *Pendiente (medido en claro con fondos reales tras los velos de `fix/ribbon-contrast`, ES y EN, a 390, 768, 1024 y 1280):*
@@ -256,6 +256,17 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - Enlace «Este portfolio está diseñado…» / «This portfolio was designed…» de una ficha de IA, a 1024: 4,26 (p5 4,92); puede deberse al solape de las fichas.
   - Enlace del idioma actual en las preferencias del footer (con el estilo de la cabecera desde `fix/ajustes-1` y en vertical desde `fix/ajustes-2`, medido a 390 y 1280): en la declaración, a 390, 4,32 («ES» en `/es/accesibilidad/`) y 3,93 («EN» en `/en/accessibility/`). A 1280 y en la portada pasa (4,75–4,76). En oscuro pasa (mínimo 4,63).
   - No cuentan: los números 02 y 03 del acordeón (contorno decorativo, `aria-hidden`), el texto de los hitos cerrados, las fichas de IA solapadas y el chip bajo la máscara del borde del carrusel.
+  *Corrección (aprobada por Guillermo, que lo revisó en el navegador):*
+  - Los cinco fallos son texto en `--accent`: sobre su propio tinte al 14 % y sobre cristal. El `--accent` claro pasa de `#046C4E` a `#006043`, el candidato más claro que los hace pasar todos (`#006245` se queda en 4,44–4,47). Los candidatos se probaron inyectando el CSS, sin recompilar.
+  - `--btn-bg` sigue en `#046C4E` (6,44:1 con blanco). La etiqueta de Este portfolio pasa sin tocar su velo. El tema oscuro no cambia. Spec §7.2 actualizada.
+  *Medido después (build final, ES y EN, en los anchos donde fallaba):*
+  - Etiqueta: 5,31 / 5,34 a 390.
+  - Estado: «Finalizado» / «Completed», mín. 4,90; «Certificado» / «Certified», mín. 4,82.
+  - Idioma actual de la cabecera: mín. 4,55 en la portada y 4,53 en la declaración (a 1024). Margen justo: volver a medir si cambian el cristal o la cinta bajo la cabecera.
+  - Enlace de la ficha de IA: 5,07 / 5,03 a 1024.
+  - Idioma actual del footer en la declaración: 5,03 / 4,56 a 390. A 1024 también fallaba (4,12 en ES) y ahora da 4,78.
+  *Nota:* el anti-parpadeo sigue `prefers-color-scheme` sin elección guardada; con elección guardada, manda la elección; sin JS, oscuro. Se aplica antes de que exista `<body>`, así que no hay parpadeo: probado con 5 recargas con el sistema en claro. Pasa de 283 a 416 B; el JS total está actualizado en spec §9, §4 de este plan y CLAUDE.md. Nota temporal de §9 quitada. Sin scroll horizontal a 390 y 1280, en los dos temas.
+  *Pendiente:* axe en claro no se ha pasado aquí; va con la auditoría de la tarea 14, en los dos temas. La limitación de contraste de la declaración se reescribe en la tarea 17.
 - [ ] **14. `chore/a11y-audit`**, en los dos temas.
   *Acepta:* Lighthouse ≥ 95 ×4 en móvil y escritorio; axe limpio; zoom al 200 % y 320 px correctos; navegación solo con teclado.
   *Nota:* repetir en toda la web la comprobación de WCAG 1.4.12 (line-height 1,5; letter-spacing 0,12em; word-spacing 0,16em; 2em tras los párrafos), que en la tarea 7 solo se hizo en la cabecera.
