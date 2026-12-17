@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Guillermo Palacios · Software Engineer",
-    "description": "Portfolio of Guillermo Palacios García, Software Engineer. Backend, full-stack and AI-assisted development.",
-    "ogImage": "TODO: OG image (task 15)"
+    "description": "Portfolio of Guillermo Palacios García, Software Engineer: backend, full-stack and AI-assisted development with Java, Spring Boot, C#, .NET and React.",
+    "ogImageAlt": "Guillermo Palacios, Software Engineer, with the GP monogram on a dark background with a green ribbon."
   },
   "ui": {
     "skipLink": "Skip to main content",
@@ -415,7 +415,7 @@
   "a11y": {
     "meta": {
       "title": "Accessibility statement · Guillermo Palacios",
-      "description": "Accessibility goal of Guillermo Palacios García's portfolio, known limitations and how to report a problem."
+      "description": "Accessibility statement for Guillermo Palacios García's portfolio: the WCAG 2.2 AA goal, measures taken, known limitations and how to report a problem."
     },
     "title": "Accessibility statement",
     "backLink": "Back to the portfolio",
@@ -459,5 +459,10 @@
       "text": "14 December 2026",
       "iso": "2026-12-14"
     }
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "The address you opened does not exist or has changed.",
+    "link": "Go to the portfolio in English"
   }
 }

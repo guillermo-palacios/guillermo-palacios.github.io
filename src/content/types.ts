@@ -70,7 +70,8 @@ export interface SiteContent {
   meta: {
     title: string;
     description: string;
-    ogImage: string;
+    // Alternative text of the Open Graph image (config OG_IMAGES), shared by every page.
+    ogImageAlt: string;
   };
   ui: {
     skipLink: string;
@@ -344,5 +345,12 @@ export interface SiteContent {
       text: string;
       iso: string;
     };
+  };
+  // Bilingual 404 page (pages/404.astro): both languages on one page, each with a link to its
+  // home page; the <title> joins both titles.
+  notFound: {
+    title: string;
+    text: string;
+    link: string;
   };
 }

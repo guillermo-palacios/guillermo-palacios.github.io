@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "Guillermo Palacios · Ingeniero de Software",
-    "description": "Portfolio de Guillermo Palacios García, Ingeniero de Software. Backend, full-stack y desarrollo asistido por IA.",
-    "ogImage": "TODO: imagen OG (tarea 15)"
+    "description": "Portfolio de Guillermo Palacios García, Ingeniero de Software: desarrollo backend, full-stack y asistido por IA con Java, Spring Boot, C#, .NET y React.",
+    "ogImageAlt": "Guillermo Palacios, Ingeniero de Software, con el monograma GP sobre un fondo oscuro con una cinta verde."
   },
   "ui": {
     "skipLink": "Saltar al contenido principal",
@@ -423,7 +423,7 @@
   "a11y": {
     "meta": {
       "title": "Declaración de accesibilidad · Guillermo Palacios",
-      "description": "Objetivo de accesibilidad del portfolio de Guillermo Palacios García, limitaciones conocidas y cómo avisar de un problema."
+      "description": "Declaración de accesibilidad del portfolio de Guillermo Palacios García: objetivo WCAG 2.2 AA, medidas adoptadas, limitaciones conocidas y cómo avisar."
     },
     "title": "Declaración de accesibilidad",
     "backLink": "Volver al portfolio",
@@ -467,5 +467,10 @@
       "text": "14 de diciembre de 2026",
       "iso": "2026-12-14"
     }
+  },
+  "notFound": {
+    "title": "Página no encontrada",
+    "text": "La dirección que has abierto no existe o ha cambiado.",
+    "link": "Ir al portfolio en español"
   }
 }

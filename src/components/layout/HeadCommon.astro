@@ -1,0 +1,39 @@
+---
+// What every page's <head> carries, the 404 included: anti-flicker first, charset and viewport,
+// then the page's own tags (slot), the favicons and the font preloads.
+// Favicons: the GP monogram of the design (public/, raster files from scripts/make-favicons.mjs);
+// the SVG wins where supported, the ICO is the fallback.
+import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
+---
+
+{/*
+ * Anti-flicker (first in <head>): sets data-theme on <html> before the first paint. It follows
+ * prefers-color-scheme unless the visitor saved a manual choice, which wins; with storage
+ * blocked it stays on the system theme. Without JS, :root (dark) applies. data-theme also
+ * reveals ThemeToggle and MotionToggle, so both stay hidden without JS. A saved pause
+ * (MotionToggle) is restored here too, so nothing starts moving before it applies.
+ */}
+<script is:inline>
+  {
+    const d = document.documentElement.dataset;
+    const s = matchMedia('(prefers-color-scheme: light)').matches
+      ? 'light'
+      : 'dark';
+    try {
+      const t = localStorage.theme;
+      d.theme = t === 'light' || t === 'dark' ? t : s;
+      if (localStorage.motion === 'paused') d.motion = 'paused';
+    } catch {
+      d.theme = s;
+    }
+  }
+</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<slot />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="preload" href={soraWoff2} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={interWoff2} as="font" type="font/woff2" crossorigin />

@@ -1,12 +1,17 @@
 ---
-import { SITE_INDEXABLE } from '../../config';
+import { OG_IMAGES, OG_IMAGE_SIZE, SITE_INDEXABLE } from '../../config';
 import {
   LOCALES,
   OG_LOCALES,
   type Locale,
   type PageId,
 } from '../../i18n/config';
-import { getAbsoluteUrl, getAlternates, getPagePath } from '../../i18n/utils';
+import {
+  getAbsoluteUrl,
+  getAlternates,
+  getContent,
+  getPagePath,
+} from '../../i18n/utils';
 
 interface Props {
   lang: Locale;
@@ -20,14 +25,12 @@ const alternates = getAlternates(page);
 const otherOgLocales = LOCALES.filter((l) => l !== lang).map(
   (l) => OG_LOCALES[l],
 );
-// og:image is added in task 15. Favicons: the GP monogram of the design (public/, raster files
-// from scripts/make-favicons.mjs); the SVG wins where supported, the ICO is the fallback.
+// Every page of a language shares its Open Graph image (public/og/, from scripts/make-og.mjs).
+// The favicons are in HeadCommon, shared with the 404 page.
+const { ogImageAlt } = getContent(lang).meta;
 ---
 
 <title>{meta.title}</title>
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <meta name="description" content={meta.description} />
 {!SITE_INDEXABLE && <meta name="robots" content="noindex" />}
 <link rel="canonical" href={canonical} />
@@ -42,3 +45,9 @@ const otherOgLocales = LOCALES.filter((l) => l !== lang).map(
 {otherOgLocales.map((ogLocale) => (
   <meta property="og:locale:alternate" content={ogLocale} />
 ))}
+<meta property="og:image" content={getAbsoluteUrl(OG_IMAGES[lang])} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE_SIZE.height)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />

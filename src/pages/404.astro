@@ -1,0 +1,125 @@
+---
+// Bilingual 404 (GitHub Pages serves dist/404.html for any missing path): the page is in Spanish,
+// the default locale, and the English half carries lang="en". The site's look without its header
+// and footer, which link to pages of one language: the ribbon, a glass card with the monogram, a
+// single h1 with both titles and a button to each home page. Never indexed.
+import HeadCommon from '../components/layout/HeadCommon.astro';
+import PageBackground from '../components/layout/PageBackground.astro';
+import Icon from '../components/ui/Icon.astro';
+import Monogram from '../components/ui/Monogram.astro';
+import { LOCALES } from '../i18n/config';
+import { getContent, getPagePath } from '../i18n/utils';
+import '../styles/global.css';
+
+const { ui } = getContent('es');
+const blocks = LOCALES.map((lang) => ({ lang, ...getContent(lang).notFound }));
+const title = blocks.map((b) => b.title).join(' · ');
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <HeadCommon>
+      <title>{title}</title>
+      <meta name="robots" content="noindex" />
+    </HeadCommon>
+  </head>
+  <body>
+    <div class="page">
+      <PageBackground />
+      <main class="nf">
+        <div class="glass card">
+          <Monogram size={3.5} />
+          <div class="path" aria-hidden="true">
+            <span>{ui.pathPrefix}</span>404
+          </div>
+          <h1 class="h2x">
+            {blocks.map((b) => (
+              <span lang={b.lang === 'es' ? undefined : b.lang}>{b.title}</span>
+            ))}
+          </h1>
+          <div class="langs">
+            {blocks.map((b) => (
+              <div lang={b.lang === 'es' ? undefined : b.lang}>
+                <p class="body">{b.text}</p>
+                <a class="brp fill" href={getPagePath(b.lang)}>
+                  <span class="b">{b.link}</span>
+                  <span class="c">
+                    <Icon name="chevronRight" size={20} />
+                  </span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    position: relative;
+    min-height: 100vh;
+    overflow: clip;
+  }
+
+  .nf {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    min-height: 100vh;
+    place-items: center;
+    padding: 3rem var(--gutter);
+  }
+
+  .card {
+    width: 100%;
+    max-width: 50rem;
+    padding: 3rem 3.5rem;
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+
+  .path {
+    margin-top: 2rem;
+  }
+
+  /* One title per language, one under the other; the second one in the muted colour. */
+  h1 span {
+    display: block;
+  }
+
+  h1 span + span {
+    color: var(--muted);
+  }
+
+  .langs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+
+  .langs > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .langs .body {
+    flex: 1;
+  }
+
+  @media (max-width: 767px) {
+    .card {
+      padding: 1.75rem 1.25rem;
+      border-radius: 1.25rem;
+    }
+
+    .langs {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

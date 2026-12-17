@@ -22,23 +22,26 @@ Estructura al cerrar el rediseño (R12):
 scripts/
   optimize-images.mjs   # a mano: ContenidoMedia → src/assets (sharp, devDependency con la versión de Astro)
   make-favicons.mjs     # a mano: favicon.svg → favicon.ico y apple-touch-icon.png
+  make-og.mjs           # a mano, tras el build: imágenes OG con Edge headless (cinta de dist/, sharp)
 public/
   cv/guillermo-palacios-garcia-cv-es.pdf, -en.pdf
+  og/og-es.png, og-en.png (1200 × 630)
   favicon.svg, favicon.ico, apple-touch-icon.png, THIRD-PARTY-NOTICES.txt
-  (pendientes: og-es.png y og-en.png en la tarea 15; robots.txt en la tarea 17)
+  (pendiente: robots.txt en la tarea 17)
 src/
-  config.ts             # SITE_URL, SITE_INDEXABLE = false, CV_PATHS
+  config.ts             # SITE_URL, SITE_INDEXABLE = false, CV_PATHS, OG_IMAGES
   assets/portrait/  assets/moodnest/
   components/
     layout/   Header, Nav, MobileMenu, LanguageSwitcher, ThemeToggle, CvLink, SkipLink, SeoHead,
-              PageBackground, Footer, MotionToggle
+              HeadCommon, PageBackground, Footer, MotionToggle
     sections/ Hero, Experience, Projects, Stack, Ai, Education, Contact, A11yStatement
     ui/       Chip, Icon, MailLink, Marquee, Monogram, RepoLink, RotatingText, SectionHead, Todo,
               Tooltip
   content/    es.json, en.json, types.ts
   i18n/       config.ts (LOCALES, PAGE_SLUGS), utils.ts
   layouts/    BaseLayout.astro
-  pages/      [lang]/index.astro, [lang]/[a11y].astro (declaración), index.astro (redirección)
+  pages/      [lang]/index.astro, [lang]/[a11y].astro (declaración), index.astro (redirección),
+              404.astro (bilingüe)
   scripts/    theme-toggle.ts, marquee.ts, accordion.ts, coverflow.ts, motion-toggle.ts, tooltip.ts
   styles/     global.css, fonts.css
 ```
@@ -104,7 +107,7 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 - **MobileMenu con Popover API.** Descartado: un script propio con `aria-expanded`, que reimplementa Esc y el foco. Descartado: `<details>`, que no se cierra con Esc ni al pulsar fuera.
 - **Sin React.** Descartado `@astrojs/react` para el toggle: unos 45 KB de runtime sin necesidad.
 - **Icon:** mapa TypeScript de paths SVG (copiados de Tabler Icons v3.49.0, MIT, sin instalar el paquete).
-- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, en `fix/ajustes-2`, que añade los tooltips y quita el salto del rol en EN, en `feat/light-theme`, que hace que el anti-parpadeo lea `prefers-color-scheme`, y en `chore/a11y-audit`, que añade el fallback del menú): 6117 B en `/es/`, 6459 B en `/en/` y 1895 B en la declaración. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
+- **JS total** (todo inline; medido en R12 y de nuevo en `fix/ajustes-1`, que amplía la galería, en `fix/ajustes-2`, que añade los tooltips y quita el salto del rol en EN, en `feat/light-theme`, que hace que el anti-parpadeo lea `prefers-color-scheme`, en `chore/a11y-audit`, que añade el fallback del menú, y en `feat/seo-assets`, que comparte el anti-parpadeo con la 404): 6061 B en `/es/`, 6403 B en `/en/`, 1839 B en la declaración y 360 B en la 404. Supera el objetivo inicial de 2 KB por los carruseles, la galería y el botón de pausa del rediseño (spec §9).
 
 ## 5. Fuentes e imágenes
 - **Fuentes:** paquetes `@fontsource-variable/sora` e `inter`, pero con un `@font-face` propio que apunta solo al WOFF2 `latin` (`swap`). Preload de los dos archivos (importados con `?url`). Fallbacks `local('Arial')` con `size-adjust`, `ascent-override` y `descent-override` calculados y comentados; se verifican con el CLS. Descartado: la API `fonts` de Astro, porque la spec fija Fontsource. Descartado: Fontaine/Capsize, una dependencia más para dos números.
@@ -285,6 +288,10 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - Safari anterior a 17: sin Popover API, `@supports not selector(:popover-open)` oculta el panel y le da fondo sólido. El script del menú lo abre y cierra con `data-open` y `aria-expanded`, y Esc lo cierra y devuelve el foco al botón. Se ha probado en Chromium, quitando la API para simularlo, no en un Safari real. El menú pasa de 321 a 635 B.
 - [ ] **15. `feat/seo-assets`**: OG (según tu diseño) + revisión de la traducción EN. El favicon llega con el rediseño (R2).
   *Acepta:* OG válido en el depurador de LinkedIn; EN revisado por ti.
+  *Hecho en `feat/seo-assets` (textos pendientes de tu aprobación; falta el depurador de LinkedIn, que necesita el sitio desplegado, y tu revisión del EN):*
+  - Imagen OG por idioma, `public/og/og-es.png` y `og-en.png`, de 1200 × 630, generadas con `scripts/make-og.mjs`: fondo `--bg`, la cinta de la web en el lado derecho, el monograma, `hero.name` y `profile.role` en el acento. Contraste del texto sobre su fondo: 17,38 el nombre y 10,35 el rol. `SeoHead` emite `og:image` (URL absoluta), su tipo, `width`, `height`, `og:image:alt` (`meta.ogImageAlt`) y `twitter:card` `summary_large_image`.
+  - 404 bilingüe (`src/pages/404.astro`, `dist/404.html`): la cinta, una tarjeta de cristal con el monograma, un `h1` con los dos títulos (el inglés con `lang="en"`) y un botón a `/es/` y otro a `/en/`; siempre `noindex`. Sin cabecera ni pie, porque enlazan a páginas de un idioma. Comparte con `BaseLayout` lo común del `<head>` (`HeadCommon`: anti-parpadeo, favicons y precarga de fuentes). Contraste mínimo de sus textos: 6,95 en oscuro y 6,44 en claro; WCAG 1.4.12 a 320 y 1280 sin incidencias.
+  - Meta descriptions de unos 150 caracteres para las portadas y las declaraciones.
 - [ ] **16. `docs/metrics`**: Lighthouse real del sitio desplegado → JSON del proyecto 2.
   *Acepta:* cifras de una medición real, con el informe guardado.
 - [ ] **17. `chore/pre-launch`**:
@@ -301,4 +308,4 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
 `npm run lint && npm run check && npm run build && npm run preview`. Después: axe y Lighthouse (móvil y escritorio, los dos temas) sobre `/es/` y `/en/`, navegación solo con teclado, 320 px, zoom al 200 % y una pasada sin `backdrop-filter`.
 
 ## Pendientes (`TODO`, no bloquean hasta la tarea 17)
-OG · URLs · meta descriptions · frase opcional de la sección de IA (R7) · métricas · página 404 bilingüe (GitHub Pages sirve `404.html`).
+URLs · frase opcional de la sección de IA (R7) · métricas. Pendientes de tu aprobación (tarea 15): meta descriptions, alt de la imagen OG y textos de la 404.

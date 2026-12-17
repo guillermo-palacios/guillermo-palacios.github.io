@@ -242,15 +242,16 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 Objetivos de trabajo, no cifras garantizadas:
 - Lighthouse ≥ 95 en Performance, Accessibility, Best Practices y SEO, en móvil y escritorio.
 - LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
-- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`, y en la tarea 14, que añade al menú móvil un fallback para navegadores sin Popover API; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
+- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`, y en la tarea 14, que añade al menú móvil un fallback para navegadores sin Popover API, y en la tarea 15, que lleva el anti-parpadeo a un componente compartido con la 404, con menos sangría; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
 
   | Página | Sin comprimir | Con gzip, script a script |
   |---|---|---|
-  | `/es/` | 6117 B | 3280 B |
-  | `/en/` | 6459 B | 3512 B |
-  | Declaración de accesibilidad | 1895 B | 1170 B |
+  | `/es/` | 6061 B | 3280 B |
+  | `/en/` | 6403 B | 3512 B |
+  | Declaración de accesibilidad | 1839 B | 1170 B |
+  | 404 (solo el anti-parpadeo) | 360 B | 210 B |
 
-  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 416 B, menú móvil 635 B (321 B más el fallback para Safari anterior a 17), botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
+  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 360 B, menú móvil 635 B (321 B más el fallback para Safari anterior a 17), botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
   - Supera el objetivo inicial de 2 KB: el exceso viene de los carruseles, la galería y el botón de pausa del rediseño.
   - Cualquier script nuevo se mide y se anota aquí.
 - Imágenes AVIF/WebP con `width`/`height` y `srcset`; hero con `fetchpriority="high"`; capturas con `loading="lazy"`.

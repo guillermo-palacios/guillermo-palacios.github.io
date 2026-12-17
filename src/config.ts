@@ -11,3 +11,10 @@ export const CV_PATHS: Record<Locale, string> = {
   es: '/cv/guillermo-palacios-garcia-cv-es.pdf',
   en: '/cv/guillermo-palacios-garcia-cv-en.pdf',
 };
+
+// Open Graph images in public/og/ (scripts/make-og.mjs), one per language, and their size.
+export const OG_IMAGES: Record<Locale, string> = {
+  es: '/og/og-es.png',
+  en: '/og/og-en.png',
+};
+export const OG_IMAGE_SIZE = { width: 1200, height: 630 };
