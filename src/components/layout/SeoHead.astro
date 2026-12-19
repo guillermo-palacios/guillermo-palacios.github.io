@@ -50,6 +50,11 @@ const person =
 
 <title>{meta.title}</title>
 <meta name="description" content={meta.description} />
+{/* Google Search Console ownership check, as Google gave it. */}
+<meta
+  name="google-site-verification"
+  content="gCR7Unk1Dr0-tTa0mczqBHYdrFS_KY6o_IFA1SJ3p4c"
+/>
 {!SITE_INDEXABLE && <meta name="robots" content="noindex" />}
 {themeColors.map(({ scheme, color }) => (
   <meta
