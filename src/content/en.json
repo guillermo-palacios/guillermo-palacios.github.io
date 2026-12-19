@@ -443,7 +443,7 @@
         "Screens 320 pixels wide, the same as 400% zoom: no horizontal scrolling and no content lost.",
         "Text spacing (success criterion 1.4.12): with more line height and more space between letters, words and paragraphs, nothing is cut off or overlaps.",
         "Pausing animations (success criterion 2.2.2): the footer button stops everything that moves on its own, and the pause stays after reloading the page.",
-        "Contrast, measured against the real backgrounds in both themes: text reaches at least 4.5:1, except for some header links (see the limitations)."
+        "Contrast, measured against the real backgrounds in both themes: text reaches at least 4.5:1."
       ]
     },
     "measures": {
@@ -463,7 +463,6 @@
       "heading": "Known limitations",
       "items": [
         "Nobody has audited the site independently, and automated tools only find some of the problems, so there may be issues I don't know about yet.",
-        "The header is glass and stays at the top while you scroll. When something very light or very dark passes underneath (the MoodNest screenshots in the dark theme, the portrait in the light theme), some of its links drop below the minimum contrast of 4.5:1: the language switcher and, in the dark theme, \"Contact\" and \"Education\".",
         "It has not been tested with screen readers yet, in particular the carousels and the MoodNest screenshot gallery.",
         "It has not been tested in Safari, on a Mac, iPhone or iPad. For Safari versions earlier than 17, the mobile menu has a fallback that has only been tested by simulating it in another browser.",
         "The MoodNest screenshots show the interface in Spanish, also in the English version.",

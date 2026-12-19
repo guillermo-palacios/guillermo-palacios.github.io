@@ -17,6 +17,9 @@
   --btn-bg: #34d399;
   --btn-fg: #04120c;
   --glass-bg: rgba(10, 16, 14, 0.55);
+  /* The header bar's glass (layout/Header): the colour of --glass-bg at the lowest alpha with
+     which every header text keeps 4.5:1 at any scroll position (fix/header-contrast). */
+  --header-bg: rgba(10, 16, 14, 0.76);
   --glass-border: rgba(255, 255, 255, 0.12);
   --solid: #0e1513;
   --glow: rgba(52, 211, 153, 0.38);
@@ -47,6 +50,7 @@
   --btn-bg: #046c4e;
   --btn-fg: #ffffff;
   --glass-bg: rgba(250, 253, 251, 0.6);
+  --header-bg: rgba(250, 253, 251, 0.87);
   --glass-border: rgba(4, 90, 64, 0.22);
   --solid: #f7fbf9;
   --glow: rgba(4, 108, 78, 0.34);

@@ -101,9 +101,30 @@ const isHome = page === 'home';
   }
 
   /*
+   * The bar is sticky, so the whole page scrolls under its text: with --glass-bg, the light
+   * MoodNest screenshots (dark theme) and the portrait (light theme) pulled the language links
+   * and some nav links below 4.5:1. Its tint is --header-bg, the same colour as --glass-bg but
+   * more opaque (fix/header-contrast). Only the bar: the mobile menu panel, also .glass and
+   * inside the header, keeps --glass-bg. The solid fallbacks of .glass are repeated here, since
+   * this unlayered rule would win over them.
+   */
+  @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .bar {
+      background-color: var(--header-bg);
+    }
+  }
+
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .bar {
+      background-color: var(--solid);
+    }
+  }
+
+  /*
    * Dark theme only: whatever scrolls under the glass bar (the ribbon's bright cores, the light
    * MoodNest screenshots) pulled the current language down to 3.09:1 (task 14). Its tint goes
-   * over --solid instead of the glass, so it no longer depends on what is behind. The footer's
+   * over --solid instead of the glass, so it no longer depends on what is behind. Still needed
+   * with --header-bg: on the glass it would take an alpha of 0.82 instead of 0.76. The footer's
    * group passes without it.
    */
   :global(:root:not([data-theme='light']))

@@ -187,6 +187,7 @@ Valores del diseño final: `.t-dark` es `:root` y `.t-light`, con la sobrescritu
 | Botón primario (`--btn-bg`, `--btn-fg`) | fondo `#34D399`, texto `#04120C` | fondo `#046C4E`, texto `#FFFFFF` |
 | Foco | anillo 2 px `--accent`, offset 2 px | igual |
 | `--glass-bg` | `rgba(10,16,14,0.55)` | `rgba(250,253,251,0.60)` |
+| `--header-bg` (cristal de la barra de la cabecera; ver §7.3) | `rgba(10,16,14,0.76)` | `rgba(250,253,251,0.87)` |
 | `--glass-border` | `rgba(255,255,255,0.12)` | `rgba(4,90,64,0.22)` |
 | `--solid` (fallback del glass) | `#0E1513` | `#F7FBF9` |
 | `--glow` (brillo tras el retrato) | `rgba(52,211,153,0.38)` | `rgba(4,108,78,0.34)` |
@@ -216,6 +217,7 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
   - Blur máximo 16 px y sin glass anidado.
   - No más de 8 elementos con `backdrop-filter` visibles a la vez: Stack muestra 6 tarjetas más la cabecera. Por debajo de 768 px, las tarjetas de Stack llevan el fondo sólido `--solid` en lugar de `backdrop-filter` (tarea 14).
   - Alfa de `--glass-bg` no inferior a 0,55.
+  - **Barra de la cabecera:** como es sticky, por debajo de su texto pasa toda la página. Su cristal usa `--header-bg`, del mismo color que `--glass-bg` pero más opaco, con el alfa mínimo con el que todos sus textos pasan 4,5:1 en cualquier posición de scroll, en los dos temas, en `/` y `/en/`, a 390, 1024 y 1280 px (`fix/header-contrast`). El panel del menú móvil sigue con `--glass-bg`. En oscuro, el idioma actual mantiene su tinte sobre `--solid` (tarea 14): sin él necesitaría un alfa de 0,82.
 
 ### 7.4 Tipografía
 | Uso | Fuente | Pesos |
