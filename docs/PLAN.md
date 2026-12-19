@@ -311,6 +311,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - `TODO` en `dist/`: solo quedan los de las métricas de Lighthouse, en `/es/` y `/en/` (tarea 16).
   - `/en/` y `/en/accessibility/` enlazan `cv-en.pdf`, que está en inglés. Los repositorios de MoodNest y del portfolio responden 200 sin sesión y son públicos; el del portfolio coincide con el `origin` de git.
   - Pendiente para el lanzamiento: poner `SITE_INDEXABLE` en `true`, la revisión manual de los PDF y la reescritura de la declaración. Esta ya tiene desfasada la limitación del menú en Safari anterior a 17, que se corrigió en la tarea 14.
+  *Hecho en `chore/launch`:* `SITE_INDEXABLE = true`. En `dist/` no queda `noindex` en `/`, `/en/` ni en las dos declaraciones; lo llevan la 404 y las redirecciones de `/es/`. `robots.txt` tiene la línea `Sitemap`, y `sitemap-0.xml` lista las cuatro URLs con sus `hreflang`. Los únicos `TODO` del build son los de las métricas de Lighthouse en `/` y `/en/` (tarea 16). Siguen pendientes la revisión manual de los PDF y la reescritura de la declaración.
 
 ## Verificación global
 `npm run lint && npm run check && npm run build && npm run preview`. Después: axe y Lighthouse (móvil y escritorio, los dos temas) sobre `/es/` y `/en/`, navegación solo con teclado, 320 px, zoom al 200 % y una pasada sin `backdrop-filter`.

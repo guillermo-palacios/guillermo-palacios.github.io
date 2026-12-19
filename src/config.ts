@@ -3,9 +3,10 @@ import type { Locale } from './i18n/config';
 
 export const SITE_URL = 'https://guillermo-palacios.github.io';
 
-// Keep false until pre-launch (task 17): emits robots noindex, no sitemap and a robots.txt that
-// does not name one (pages/robots.txt.ts). true turns all three around.
-export const SITE_INDEXABLE = false;
+// true since launch (task 17): no robots noindex on the pages, the sitemap is built and
+// robots.txt names it (pages/robots.txt.ts). false turns all three around. The 404 and the old
+// /es/ redirect pages carry noindex either way.
+export const SITE_INDEXABLE = true;
 
 // CV PDFs in public/cv/; each page links to the one in its own language.
 export const CV_PATHS: Record<Locale, string> = {
