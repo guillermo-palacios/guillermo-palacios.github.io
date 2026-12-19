@@ -3,6 +3,9 @@
 // It also pauses on hover, while keyboard focus is inside its group (which becomes focusable),
 // off screen and with data-motion="paused" (the footer's pause button). With reduced motion it
 // does not start, and global.css shows the chips in static rows.
+// It starts after the load event, so nothing moves while the page loads, and it never reads the
+// layout itself: each row's width comes from a ResizeObserver, which reports it once the browser
+// has laid the page out (no forced reflow), and again when the fonts or the viewport change it.
 
 interface Drag {
   id: number;
@@ -15,6 +18,7 @@ interface Drag {
 
 interface Row {
   mt: HTMLElement;
+  first: Element;
   group: HTMLElement;
   x: number;
   width: number;
@@ -29,7 +33,7 @@ interface Row {
 
 const HOLD_MS = 1400;
 
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+const init = () => {
   const root = document.documentElement;
   const rows: Row[] = [];
   const focused = new WeakSet<Element>();
@@ -42,6 +46,7 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
   // Keeps x within one group width, moving the drag origin along so dragging stays continuous.
   const wrap = (row: Row) => {
+    if (!row.width) return;
     const shift = Math.floor(row.x / row.width) * row.width;
     row.x -= shift;
     if (row.drag) row.drag.start -= shift;
@@ -87,10 +92,22 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     start();
   });
 
-  const sizes = new ResizeObserver(() => {
-    for (const row of rows) {
-      row.width = row.mt.firstElementChild?.getBoundingClientRect().width ?? 0;
+  // Border box: the group's width includes its right padding, the gap before the copy. Reads
+  // every size first, then writes; a reversed row starts half a group in, as global.css holds
+  // it until now.
+  const sizes = new ResizeObserver((entries) => {
+    const widths = entries.map((entry) => ({
+      row: rows.find(({ first }) => first === entry.target),
+      width: entry.borderBoxSize[0]?.inlineSize ?? 0,
+    }));
+    for (const { row, width } of widths) {
+      if (!row) continue;
+      if (!row.width && row.reverse) row.x = width / 2;
+      row.width = width;
+      wrap(row);
+      apply(row);
     }
+    start();
   });
 
   for (const el of document.querySelectorAll<HTMLElement>('.mq')) {
@@ -101,9 +118,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
 
     const row: Row = {
       mt,
+      first,
       group,
       x: 0,
-      width: first.getBoundingClientRect().width,
+      width: 0,
       duration: Number(el.dataset['dur']) || 40,
       reverse: 'rev' in el.dataset,
       vel: 0,
@@ -112,10 +130,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       visible: false,
       drag: null,
     };
-    if (row.reverse) row.x = row.width / 2;
     rows.push(row);
     el.classList.add('mq-js');
-    apply(row);
     visibility.observe(el);
     sizes.observe(first);
 
@@ -190,4 +206,9 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       });
     }
   }
+};
+
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (document.readyState === 'complete') init();
+  else addEventListener('load', init, { once: true });
 }

@@ -1,26 +1,40 @@
 ---
 // Big email link from the design (.mailr in global.css): the address with an arrow, opening a
-// message with the subject from profile.mailSubject. Each place sets its own size via class.
-// The address may break after the @ when it does not fit (320 px, WCAG 1.4.12 spacing).
+// message with the subject from profile.mailSubject. Its box is a size container and the font
+// size follows the box's width, so the address never wraps and, up to the maximum, fills the
+// box. The gap and the arrow are in em (global.css), so the whole link scales with the text.
+// The maximum is the design's size in Contact; a place can lower it with --mail-max (the hero
+// does, beside the portrait). If text-spacing overrides (WCAG 1.4.12) widen the address past
+// the box, it still breaks (word-break in global.css) instead of being cut.
 import type { Locale } from '../../i18n/config';
 import { getContent, getMailHref } from '../../i18n/utils';
 import Icon from './Icon.astro';
 
 interface Props {
   lang: Locale;
-  iconSize?: number;
   class?: string;
 }
 
-const { lang, iconSize = 22, class: className } = Astro.props;
+const { lang, class: className } = Astro.props;
 const { profile } = getContent(lang);
-const [user, domain] = profile.email.split('@');
 ---
 
-<a class:list={['mailr', className]} href={getMailHref(lang)}>
-  <span>
-    {user}@<wbr />
-    {domain}
-  </span>
-  <Icon name="arrowUpRight" size={iconSize} />
-</a>
+<div class="mail-box">
+  <a class:list={['mailr', className]} href={getMailHref(lang)}>
+    <span>{profile.email}</span>
+    <Icon name="arrowUpRight" size={22} />
+  </a>
+</div>
+
+<style>
+  .mail-box {
+    container-type: inline-size;
+  }
+
+  /* The address, the gap and the arrow measure 20.43em together in Sora: 4.84cqi is 99 % of
+     100 / 20.43, so the link fills its box and always fits, with a pixel or two to spare. The
+     minimum still fits at 320 px in Contact, the narrowest box (242 px: 11.7 px). */
+  .mailr {
+    font-size: clamp(0.6875rem, 4.84cqi, var(--mail-max, 2.5rem));
+  }
+</style>

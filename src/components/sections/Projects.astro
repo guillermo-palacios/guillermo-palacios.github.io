@@ -126,13 +126,17 @@ const shotId = (i: number) => `moodnest-shot-${i + 1}`;
               aria-current={i === START ? 'true' : undefined}
               aria-describedby={shotId(i)}
             >
+              {/*
+               * 300w and 520w serve phones (the 261 px slot) at DPR 1 and 1.75; desktops at
+               * DPR 1, 1.25, 1.5 and 2 keep 420w or 755w.
+               */}
               <Picture
                 src={src}
                 alt={moodnest.screenshotAlts[i] ?? ''}
                 id={shotId(i)}
                 formats={['avif', 'webp']}
                 fallbackFormat="webp"
-                widths={[420, 755]}
+                widths={[300, 420, 520, 755]}
                 sizes="(max-width: 767px) 261px, 420px"
                 loading="lazy"
                 class="shot"

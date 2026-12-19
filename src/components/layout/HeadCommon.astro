@@ -13,6 +13,8 @@ import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.wo
  * blocked it stays on the system theme. Without JS, :root (dark) applies. data-theme also
  * reveals ThemeToggle and MotionToggle, so both stay hidden without JS. A saved pause
  * (MotionToggle) is restored here too, so nothing starts moving before it applies.
+ * data-loaded, set at the load event, lets the CSS animations run (global.css): nothing moves
+ * while the page loads.
  */}
 <script is:inline>
   {
@@ -27,6 +29,7 @@ import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.wo
     } catch {
       d.theme = s;
     }
+    addEventListener('load', () => (d.loaded = ''));
   }
 </script>
 <meta charset="utf-8" />

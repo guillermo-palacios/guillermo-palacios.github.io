@@ -2,11 +2,14 @@
 // Rotating words from the design (.rot in global.css): a window where the words take turns, all
 // in the same grid cell, each delayed by its index (--k). Hidden from assistive technology: the
 // caller gives the whole sentence in a visually hidden text next to it.
-// Only the design's two sizes exist: 3 words (9 s) and 7 words (17 s).
+// Only the design's two sizes exist: 3 words (9 s) and 7 words (17 s). They hold on the first
+// word until the load event (global.css).
 // fit: the window shows the width of the current word, for a word that more text follows (the
 // English hero role, whose text after the word is .rot-after; global.css). A small inline script
-// measures the words once the fonts have loaded and sets their widths on the window's parent, so
-// the text after it can follow too. Without JS or when nothing moves, only the first word shows.
+// sets the words' widths, in em, on the window's parent, so the text after it can follow too. A
+// ResizeObserver gives them once the page is laid out (no forced reflow) and again after the
+// font swap; it reads every width first and then writes. Without JS or when nothing moves, only
+// the first word shows.
 interface Props {
   words: string[];
   fit?: boolean;
@@ -27,15 +30,15 @@ if (words.length !== 3 && words.length !== 7) {
   ))}
 </span>
 {fit && <script is:inline>
-  document.fonts.ready.then(() => {
-    for (const r of document.querySelectorAll('.rot-fit')) {
+  for (const r of document.querySelectorAll('.rot-fit')) {
+    const words = [...r.children];
+    const ro = new ResizeObserver(() => {
       const size = parseFloat(getComputedStyle(r).fontSize);
-      r.querySelectorAll('b').forEach((b, i) =>
-        r.parentElement.style.setProperty(
-          `--w${i}`,
-          `${b.offsetWidth / size}em`,
-        ),
+      const widths = words.map((b) => b.offsetWidth / size);
+      widths.forEach((w, i) =>
+        r.parentElement.style.setProperty(`--w${i}`, `${w}em`),
       );
-    }
-  });
+    });
+    words.forEach((b) => ro.observe(b));
+  }
 </script>}

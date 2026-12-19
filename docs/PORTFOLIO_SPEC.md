@@ -68,7 +68,7 @@ Fuera de la página única solo está la declaración de accesibilidad (§6.8), 
 ### 6.1 Hero
 - **Titular:** el `h1` lleva solo el nombre, «Guillermo Palacios».
 - **Rol:** «Ingeniero de Software **backend / full-stack / con IA**», con la palabra rotativa en `--accent` (EN: «**Backend / Full-stack / AI-assisted** Software Engineer»). Las palabras rotativas llevan `aria-hidden` y el lector lee la frase completa: «Ingeniero de Software backend, full-stack y con IA».
-- **Entradilla:** Soy Ingeniero Informático especializado en el diseño y desarrollo de software, con experiencia práctica como perfil Full-Stack. Participo en las distintas fases del ciclo de vida del producto, colaborando en equipos técnicos e integrando herramientas de IA en mis procesos de desarrollo.
+- **Entradilla:** Soy Ingeniero Informático especializado en el diseño y desarrollo de software, con experiencia práctica como perfil Full-Stack. He participado en las distintas fases del ciclo de vida del producto, colaborando en equipos técnicos e integrando herramientas de IA en mis procesos de desarrollo.
 - **Foto:** el retrato del diseño (WebP con transparencia → AVIF/WebP), `fetchpriority="high"`, `alt`: «Retrato de Guillermo Palacios sonriendo, con traje oscuro, camisa blanca y corbata verde, con los brazos cruzados».
 - **Email:** enlace grande con asunto «Oportunidad para Guillermo».
 - **Botones:** `Descargar CV (PDF)` y botones de icono a LinkedIn y GitHub (`aria-label` y `title`).
@@ -140,7 +140,7 @@ Sección breve, con hechos y sin hipérbole ("dominio avanzado" no se usa).
 
 ### 6.7 Contacto
 Una tarjeta glass dentro de `<main>`:
-- **Barra de estado:** «estado: disponible para nuevos retos» (con un punto que late) · «ubicación: cualquiera, sin restricciones».
+- **Barra de estado:** «estado: disponible para nuevos retos» (con un punto verde fijo, en el color de acento) · «ubicación: cualquiera, sin restricciones».
 - **Titular:** «¿Buscas a alguien para **desarrollo full-stack / desarrollo backend / ingeniería del software / desarrollo con IA / desarrollo de proyectos / DevOps / CI/CD**?», con la palabra rotativa (`aria-hidden`; el lector lee la pregunta completa).
 - **Entradilla:** Ingeniero Informático con experiencia full-stack, criterio de ingeniería del software y un flujo de trabajo con IA aplicado a proyectos reales. Si tu equipo está creciendo, me encantará conocer el proyecto.
 - **Email:** «Escríbeme y lo hablamos» y el email grande, con asunto «Oportunidad para Guillermo».
@@ -170,7 +170,7 @@ Glassmorphism: tarjetas de cristal sobre una cinta translúcida jade que recorre
   - Favicon: `favicon.svg`, `favicon.ico` (32 px) y `apple-touch-icon.png` (180 px, sobre `--bg` oscuro porque iOS rellena la transparencia de negro). Usa los colores fijos `#34D399` y `#04120C` en los dos temas del navegador.
 - El hero y las secciones (`.sec`) miden hasta 72rem (1152 px), con el mismo margen lateral de 16 px, así que la barra de la cabecera sobresale a los lados. Separación entre secciones: 152 px (120 por debajo de 1024 px y 96 por debajo de 768).
 - **Fondo de página:** la cinta SVG de §7.3, sin imágenes ni mesh CSS.
-- **Movimiento:** carruseles de chips (deslizables con arrastre, inercia y rueda), palabras rotativas, punto pulsante, barra indeterminada y transiciones del acordeón y del coverflow. Todo se detiene con `prefers-reduced-motion` y sin JS; el botón de pausa del footer (R10) detiene lo que se mueve solo, y cada carrusel se pausa con el ratón encima o con el foco.
+- **Movimiento:** carruseles de chips (deslizables con arrastre, inercia y rueda), palabras rotativas, barra indeterminada y transiciones del acordeón y del coverflow. El movimiento continuo empieza después del evento `load`, para que nada se mueva mientras carga la página. Todo se detiene con `prefers-reduced-motion` y sin JS; el botón de pausa del footer (R10) detiene lo que se mueve solo, y cada carrusel se pausa con el ratón encima o con el foco.
 - **Tecnologías:** chips del diseño en monoespaciada, con icono de Tabler Icons (trazo 1,75) en el color del texto, sin colores de marca.
 
 ### 7.2 Paleta (tokens CSS)
@@ -243,16 +243,16 @@ La cinta es decorativa. El texto que va directamente sobre ella, sin glass, se m
 Objetivos de trabajo, no cifras garantizadas:
 - Lighthouse ≥ 95 en Performance, Accessibility, Best Practices y SEO, en móvil y escritorio.
 - LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
-- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`, y en la tarea 14, que añade al menú móvil un fallback para navegadores sin Popover API, y en la tarea 15, que lleva el anti-parpadeo a un componente compartido con la 404, con menos sangría; diciembre de 2026). Va todo inline en el HTML. El selector de idioma no usa JS.
+- **JS** (medido al cerrar el rediseño, R12, y de nuevo en las rondas de ajustes 1, que amplía la galería, y 2, que añade los tooltips y quita el salto del rol en EN, y en la tarea 13, que hace que el anti-parpadeo lea `prefers-color-scheme`, y en la tarea 14, que añade al menú móvil un fallback para navegadores sin Popover API, y en la tarea 15, que lleva el anti-parpadeo a un componente compartido con la 404, con menos sangría, y en `fix/ajustes-3`, que arranca el movimiento después de la carga y mide los carruseles y la palabra rotativa con `ResizeObserver`, sin forzar el layout; diciembre de 2026). Va todo inline en el HTML, sin contar el JSON-LD. El selector de idioma no usa JS.
 
   | Página | Sin comprimir | Con gzip, script a script |
   |---|---|---|
-  | `/es/` | 6061 B | 3280 B |
-  | `/en/` | 6403 B | 3512 B |
-  | Declaración de accesibilidad | 1839 B | 1170 B |
-  | 404 (solo el anti-parpadeo) | 360 B | 210 B |
+  | `/` | 6263 B | 3397 B |
+  | `/en/` | 6679 B | 3675 B |
+  | Declaración de accesibilidad | 1892 B | 1203 B |
+  | 404 (solo el anti-parpadeo) | 413 B | 243 B |
 
-  Reparto: carruseles 2567 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 360 B, menú móvil 635 B (321 B más el fallback para Safari anterior a 17), botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (342 B).
+  Reparto: carruseles 2716 B, galería de MoodNest 1167 B, acordeón de hitos 488 B, tooltips 348 B (cierre con Esc), anti-parpadeo 413 B (marca también el evento `load` con `data-loaded`), menú móvil 635 B (321 B más el fallback para Safari anterior a 17), botón de pausa 281 B y tema 215 B. Solo en `/en/`, el ajuste del ancho de la palabra rotativa (416 B).
   - Supera el objetivo inicial de 2 KB: el exceso viene de los carruseles, la galería y el botón de pausa del rediseño.
   - Cualquier script nuevo se mide y se anota aquí.
 - Imágenes AVIF/WebP con `width`/`height` y `srcset`; hero con `fetchpriority="high"`; capturas con `loading="lazy"`.

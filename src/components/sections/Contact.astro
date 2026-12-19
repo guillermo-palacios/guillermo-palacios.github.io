@@ -1,9 +1,9 @@
 ---
-// Contact (spec §6.7), from the final design: one glass card. On top, a status bar (a pulsing
-// dot and the availability, then the location). Below, the question with seven rotating words
-// (aria-hidden, the whole question is read instead), the lead, the big email link and the
-// buttons: CV, LinkedIn and GitHub. It sits 136 px under Education at every width, as in the
-// design, and inside <main>.
+// Contact (spec §6.7), from the final design: one glass card. On top, a status bar (a still
+// green dot and the availability, then the location). Below, the question with seven rotating
+// words (aria-hidden, the whole question is read instead), the lead, the big email link and the
+// buttons: CV (download icon only), LinkedIn and GitHub. It sits 136 px under Education at every
+// width, as in the design, and inside <main>.
 import { CV_PATHS } from '../../config';
 import type { Locale } from '../../i18n/config';
 import { getContent } from '../../i18n/utils';
@@ -72,7 +72,7 @@ const titleId = `${SECTION_ID}-title`;
             <Icon name="arrowDownRight" size={18} strokeWidth={2} />
           </span>
         </p>
-        <MailLink lang={lang} iconSize={36} class="cta-mail" />
+        <MailLink lang={lang} />
       </div>
       <div class="btns">
         <a class="brp fill" href={CV_PATHS[lang]} download>
@@ -80,9 +80,6 @@ const titleId = `${SECTION_ID}-title`;
             <Icon name="download" size={22} />
           </span>
           <span class="b">{hero.cta.cv}</span>
-          <span class="c">
-            <Icon name="arrowUpRight" size={20} />
-          </span>
         </a>
         {links.map(({ href, label, icon }) => (
           <a class="brp ghost" href={href}>
@@ -195,11 +192,6 @@ const titleId = `${SECTION_ID}-title`;
     .cta-h {
       font-size: 2.75rem;
     }
-
-    .cta :global(.cta-mail) {
-      font-size: 1.75rem;
-      word-break: normal;
-    }
   }
 
   @media (max-width: 767px) {
@@ -236,16 +228,7 @@ const titleId = `${SECTION_ID}-title`;
       font-size: 1rem;
     }
 
-    .cta :global(.cta-mail) {
-      gap: 0.5rem;
-      font-size: 0.8125rem;
-    }
-
-    .cta :global(.cta-mail svg) {
-      width: 16px;
-      height: 16px;
-    }
-
+    /* One column: every button, the CV one included, takes the full width. */
     .btns {
       flex-direction: column;
     }

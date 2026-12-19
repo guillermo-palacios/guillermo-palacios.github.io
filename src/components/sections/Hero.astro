@@ -6,6 +6,7 @@
 // 1024 px, goes on its own line, so the line count does not change with the word and nothing
 // below it jumps. The big email opens a message with a subject. CV button, then LinkedIn and
 // GitHub as icon buttons, named by aria-label and with the same text as tooltip (ui/Tooltip).
+// The CV button has the download icon and no arrow.
 // Below 1024 px the text keeps to 60 % beside a smaller portrait; below 768 px everything stacks,
 // text first and the portrait under it, and the CV button gets a row of its own. The text comes
 // first in the DOM at every width.
@@ -76,9 +77,6 @@ const socialLinks = [
             <Icon name="download" size={22} />
           </span>
           <span class="b">{hero.cta.cv}</span>
-          <span class="c">
-            <Icon name="arrowUpRight" size={20} />
-          </span>
         </a>
         {socialLinks.map(({ href, label, icon }) => (
           <Tooltip>
@@ -94,7 +92,8 @@ const socialLinks = [
     </div>
     {/*
      * quality 80: with Astro's default AVIF quality the face lost over half of its detail and
-     * looked blurry (measured in fix/ajustes-2).
+     * looked blurry (measured in fix/ajustes-2). 410w serves the 230 px phone slot at DPR 1.75
+     * (402.5 px), which took 460w; desktops at DPR 1, 1.25, 1.5 and 2 keep their candidate.
      */}
     <Picture
       src={portrait}
@@ -102,7 +101,7 @@ const socialLinks = [
       formats={['avif', 'webp']}
       fallbackFormat="webp"
       quality={80}
-      widths={[230, 333, 460, 640]}
+      widths={[230, 333, 410, 460, 640]}
       sizes="(max-width: 767px) 230px, (max-width: 1023px) 260px, 333px"
       width={333}
       height={500}
@@ -184,12 +183,15 @@ const socialLinks = [
     color: var(--muted);
   }
 
+  /* Beside the portrait the email keeps the design's 22 px at most (ui/MailLink fits it to the
+     column below that). */
   .mail {
+    --mail-max: 1.375rem;
+
     margin-top: 2.25rem;
   }
 
   .mail :global(.hero-mail) {
-    font-size: 1.375rem;
     text-underline-offset: 6px;
   }
 
@@ -310,22 +312,15 @@ const socialLinks = [
       margin-top: 1.125rem;
     }
 
+    /* One column: MailLink's own maximum, so the email fills the width. */
     .mail {
+      --mail-max: initial;
+
       margin-top: 1.625rem;
     }
 
-    .mail :global(.hero-mail) {
-      gap: 0.5rem;
-      font-size: 0.875rem;
-      word-break: normal;
-    }
-
-    .mail :global(.hero-mail svg) {
-      width: 1.125rem;
-      height: 1.125rem;
-    }
-
-    /* The CV button takes the first row; LinkedIn and GitHub stay together on the left. */
+    /* The CV button takes the first row, full width; LinkedIn and GitHub stay together on the
+       left. */
     .btns {
       flex-wrap: wrap;
       row-gap: 0.875rem;
@@ -334,7 +329,6 @@ const socialLinks = [
 
     .btns .fill {
       flex: 1 1 100%;
-      justify-content: space-between;
     }
   }
 </style>
