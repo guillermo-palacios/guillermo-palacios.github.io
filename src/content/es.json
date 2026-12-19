@@ -242,7 +242,7 @@
       ],
       "metrics": {
         "term": "lighthouse",
-        "text": "TODO · métricas Lighthouse (mediciones reales tras desplegar)"
+        "text": "Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100, en móvil y en escritorio (portada, 19/12/2026)."
       }
     }
   },
@@ -432,7 +432,7 @@
   "a11y": {
     "meta": {
       "title": "Declaración de accesibilidad · Guillermo Palacios",
-      "description": "Declaración de accesibilidad del portfolio de Guillermo Palacios García: objetivo WCAG 2.2 AA, medidas adoptadas, limitaciones conocidas y cómo avisar."
+      "description": "Declaración de accesibilidad del portfolio de Guillermo Palacios García: objetivo WCAG 2.2 AA, qué se ha comprobado, limitaciones conocidas y cómo avisar."
     },
     "title": "Declaración de accesibilidad",
     "backLink": "Volver al portfolio",
@@ -440,7 +440,19 @@
     "intro": "Quiero que cualquier persona pueda usar este portfolio, también con lector de pantalla, solo con el teclado, con zoom o con la preferencia de reducir el movimiento. El objetivo es cumplir el nivel AA de las Pautas de Accesibilidad para el Contenido Web (WCAG) 2.2.",
     "status": {
       "heading": "Estado",
-      "text": "Todavía no he hecho una auditoría completa del sitio, así que esta declaración no afirma que cumpla WCAG 2.2 AA. Cuando la termine, actualizaré esta página con el resultado."
+      "text": "He revisado el sitio con herramientas automáticas y con pruebas manuales, que detallo a continuación. Nadie lo ha auditado de forma independiente, así que esta declaración no afirma que cumpla WCAG 2.2 AA: recoge lo que se ha comprobado y lo que falta."
+    },
+    "checks": {
+      "heading": "Qué se ha comprobado",
+      "items": [
+        "Lighthouse da 100 en accesibilidad en la portada y en esta declaración, en español y en inglés, en móvil y en escritorio, con el tema claro y con el oscuro.",
+        "Navegación solo con teclado: cada elemento interactivo recibe el foco, que siempre se ve, y el acordeón, la galería y el botón de pausa funcionan con Intro y con Espacio.",
+        "Zoom al 200 %: el contenido se reorganiza sin scroll horizontal y no se pierde nada.",
+        "Pantallas de 320 píxeles de ancho, lo que equivale a un zoom del 400 %: sin scroll horizontal y sin perder contenido.",
+        "Espaciado del texto (criterio 1.4.12): con más interlineado y más espacio entre letras, palabras y párrafos, nada se corta ni se solapa.",
+        "Pausa de las animaciones (criterio 2.2.2): el botón del pie detiene todo lo que se mueve solo, y la pausa se mantiene al recargar la página.",
+        "Contraste medido sobre los fondos reales, en los dos temas: el texto alcanza al menos 4,5:1, salvo algunos enlaces de la cabecera (ver las limitaciones)."
+      ]
     },
     "measures": {
       "heading": "Medidas adoptadas",
@@ -458,10 +470,10 @@
     "limitations": {
       "heading": "Limitaciones conocidas",
       "items": [
-        "La auditoría completa del sitio aún no está hecha, así que puede haber problemas que todavía no conozco.",
-        "Algunos textos, sobre todo en el tema claro, todavía no alcanzan el contraste mínimo de 4,5:1. Está en revisión.",
-        "Los carruseles y la galería de capturas de MoodNest aún no se han probado con lectores de pantalla.",
-        "En Safari anterior a la versión 17, el panel del menú móvil puede no ocultarse correctamente.",
+        "Nadie ha auditado el sitio de forma independiente, y las herramientas automáticas solo detectan una parte de los problemas, así que puede haber fallos que todavía no conozco.",
+        "La cabecera es de cristal y se queda fija al hacer scroll. Cuando pasa por debajo algo muy claro o muy oscuro (las capturas de MoodNest en el tema oscuro, el retrato en el claro), algunos de sus enlaces bajan del contraste mínimo de 4,5:1: el selector de idioma y, en el tema oscuro, «Contacto» y «Formación».",
+        "Todavía no se ha probado con lectores de pantalla, en especial los carruseles y la galería de capturas de MoodNest.",
+        "No se ha probado en Safari, ni en Mac ni en iPhone o iPad. Para Safari anterior a la versión 17, el menú móvil tiene una alternativa que solo se ha probado simulándola en otro navegador.",
         "Las capturas de MoodNest muestran la interfaz en español, también en la versión en inglés.",
         "El CV en PDF no se ha revisado como documento accesible."
       ]
@@ -473,8 +485,8 @@
     },
     "date": {
       "label": "Fecha de esta declaración:",
-      "text": "14 de diciembre de 2026",
-      "iso": "2026-12-14"
+      "text": "19 de diciembre de 2026",
+      "iso": "2026-12-19"
     }
   },
   "notFound": {

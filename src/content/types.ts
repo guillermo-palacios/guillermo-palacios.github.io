@@ -323,8 +323,8 @@ export interface SiteContent {
     copyright: string;
     a11yLink: string;
   };
-  // Accessibility statement (its own page, pages/[lang]/[a11y].astro): written as a goal, with no
-  // conformance claim until the audit of task 14.
+  // Accessibility statement (its own page, pages/[lang]/[a11y].astro): the WCAG 2.2 AA goal, what
+  // has been checked and what is missing, with no conformance claim (no independent audit).
   a11y: {
     meta: {
       title: string;
@@ -338,6 +338,11 @@ export interface SiteContent {
     status: {
       heading: string;
       text: string;
+    };
+    // Tests run and their result, each one true for the date of the statement.
+    checks: {
+      heading: string;
+      items: string[];
     };
     measures: {
       heading: string;

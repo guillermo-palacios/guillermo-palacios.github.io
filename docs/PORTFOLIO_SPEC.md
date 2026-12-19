@@ -103,7 +103,7 @@ Fuera de la página única solo está la declaración de accesibilidad (§6.8), 
 **Proyecto 2 — Este portfolio (etiqueta «Proyecto personal»)**
 - **Resumen:** Sitio estático bilingüe construido con Astro, TypeScript y Tailwind, desarrollado con flujo asistido por IA (Claude Code).
 - **Chips:** Astro · TypeScript · Tailwind CSS.
-- **Ventana de terminal «portfolio»:** rendimiento: JS mínimo, fuentes autoalojadas, imágenes AVIF/WebP. · accesibilidad: WCAG 2.2 AA. · tema claro/oscuro: Tokens CSS. · glassmorphism: Con fallbacks. · lighthouse: `TODO` · métricas Lighthouse (mediciones reales tras desplegar). No escribir cifras estimadas.
+- **Ventana de terminal «portfolio»:** rendimiento: JS mínimo, fuentes autoalojadas, imágenes AVIF/WebP. · accesibilidad: WCAG 2.2 AA. · tema claro/oscuro: Tokens CSS. · glassmorphism: Con fallbacks. · lighthouse: las cifras de una medición real del sitio publicado, con su fecha y el informe guardado en `docs/lighthouse/` (la primera, del 19 de diciembre de 2026: 100 en las cuatro categorías en móvil y en escritorio). No escribir cifras estimadas.
 - **Enlaces:** botón «Ver repositorio» (`https://github.com/guillermo-palacios/guillermo-palacios.github.io`).
 
 *YouTube Media Converter queda fuera hasta que exista repositorio.*
@@ -147,8 +147,8 @@ Una tarjeta glass dentro de `<main>`:
 - **Botones:** Descargar CV (PDF) · LinkedIn · GitHub.
 
 ### 6.8 Declaración de accesibilidad (página aparte)
-`/accesibilidad/` y `/en/accessibility/`, enlazada desde el footer (R11). Redactada como objetivo (WCAG 2.2 AA), sin afirmar conformidad hasta la auditoría de la tarea 14 de `docs/PLAN.md`.
-- **Partes:** objetivo, estado, medidas adoptadas, limitaciones conocidas, cómo avisar de un problema (el email, sin asunto) y la fecha de la declaración.
+`/accesibilidad/` y `/en/accessibility/`, enlazada desde el footer (R11). Redactada como objetivo (WCAG 2.2 AA), sin afirmar conformidad: nadie ha auditado el sitio de forma independiente.
+- **Partes:** objetivo, estado, qué se ha comprobado, medidas adoptadas, limitaciones conocidas, cómo avisar de un problema (el email, sin asunto) y la fecha de la declaración.
 - Los textos están en `a11y` de los JSON. Cada medida debe estar implementada y cada limitación, vigente. Cuando cambie alguna, se actualizan la página y la fecha.
 ---
 

@@ -1,8 +1,9 @@
 ---
 // Accessibility statement (R11). Not in the design, so it is built from its pieces: the back link
 // and the h1 sit on the ribbon like a section head, and the text goes on a glass card, so long
-// text never sits straight on the ribbon. Written as a goal, with no conformance claim until the
-// audit of task 14. The report link carries no subject: profile.mailSubject is for job offers.
+// text never sits straight on the ribbon. The goal, what has been checked and what is missing, with
+// no conformance claim, since nobody has audited the site independently. The report link carries
+// no subject: profile.mailSubject is for job offers.
 // After the card, a ghost split button (global .brp) on a local veil leads back to the home page.
 import type { Locale } from '../../i18n/config';
 import { getContent, getPagePath } from '../../i18n/utils';
@@ -29,6 +30,12 @@ const titleId = 'a11y-title';
     <p class="lead">{a11y.intro}</p>
     <h2 class="h3">{a11y.status.heading}</h2>
     <p class="body">{a11y.status.text}</p>
+    <h2 class="h3">{a11y.checks.heading}</h2>
+    <ul class="body list">
+      {a11y.checks.items.map((item) => (
+        <li>{item}</li>
+      ))}
+    </ul>
     <h2 class="h3">{a11y.measures.heading}</h2>
     <ul class="body list">
       {a11y.measures.items.map((item) => (

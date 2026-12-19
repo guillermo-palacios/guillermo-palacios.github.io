@@ -165,7 +165,7 @@
       "gradeSr": "Bachelor's thesis graded 9.5 out of 10.",
       "gradeLabel": ["Thesis", "grade"],
       "repoCta": "View repository",
-      "repoLabel": "View MoodNest repository",
+      "repoLabel": "View repository of MoodNest",
       "repo": "https://github.com/guillermo-palacios/tfg-moodnest",
       "pillars": [
         {
@@ -222,7 +222,7 @@
       "summary": "Bilingual static site built with Astro, TypeScript and Tailwind, developed with an AI-assisted workflow (Claude Code).",
       "chips": ["Astro", "TypeScript", "Tailwind CSS"],
       "repoCta": "View repository",
-      "repoLabel": "View this portfolio's repository",
+      "repoLabel": "View repository of this portfolio",
       "repo": "https://github.com/guillermo-palacios/guillermo-palacios.github.io",
       "terminalTitle": "portfolio",
       "decisions": [
@@ -236,7 +236,7 @@
       ],
       "metrics": {
         "term": "lighthouse",
-        "text": "TODO · Lighthouse metrics (real measurements after deployment)"
+        "text": "Performance 100 · Accessibility 100 · Best Practices 100 · SEO 100, on mobile and desktop (home page, 19 December 2026)."
       }
     }
   },
@@ -424,7 +424,7 @@
   "a11y": {
     "meta": {
       "title": "Accessibility statement · Guillermo Palacios",
-      "description": "Accessibility statement for Guillermo Palacios García's portfolio: the WCAG 2.2 AA goal, measures taken, known limitations and how to report a problem."
+      "description": "Accessibility statement for Guillermo Palacios García's portfolio: the WCAG 2.2 AA goal, what has been checked, known limitations and how to report a problem."
     },
     "title": "Accessibility statement",
     "backLink": "Back to the portfolio",
@@ -432,7 +432,19 @@
     "intro": "I want everyone to be able to use this portfolio, including with a screen reader, with the keyboard only, with zoom or with reduced motion turned on. The goal is to meet level AA of the Web Content Accessibility Guidelines (WCAG) 2.2.",
     "status": {
       "heading": "Status",
-      "text": "I haven't carried out a full audit of the site yet, so this statement does not claim that it meets WCAG 2.2 AA. Once the audit is done, I'll update this page with the result."
+      "text": "I have reviewed the site with automated tools and manual tests, listed below. Nobody has audited it independently, so this statement does not claim that it meets WCAG 2.2 AA: it sets out what has been checked and what is still missing."
+    },
+    "checks": {
+      "heading": "What has been checked",
+      "items": [
+        "Lighthouse scores 100 for accessibility on the home page and on this statement, in Spanish and English, on mobile and desktop, in the light and dark themes.",
+        "Keyboard only: every interactive element receives focus, which is always visible, and the accordion, the gallery and the pause button work with Enter and Space.",
+        "Zoom at 200%: the content reflows with no horizontal scrolling and nothing is lost.",
+        "Screens 320 pixels wide, the same as 400% zoom: no horizontal scrolling and no content lost.",
+        "Text spacing (success criterion 1.4.12): with more line height and more space between letters, words and paragraphs, nothing is cut off or overlaps.",
+        "Pausing animations (success criterion 2.2.2): the footer button stops everything that moves on its own, and the pause stays after reloading the page.",
+        "Contrast, measured against the real backgrounds in both themes: text reaches at least 4.5:1, except for some header links (see the limitations)."
+      ]
     },
     "measures": {
       "heading": "What I've done",
@@ -450,10 +462,10 @@
     "limitations": {
       "heading": "Known limitations",
       "items": [
-        "The full audit of the site has not been done yet, so there may be problems I don't know about yet.",
-        "Some text, mostly in the light theme, does not reach the minimum contrast of 4.5:1 yet. This is under review.",
-        "The carousels and the MoodNest screenshot gallery have not yet been tested with screen readers.",
-        "In Safari versions earlier than 17, the mobile menu panel may not hide properly.",
+        "Nobody has audited the site independently, and automated tools only find some of the problems, so there may be issues I don't know about yet.",
+        "The header is glass and stays at the top while you scroll. When something very light or very dark passes underneath (the MoodNest screenshots in the dark theme, the portrait in the light theme), some of its links drop below the minimum contrast of 4.5:1: the language switcher and, in the dark theme, \"Contact\" and \"Education\".",
+        "It has not been tested with screen readers yet, in particular the carousels and the MoodNest screenshot gallery.",
+        "It has not been tested in Safari, on a Mac, iPhone or iPad. For Safari versions earlier than 17, the mobile menu has a fallback that has only been tested by simulating it in another browser.",
         "The MoodNest screenshots show the interface in Spanish, also in the English version.",
         "The PDF CV has not been reviewed as an accessible document."
       ]
@@ -465,8 +477,8 @@
     },
     "date": {
       "label": "Date of this statement:",
-      "text": "14 December 2026",
-      "iso": "2026-12-14"
+      "text": "19 December 2026",
+      "iso": "2026-12-19"
     }
   },
   "notFound": {
