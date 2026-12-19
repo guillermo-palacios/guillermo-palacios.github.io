@@ -2,8 +2,9 @@
 // Tech stack (spec §6.4), from the final design: six glass cards over a wall of big outlined
 // words that slide in five rows across the whole window. The wall is decorative (aria-hidden): it
 // repeats every technology of the cards, dealt round-robin into the rows. Hovering a card lights
-// its border and its words in the wall (CSS :has, no JS). The wall moves only through CSS, so it
-// stops with prefers-reduced-motion, without JS and with the footer's pause button (global.css).
+// its border and its words in the wall (CSS :has, no JS). The wall moves only through CSS (.mq-auto,
+// global.css): it starts after the load event and stops with prefers-reduced-motion, without JS
+// and with the footer's pause button.
 // The first card (languages) spans the grid; then two and three per row. Two columns below
 // 1024 px (the first and the last card full width) and one below 768.
 import type { Locale } from '../../i18n/config';
@@ -52,7 +53,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <div class="wall" aria-hidden="true">
         {wall.map((row) => (
           <div
-            class="mq"
+            class="mq mq-auto"
             data-rev={row.reverse ? '' : undefined}
             style={`--mq-dur: ${row.duration}s`}
           >

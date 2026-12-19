@@ -291,9 +291,9 @@
 
   /*
    * Redesign building blocks shared by several sections, as the design names them.
-   * Moving parts (carousels, rotating words, the indeterminate bar) start after the load event
-   * (data-loaded on <html>, HeadCommon; the carousels wait in scripts/marquee.ts), so nothing
-   * moves while the page loads. They stop:
+   * Moving parts (carousels, Stack's word wall, rotating words, the indeterminate bar) start after
+   * the load event (data-loaded on <html>, HeadCommon; the carousels wait in scripts/marquee.ts),
+   * so nothing moves while the page loads. They stop:
    * - with prefers-reduced-motion;
    * - without JS (no data-theme on <html>), since there is no pause button then (WCAG 2.2.2);
    * - with data-motion="paused" on <html> (the footer's pause button).
@@ -388,6 +388,30 @@
 
   .mq.mq-drag {
     cursor: grabbing;
+  }
+
+  /*
+   * A row that only CSS slides (.mq-auto, Stack's decorative wall: no dragging or focus, so
+   * scripts/marquee.ts leaves it alone), by one group in --mq-dur. Here and not in its component,
+   * so the rules below that hold and stop it win (see the indeterminate bar).
+   */
+  /* An explicit from: a reversed row's resting translateX(-25%) above is for the scripted rows. */
+  @keyframes mqx {
+    from {
+      transform: translateX(0);
+    }
+
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .mq-auto .mt {
+    animation: mqx var(--mq-dur, 40s) linear infinite;
+  }
+
+  .mq-auto[data-rev] .mt {
+    animation-direction: reverse;
   }
 
   /*
@@ -562,10 +586,11 @@
     animation: indet 2.6s cubic-bezier(0.5, 0, 0.5, 1) infinite;
   }
 
-  /* Held on their first frame (the first word, the empty bar) until the load event, and while
-     the pause button is on. */
+  /* Held on their first frame (the first word, the empty bar, the wall) until the load event, and
+     while the pause button is on. */
   :root:is([data-motion='paused'], :not([data-loaded]))
-    :is(.rot, .rot > b, .rot-after, .indet i) {
+    :is(.rot, .rot > b, .rot-after, .indet i),
+  :root:is([data-motion='paused'], :not([data-loaded])) .mq-auto .mt {
     animation-play-state: paused;
   }
 
@@ -590,7 +615,8 @@
       display: none;
     }
 
-    & :is(.rot, .rot > b, .rot-after, .indet i) {
+    & :is(.rot, .rot > b, .rot-after, .indet i),
+    & .mq-auto .mt {
       animation: none;
     }
 
@@ -621,7 +647,8 @@
       display: none;
     }
 
-    :is(.rot, .rot > b, .rot-after, .indet i) {
+    :is(.rot, .rot > b, .rot-after, .indet i),
+    .mq-auto .mt {
       animation: none;
     }
 
