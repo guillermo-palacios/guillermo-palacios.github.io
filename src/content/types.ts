@@ -96,6 +96,9 @@ export interface SiteContent {
     homeLink: string;
     homePageLink: string;
     downloadCv: string;
+    // Text before the link to the new URL on the old /es/ redirect pages (src/pages/es/), shown
+    // only if the browser blocks their refresh. Spanish pages only; the key is in every locale.
+    movedTo: string;
     nav: {
       label: string;
       items: NavItem[];

@@ -39,20 +39,23 @@ src/
   content/    es.json, en.json, types.ts
   i18n/       config.ts (LOCALES, PAGE_SLUGS), utils.ts
   layouts/    BaseLayout.astro
-  pages/      [lang]/index.astro, [lang]/[a11y].astro (declaración), index.astro (redirección),
-              404.astro (bilingüe), robots.txt.ts (según SITE_INDEXABLE)
+  pages/      [...lang]/index.astro, [...lang]/[a11y].astro (declaración), es/[...slug].astro
+              (redirecciones de las URLs antiguas), 404.astro (bilingüe), robots.txt.ts (según
+              SITE_INDEXABLE)
   scripts/    theme-toggle.ts, marquee.ts, accordion.ts, coverflow.ts, motion-toggle.ts, tooltip.ts
   styles/     global.css, fonts.css
 ```
-- **`[lang]/index.astro` con `getStaticPaths`.** Descartado: páginas `es/` y `en/` duplicadas, porque terminan divergiendo.
+- **`[...lang]/index.astro` con `getStaticPaths`** (el parámetro rest vale `undefined` en español, que va en la raíz). Descartado: páginas duplicadas por idioma, porque terminan divergiendo.
 - **Carpetas `layout/sections/ui`.** Descartado: una carpeta plana, poco navegable con unos 20 componentes.
 
 ## 2. Contenido e i18n
 - **JSON plano + tipo TypeScript.** `types.ts` define `SiteContent`; los dos JSON se importan con `satisfies SiteContent`, de modo que si a `en.json` le falta una clave, `astro check` falla. Descartado: content collections con `file()`, porque añade esquema zod y `getEntry` para lo que es un único documento por idioma.
 - **Forma del JSON:** `meta`, `ui` (nav, aria-labels, skip link, toggles), `hero`, `experience[]`, `projects[]`, `stack[]`, `ai[]`, `education`, `languages[]`, `certifications: []`, `contact`. Los datos invariables (email, URLs) se repiten en ambos archivos. Descartado: `shared.json`, un tercer origen para pocas cadenas.
 - **`TODO`:** cadenas con prefijo `TODO`, resaltadas por `ui/Todo`.
-- **Rutas:** i18n de Astro con `locales ['es','en']`, `defaultLocale 'es'` y `prefixDefaultLocale: true`. `/` es un HTML estático con meta refresh a `/es/` y canonical (se verifica en `dist/index.html`; si no se genera, se usa `pages/index.astro` con `Astro.redirect`). Descartado: un 301, que GitHub Pages no permite configurar.
-- **hreflang:** `SeoHead` emite `alternate` es/en/x-default (→ `/es/`) con URLs absolutas, además de canonical, `og:locale` y `<html lang>`.
+- **Rutas** (desde `feat/root-es`): i18n de Astro con `locales ['es','en']`, `defaultLocale 'es'` y `prefixDefaultLocale: false`. El español se sirve en la raíz, sin redirección (`/` y `/accesibilidad/`), y el inglés con prefijo (`/en/` y `/en/accessibility/`). Todas las rutas salen de `getPagePath`, y de ella cuelgan el selector de idioma, la marca, las anclas fuera de la portada, la canonical, `og:url`, `hreflang`, la `url` del JSON-LD, el sitemap y la 404.
+  - Las URLs antiguas `/es/` y `/es/accesibilidad/` siguen existiendo como páginas de redirección (`pages/es/[...slug].astro`): meta refresh 0 a la URL nueva, canonical a ella, `noindex` y las etiquetas OG de la página de destino (las de la portada ES en `/es/`), para que un enlace antiguo compartido muestre su tarjeta. No cargan hoja de estilos ni JS: un estilo inline pinta el `--bg` oscuro desde el primer fotograma, y un enlace (`ui.movedTo`) cubre el caso de un navegador que bloquee el refresh. El sitemap no las incluye.
+  - Descartado: un 301, que GitHub Pages no permite configurar. Antes, con `prefixDefaultLocale: true`, `/` era la página de redirección a `/es/`.
+- **hreflang:** `SeoHead` emite `alternate` es/en/x-default (→ `/`) con URLs absolutas, además de canonical, `og:locale` y `<html lang>`.
 - **noindex:** `SeoHead` emite `<meta name="robots" content="noindex">` mientras `SITE_INDEXABLE` (en `src/config.ts`) valga `false`. Con `false`, `robots.txt` y el sitemap tampoco invitan a indexar.
 - **Selector de idioma:** un enlace `<a hreflang lang>` sin JS. Descartado: un `<select>` con JS, que pesa más y es peor con teclado y lector de pantalla.
 
@@ -83,7 +86,7 @@ JS medido al cerrar el rediseño (R12), sin comprimir:
 | SkipLink | Saltar al contenido | — |
 | PageBackground | Cinta SVG decorativa detrás de todo el contenido | — |
 | Header | Barra glass sticky: monograma y nombre, Nav, idioma, tema, CV y MobileMenu | — |
-| Nav | Anclas de sección, en la barra y en el panel; fuera de la portada llevan su ruta (`/es/#id`) | — |
+| Nav | Anclas de sección, en la barra y en el panel; fuera de la portada llevan su ruta (`/#id`, `/en/#id`) | — |
 | MobileMenu | Popover API (`popovertarget`): botón con etiqueta fija y `aria-expanded` nativo; Esc y cierre al pulsar fuera nativos; un script lo cierra al pulsar un ancla y cuando el foco sale a la página. Sin Popover API (Safari < 17), el panel queda oculto y el script lo abre y cierra con `data-open`, `aria-expanded` y Esc (tarea 14) | 635 B |
 | LanguageSwitcher | Un enlace por idioma a la misma página en el otro idioma («ES \| EN»); el mismo grupo segmentado en la cabecera y en el footer, donde lo nombra su etiqueta visible; tooltip en los dos enlaces (idioma actual y cambio de idioma) | — |
 | ThemeToggle | `<button>` sol/luna con dos etiquetas que cambian con el estado, sin `aria-pressed`; guarda la elección | 215 B |
@@ -300,7 +303,7 @@ Cada tarea va en su propia rama, con el contenido del commit confirmado contigo 
   - CV en inglés en `public/cv/` y enlazado en `/en/`.
   - URLs reales de MoodNest y del portfolio.
   - Revisión manual de que los PDF de `public/cv/` no exponen teléfono ni dirección.
-  - Sitemap configurado con i18n y `dist/` con las URLs de `/es/` y `/en/`.
+  - Sitemap configurado con i18n y `dist/` con las URLs de `/` y `/en/` (desde `feat/root-es`; las redirecciones de `/es/` no entran).
   - Revisar y reescribir la declaración de accesibilidad con el resultado de la auditoría (tarea 14); es lo último antes del lanzamiento.
   *Acepta:* los siete puntos verificados y el sitio indexable en producción.
   *Preparado en `chore/pre-launch-prep`, con `SITE_INDEXABLE` todavía en `false`:*

@@ -1,0 +1,48 @@
+---
+// Open Graph and Twitter card tags of a page, shared by SeoHead and the /es/ redirect pages
+// (src/pages/es/), so a shared old URL shows the card of the page it leads to. Every page of a
+// language shares its image (public/og/, from scripts/make-og.mjs).
+import { OG_IMAGES, OG_IMAGE_SIZE } from '../../config';
+import {
+  LOCALES,
+  OG_LOCALES,
+  type Locale,
+  type PageId,
+} from '../../i18n/config';
+import {
+  getAbsoluteUrl,
+  getContent,
+  getPageMeta,
+  getPagePath,
+} from '../../i18n/utils';
+
+interface Props {
+  lang: Locale;
+  page: PageId;
+}
+
+const { lang, page } = Astro.props;
+const { title, description } = getPageMeta(lang, page);
+const {
+  meta: { ogImageAlt, siteName },
+} = getContent(lang);
+const otherOgLocales = LOCALES.filter((l) => l !== lang).map(
+  (l) => OG_LOCALES[l],
+);
+---
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={getAbsoluteUrl(getPagePath(lang, page))} />
+<meta property="og:locale" content={OG_LOCALES[lang]} />
+{otherOgLocales.map((ogLocale) => (
+  <meta property="og:locale:alternate" content={ogLocale} />
+))}
+<meta property="og:image" content={getAbsoluteUrl(OG_IMAGES[lang])} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />
+<meta property="og:image:height" content={String(OG_IMAGE_SIZE.height)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta name="twitter:card" content="summary_large_image" />

@@ -24,7 +24,7 @@ Plan y tareas en docs/PLAN.md: lee solo la tarea en curso.
 
 ## Stack
 
-Astro + TypeScript (`strictest`) + Tailwind CSS. Salida 100 % estática. Rutas `/es/` (por defecto) y `/en/` con `hreflang`.
+Astro + TypeScript (`strictest`) + Tailwind CSS. Salida 100 % estática. Español en la raíz (`/`, por defecto) e inglés en `/en/`, con `hreflang`; `/es/` y `/es/accesibilidad/` son páginas de redirección.
 
 ## Comandos
 

@@ -5,7 +5,7 @@
 // Run by hand after `npm run build` when the ribbon, the monogram, the portrait, the texts or the
 // dark tokens change:
 //   node scripts/make-og.mjs [--keep]
-// It reads the ribbon from dist/es/index.html, the monogram from public/favicon.svg, the portrait
+// It reads the ribbon from dist/index.html, the monogram from public/favicon.svg, the portrait
 // from the hero's master (src/assets/portrait/portrait.webp), the texts from src/content/*.json
 // (hero.name, ui.pathPrefix, meta.ogCard), the dark tokens and the monospaced stack from
 // src/styles/global.css and Sora from @fontsource-variable, and renders the card in headless
@@ -35,10 +35,10 @@ const escape = (text) =>
 
 // The page ribbon as built, with the same paths, gradients and blur. Its viewBox becomes the
 // window shown here: a stretch where all seven strokes bend along the right side of the card.
-const page = await read('dist/es/index.html');
+const page = await read('dist/index.html');
 const ribbon = page.match(/<svg class="page-ribbon"[\s\S]*?<\/svg>/)?.[0];
 if (!ribbon)
-  throw new Error('No ribbon in dist/es/index.html: run npm run build first');
+  throw new Error('No ribbon in dist/index.html: run npm run build first');
 const card = ribbon
   .replace(/viewBox="[^"]*"/, 'viewBox="-110 3150 1456 764"')
   .replace(

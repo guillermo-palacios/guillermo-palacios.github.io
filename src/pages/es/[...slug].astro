@@ -1,0 +1,57 @@
+---
+// The Spanish pages lived under /es/ until the default locale moved to the root. Each old URL
+// (/es/ and /es/accesibilidad/) stays as a redirect page, since GitHub Pages has no server
+// redirects: meta refresh 0 to the new URL, canonical to it, noindex and the Open Graph tags of
+// the page it leads to, so a shared old link still shows its card. It loads no stylesheet: the
+// inline style paints the dark --bg from the first frame, and the link covers a blocked refresh.
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import OpenGraph from '../../components/layout/OpenGraph.astro';
+import { DEFAULT_LOCALE, PAGE_SLUGS, type PageId } from '../../i18n/config';
+import {
+  getAbsoluteUrl,
+  getContent,
+  getPageMeta,
+  getPagePath,
+} from '../../i18n/utils';
+import { getToken } from '../../styles/tokens';
+
+export const getStaticPaths = (() =>
+  (Object.keys(PAGE_SLUGS) as PageId[]).map((page) => ({
+    params: { slug: PAGE_SLUGS[page][DEFAULT_LOCALE] || undefined },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { page } = Astro.props;
+const lang = DEFAULT_LOCALE;
+const target = getPagePath(lang, page);
+const url = getAbsoluteUrl(target);
+const { title, description } = getPageMeta(lang, page);
+const { ui } = getContent(lang);
+const style = [
+  `html { color-scheme: dark; background: ${getToken('--bg')}; color: ${getToken('--text')}; }`,
+  'body { margin: 1.5rem; font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: anywhere; }',
+  `a { color: ${getToken('--accent')}; }`,
+].join('\n');
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <style is:inline set:html={style} />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href={url} />
+    <OpenGraph lang={lang} page={page} />
+  </head>
+  <body>
+    <p>
+      {ui.movedTo} <a href={target}>{url}</a>
+    </p>
+  </body>
+</html>

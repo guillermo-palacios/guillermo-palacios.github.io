@@ -1,6 +1,7 @@
 ---
 // One-page site: hero, experience, projects, stack, AI, education and contact, all inside <main>;
-// header and footer come from BaseLayout.
+// header and footer come from BaseLayout. Spanish at /, English at /en/ (rest param: no segment
+// for the default locale).
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import Ai from '../../components/sections/Ai.astro';
 import Contact from '../../components/sections/Contact.astro';
@@ -11,10 +12,11 @@ import Projects from '../../components/sections/Projects.astro';
 import Stack from '../../components/sections/Stack.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { LOCALES } from '../../i18n/config';
+import { getLocaleSegment } from '../../i18n/utils';
 
 export const getStaticPaths = (() =>
   LOCALES.map((lang) => ({
-    params: { lang },
+    params: { lang: getLocaleSegment(lang) },
     props: { lang },
   }))) satisfies GetStaticPaths;
 

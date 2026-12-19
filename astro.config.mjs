@@ -8,7 +8,7 @@ import { getAlternates } from './src/i18n/utils.ts';
 
 // Sitemap entries: each page of PAGE_SLUGS in every locale, with the same hreflang alternates as
 // its <head> (x-default included). The integration's own i18n option pairs URLs by path, and the
-// statement's slug differs between locales. The "/" redirect and the 404 are left out.
+// statement's slug differs between locales. The old /es/ redirect pages and the 404 are left out.
 const alternatesByUrl = new Map(
   Object.keys(PAGE_SLUGS).flatMap((page) => {
     const alternates = getAlternates(
@@ -26,9 +26,10 @@ export default defineConfig({
   i18n: {
     locales: [...LOCALES],
     defaultLocale: DEFAULT_LOCALE,
-    // "/" redirects to "/es/" from src/pages/index.astro.
+    // Spanish at the root, English under /en/ (utils/getPagePath). The old /es/ URLs are
+    // redirect pages (src/pages/es/).
     routing: {
-      prefixDefaultLocale: true,
+      prefixDefaultLocale: false,
     },
   },
   integrations: [

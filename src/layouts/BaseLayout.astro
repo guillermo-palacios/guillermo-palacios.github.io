@@ -6,26 +6,24 @@ import PageBackground from '../components/layout/PageBackground.astro';
 import SeoHead from '../components/layout/SeoHead.astro';
 import SkipLink from '../components/layout/SkipLink.astro';
 import type { Locale, PageId } from '../i18n/config';
-import { getContent } from '../i18n/utils';
 import '../styles/global.css';
 
 // page tells the header, footer and head where they are: section links get the home path on
-// other pages and the language links point to the same page in the other locale. meta defaults
-// to the portfolio's title and description.
+// other pages, the language links point to the same page in the other locale and the head
+// takes that page's title and description.
 interface Props {
   lang: Locale;
   page?: PageId;
-  meta?: { title: string; description: string };
 }
 
-const { lang, page = 'home', meta = getContent(lang).meta } = Astro.props;
+const { lang, page = 'home' } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <HeadCommon>
-      <SeoHead lang={lang} page={page} meta={meta} />
+      <SeoHead lang={lang} page={page} />
     </HeadCommon>
   </head>
   <body>

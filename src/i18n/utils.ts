@@ -38,10 +38,29 @@ export function getMailHref(lang: Locale): string {
   return `mailto:${profile.email}?subject=${encodeURIComponent(profile.mailSubject)}`;
 }
 
-// Path of a page in a locale, with the trailing slash astro.config asks for.
+// First path segment of a locale's pages: none for the default locale, served from the root
+// (astro.config, prefixDefaultLocale: false). undefined is what a rest param takes for "no
+// segment" in getStaticPaths.
+export function getLocaleSegment(lang: Locale): string | undefined {
+  return lang === DEFAULT_LOCALE ? undefined : lang;
+}
+
+// Path of a page in a locale, with the trailing slash astro.config asks for: / and
+// /accesibilidad/ in Spanish, /en/ and /en/accessibility/ in English.
 export function getPagePath(lang: Locale, page: PageId = 'home'): string {
+  const segment = getLocaleSegment(lang);
+  const prefix = segment ? `/${segment}/` : '/';
   const slug = PAGE_SLUGS[page][lang];
-  return slug ? `/${lang}/${slug}/` : `/${lang}/`;
+  return slug ? `${prefix}${slug}/` : prefix;
+}
+
+// Title and description of a page: the portfolio's, or the statement's own.
+export function getPageMeta(
+  lang: Locale,
+  page: PageId,
+): { title: string; description: string } {
+  const content = getContent(lang);
+  return page === 'a11y' ? content.a11y.meta : content.meta;
 }
 
 // Link to a section of the one-page portfolio: a bare anchor there, the home path plus the

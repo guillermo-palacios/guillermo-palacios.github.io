@@ -27,7 +27,8 @@ Sitio web personal que funcione como **prueba de solvencia en ingeniería de sof
 
 - **Framework:** Astro + TypeScript + Tailwind CSS. Sitio **100 % estático** (sin backend por ahora).
 - **React:** solo como islas puntuales si hay interactividad real. Por defecto, componentes Astro sin JS.
-- **Idiomas:** español (por defecto) e inglés. Rutas `/es/` y `/en/`, con `hreflang` y selector visible.
+- **Idiomas:** español (por defecto) e inglés, con `hreflang` (x-default → `/`) y selector visible.
+- **Rutas:** el español en la raíz, sin redirección (portada en `/`, declaración en `/accesibilidad/`), y el inglés con prefijo (`/en/`, `/en/accessibility/`). Las URLs antiguas `/es/` y `/es/accesibilidad/` son páginas de redirección a su equivalente: meta refresh 0, canonical a la URL nueva, `noindex`, fondo `--bg` oscuro y las etiquetas OG de la página de destino. El sitemap solo lista las URLs nuevas.
 - **Contenido separado del código:** textos en `src/content/es.json` y `src/content/en.json` (o content collections de Astro). Los componentes leen de ahí; no hay texto escrito dentro de componentes.
 - **Hosting:** GitHub Pages, desplegado con GitHub Actions en cada push a `main`. Repositorio previsto: `guillermo-palacios.github.io`. Primero en el subdominio gratuito de GitHub Pages, después dominio propio.
 - **Dominio objetivo:** `guillermopalacios.dev`, pendiente de conectar más adelante (y de comprobar disponibilidad). `.dev` exige HTTPS, que GitHub Pages ya ofrece.
@@ -146,7 +147,7 @@ Una tarjeta glass dentro de `<main>`:
 - **Botones:** Descargar CV (PDF) · LinkedIn · GitHub.
 
 ### 6.8 Declaración de accesibilidad (página aparte)
-`/es/accesibilidad/` y `/en/accessibility/`, enlazada desde el footer (R11). Redactada como objetivo (WCAG 2.2 AA), sin afirmar conformidad hasta la auditoría de la tarea 14 de `docs/PLAN.md`.
+`/accesibilidad/` y `/en/accessibility/`, enlazada desde el footer (R11). Redactada como objetivo (WCAG 2.2 AA), sin afirmar conformidad hasta la auditoría de la tarea 14 de `docs/PLAN.md`.
 - **Partes:** objetivo, estado, medidas adoptadas, limitaciones conocidas, cómo avisar de un problema (el email, sin asunto) y la fecha de la declaración.
 - Los textos están en `a11y` de los JSON. Cada medida debe estar implementada y cada limitación, vigente. Cuando cambie alguna, se actualizan la página y la fecha.
 ---
