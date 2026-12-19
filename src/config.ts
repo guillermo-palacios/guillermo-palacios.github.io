@@ -14,9 +14,11 @@ export const CV_PATHS: Record<Locale, string> = {
   en: '/cv/guillermo-palacios-garcia-cv-en.pdf',
 };
 
-// Open Graph images in public/og/ (scripts/make-og.mjs), one per language, and their size.
+// Open Graph images in public/og/ (scripts/make-og.mjs, which writes the same names), one per
+// language, and their size. The -v2 suffix makes LinkedIn and the other networks fetch the image
+// again instead of their cached copy: bump it when a new image must replace a cached one.
 export const OG_IMAGES: Record<Locale, string> = {
-  es: '/og/og-es.png',
-  en: '/og/og-en.png',
+  es: '/og/og-es-v2.png',
+  en: '/og/og-en-v2.png',
 };
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 };

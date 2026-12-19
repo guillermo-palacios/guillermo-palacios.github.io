@@ -11,7 +11,8 @@
 // src/styles/global.css and Sora from @fontsource-variable, and renders the card in headless
 // Microsoft Edge (or the Chromium-based browser in the BROWSER environment variable). --keep
 // leaves the HTML in the temporary folder it prints, to check it. Outputs, versioned:
-// public/og/og-es.png and og-en.png.
+// public/og/og-es-v2.png and og-en-v2.png, the names in OG_IMAGES (src/config.ts); change both
+// together when the version suffix is bumped.
 import { execFileSync } from 'node:child_process';
 import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
@@ -22,6 +23,7 @@ import sharp from 'sharp';
 const WIDTH = 1200;
 const HEIGHT = 630;
 const LANGS = ['es', 'en'];
+const output = (lang) => `public/og/og-${lang}-v2.png`;
 const BROWSER =
   process.env.BROWSER ??
   'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe';
@@ -157,8 +159,8 @@ try {
       );
     }
     const png = await image.png({ compressionLevel: 9, effort: 10 }).toBuffer();
-    await writeFile(toPath(`public/og/og-${lang}.png`), png);
-    console.log(`public/og/og-${lang}.png ${png.length} B`);
+    await writeFile(toPath(output(lang)), png);
+    console.log(`${output(lang)} ${png.length} B`);
   }
 } finally {
   if (keep) console.log(`HTML kept in ${work}`);
