@@ -1,8 +1,16 @@
 {
   "meta": {
-    "title": "Guillermo Palacios · Ingeniero de Software",
+    "title": "Guillermo Palacios García · Ingeniero de Software",
     "description": "Portfolio de Guillermo Palacios García, Ingeniero de Software: desarrollo backend, full-stack y asistido por IA con Java, Spring Boot, C#, .NET y React.",
-    "ogImageAlt": "Guillermo Palacios, Ingeniero de Software, con el monograma GP sobre un fondo oscuro con una cinta verde."
+    "ogImageAlt": "Guillermo Palacios, Ingeniero de Software full-stack, junto a su retrato sobre un fondo oscuro con una cinta verde. Tecnologías: .NET, C#, React, Java, Spring Boot, SQL y Azure. Grado en Ingeniería Informática, UCO.",
+    "siteName": "Guillermo Palacios",
+    "ogCard": {
+      "path": "portfolio",
+      "role": "Ingeniero de Software {accent}",
+      "roleAccent": "full-stack",
+      "tech": ".NET · C# · React · Java · Spring Boot · SQL · Azure",
+      "degree": "GRADO EN INGENIERÍA INFORMÁTICA · UCO"
+    }
   },
   "ui": {
     "skipLink": "Saltar al contenido principal",

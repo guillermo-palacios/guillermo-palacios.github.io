@@ -72,6 +72,18 @@ export interface SiteContent {
     description: string;
     // Alternative text of the Open Graph image (config OG_IMAGES), shared by every page.
     ogImageAlt: string;
+    // og:site_name, the same on every page.
+    siteName: string;
+    // Texts of the Open Graph image, read only by scripts/make-og.mjs: the ~/path label next to
+    // the monogram, the role line ("{accent}" marks where roleAccent goes, in the accent colour)
+    // and the two monospaced lines, written as they show (the degree line in capitals).
+    ogCard: {
+      path: string;
+      role: string;
+      roleAccent: string;
+      tech: string;
+      degree: string;
+    };
   };
   ui: {
     skipLink: string;

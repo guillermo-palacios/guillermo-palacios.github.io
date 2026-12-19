@@ -1,8 +1,16 @@
 {
   "meta": {
-    "title": "Guillermo Palacios · Software Engineer",
+    "title": "Guillermo Palacios García · Software Engineer",
     "description": "Portfolio of Guillermo Palacios García, Software Engineer: backend, full-stack and AI-assisted development with Java, Spring Boot, C#, .NET and React.",
-    "ogImageAlt": "Guillermo Palacios, Software Engineer, with the GP monogram on a dark background with a green ribbon."
+    "ogImageAlt": "Guillermo Palacios, Full-Stack Software Engineer, next to his portrait on a dark background with a green ribbon. Technologies: .NET, C#, React, Java, Spring Boot, SQL and Azure. BSc in Computer Engineering, UCO.",
+    "siteName": "Guillermo Palacios",
+    "ogCard": {
+      "path": "portfolio",
+      "role": "{accent} Software Engineer",
+      "roleAccent": "Full-Stack",
+      "tech": ".NET · C# · React · Java · Spring Boot · SQL · Azure",
+      "degree": "BSc IN COMPUTER ENGINEERING · UCO"
+    }
   },
   "ui": {
     "skipLink": "Skip to main content",

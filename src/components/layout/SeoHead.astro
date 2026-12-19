@@ -12,6 +12,7 @@ import {
   getContent,
   getPagePath,
 } from '../../i18n/utils';
+import tokensCss from '../../styles/global.css?raw';
 
 interface Props {
   lang: Locale;
@@ -27,17 +28,61 @@ const otherOgLocales = LOCALES.filter((l) => l !== lang).map(
 );
 // Every page of a language shares its Open Graph image (public/og/, from scripts/make-og.mjs).
 // The favicons are in HeadCommon, shared with the 404 page.
-const { ogImageAlt } = getContent(lang).meta;
+const {
+  meta: { ogImageAlt, siteName },
+  hero,
+  profile,
+} = getContent(lang);
+const ogImage = getAbsoluteUrl(OG_IMAGES[lang]);
+
+// theme-color: --bg of each theme, read from global.css at build time, so the tokens stay the
+// only place the colours live. It follows the system theme, not the manual toggle.
+const bgOf = (selector: string): string => {
+  const block = tokensCss.match(new RegExp(`${selector} \\{([^}]*)\\}`))?.[1];
+  const bg = block?.match(/--bg:\s*([^;]+);/)?.[1];
+  if (!bg) throw new Error(`No --bg in ${selector} (global.css)`);
+  return bg.trim();
+};
+const themeColors = [
+  { scheme: 'dark', color: bgOf(':root') },
+  { scheme: 'light', color: bgOf(":root\\[data-theme='light'\\]") },
+];
+
+// Person (schema.org) on the home pages only: the portfolio is about this person. name is the
+// full name (profile.name); alternateName, the shorter one shown big on the page (hero.name).
+// `<` is escaped so no value can close the script element.
+const person =
+  page === 'home'
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: profile.name,
+        alternateName: hero.name,
+        jobTitle: profile.role,
+        url: canonical,
+        image: ogImage,
+        sameAs: [profile.github, profile.linkedin],
+        email: profile.email,
+      }).replaceAll('<', '\\u003c')
+    : null;
 ---
 
 <title>{meta.title}</title>
 <meta name="description" content={meta.description} />
 {!SITE_INDEXABLE && <meta name="robots" content="noindex" />}
+{themeColors.map(({ scheme, color }) => (
+  <meta
+    name="theme-color"
+    media={`(prefers-color-scheme: ${scheme})`}
+    content={color}
+  />
+))}
 <link rel="canonical" href={canonical} />
 {alternates.map(({ hreflang, href }) => (
   <link rel="alternate" hreflang={hreflang} href={href} />
 ))}
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content={siteName} />
 <meta property="og:title" content={meta.title} />
 <meta property="og:description" content={meta.description} />
 <meta property="og:url" content={canonical} />
@@ -45,9 +90,10 @@ const { ogImageAlt } = getContent(lang).meta;
 {otherOgLocales.map((ogLocale) => (
   <meta property="og:locale:alternate" content={ogLocale} />
 ))}
-<meta property="og:image" content={getAbsoluteUrl(OG_IMAGES[lang])} />
+<meta property="og:image" content={ogImage} />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content={String(OG_IMAGE_SIZE.width)} />
 <meta property="og:image:height" content={String(OG_IMAGE_SIZE.height)} />
 <meta property="og:image:alt" content={ogImageAlt} />
 <meta name="twitter:card" content="summary_large_image" />
+{person && <script is:inline type="application/ld+json" set:html={person} />}
