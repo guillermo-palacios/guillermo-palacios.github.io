@@ -21,7 +21,7 @@ const meta = getPageMeta(lang, page);
 const canonical = getAbsoluteUrl(getPagePath(lang, page));
 const alternates = getAlternates(page);
 // The favicons are in HeadCommon, shared with the 404 page.
-const { hero, profile } = getContent(lang);
+const { hero, meta: content, profile } = getContent(lang);
 
 // theme-color: --bg of each theme. It follows the system theme, not the manual toggle.
 const themeColors = [
@@ -46,6 +46,20 @@ const person =
         email: profile.email,
       }).replaceAll('<', '\\u003c')
     : null;
+
+// WebSite (schema.org) on the home pages too, for the site name Google shows in its results.
+// name matches og:site_name (meta.siteName); url is the site root in both languages, because
+// Google takes the site name per domain, not per subdirectory.
+const website =
+  page === 'home'
+    ? JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        name: content.siteName,
+        alternateName: profile.name,
+        url: getAbsoluteUrl('/'),
+      }).replaceAll('<', '\\u003c')
+    : null;
 ---
 
 <title>{meta.title}</title>
@@ -68,4 +82,5 @@ const person =
   <link rel="alternate" hreflang={hreflang} href={href} />
 ))}
 <OpenGraph lang={lang} page={page} />
+{website && <script is:inline type="application/ld+json" set:html={website} />}
 {person && <script is:inline type="application/ld+json" set:html={person} />}

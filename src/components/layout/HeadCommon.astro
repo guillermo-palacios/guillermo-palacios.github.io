@@ -2,7 +2,8 @@
 // What every page's <head> carries, the 404 included: anti-flicker first, charset and viewport,
 // then the page's own tags (slot), the favicons and the font preloads.
 // Favicons: the GP monogram of the design (public/, raster files from scripts/make-favicons.mjs);
-// the SVG wins where supported, the ICO is the fallback.
+// the SVG wins where supported (so it goes after the rasters), the ICO is the fallback and the
+// PNGs give Google Search a square multiple of 48 px.
 import interWoff2 from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.woff2?url';
 ---
@@ -36,6 +37,8 @@ import soraWoff2 from '@fontsource-variable/sora/files/sora-latin-wght-normal.wo
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <slot />
 <link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon-48x48.png" type="image/png" sizes="48x48" />
+<link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="preload" href={soraWoff2} as="font" type="font/woff2" crossorigin />
