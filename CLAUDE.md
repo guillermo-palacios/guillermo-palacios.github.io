@@ -1,5 +1,7 @@
 # CLAUDE.md
 
+**Idioma: responde siempre en español castellano**, también cuando las herramientas o las fuentes devuelvan texto en inglés.
+
 Portfolio personal estático y bilingüe (ES/EN) de Guillermo Palacios García, Ingeniero de Software.
 
 ## Fuente de verdad
